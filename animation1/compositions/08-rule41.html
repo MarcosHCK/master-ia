@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position:absolute;inset:0;overflow:hidden;background:#F2F3EF;color:#182B33;font-family:Inter,sans-serif }
+    .clip { position:absolute;inset:0 }
+    .evidence { position:absolute;left:120px;right:120px;top:125px;height:575px;display:flex;align-items:center;justify-content:center;overflow:hidden }
+    .source { width:1500px;height:575px;object-fit:cover;object-position:center 78%;display:block }
+    .heading { position:absolute;left:155px;top:52px;margin:0;font:700 28px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase }
+    .row { position:absolute;left:160px;top:740px;width:1600px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid #BFC8C5;border-bottom:2px solid #BFC8C5 }
+    .cell { padding:18px 16px;text-align:center;font:700 34px/1.15 "JetBrains Mono",monospace;color:#182B33;border-right:1px solid #D2D8D5 }
+    .cell:last-child { border-right:0 }
+    .label { display:block;margin-bottom:12px;font:400 28px/1 "JetBrains Mono",monospace;color:#33464B }
+    .arrow { position:absolute;left:850px;top:816px;font-size:44px;color:#D9693C }
+    .out { position:absolute;left:160px;right:160px;top:890px;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid #D9693C }
+    .out .cell { font-size:34px;padding-bottom:18px }
+    .title { position:absolute;left:155px;bottom:30px;margin:0;font:700 34px/1.1 Inter,sans-serif }
+    .caption-note { position:absolute;right:160px;bottom:34px;margin:0;font:400 28px/1 "JetBrains Mono",monospace;color:#33464B }
+  </style>
+  <div id="root" data-composition-id="scene-rule41" data-width="1920" data-height="1080">
+    <div id="s8" class="clip" data-start="0" data-duration="23">
+      <p class="heading">RULE 41 · READ THE REAL ROW</p>
+      <div class="evidence"><img id="s8-source" class="source" data-hold src="assets/screenshots/rules3.png" alt="Supplied, unaltered rule table screenshot"></div>
+      <div id="s8-inputs" class="row" data-hold>
+        <div class="cell"><span class="label">UT</span>optimal</div><div class="cell"><span class="label">Tdiff</span>zero</div><div class="cell"><span class="label">TD</span>humid</div><div class="cell"><span class="label">EV</span>high</div>
+      </div>
+      <div id="s8-arrow" class="arrow">↓</div>
+      <div id="s8-outputs" class="out" data-hold>
+        <div class="cell"><span class="label">CS</span>medium</div><div class="cell"><span class="label">Fs</span>fast</div><div class="cell"><span class="label">Mo</span>de</div><div class="cell"><span class="label">Fn</span>toward</div>
+      </div>
+      <h1 id="s8-title" class="title">One rule. Four outputs.</h1><p class="caption-note">SOURCE TABLE · RULE 41</p>
+    </div>
+  </div>
+  <script>
+    const tl=gsap.timeline({paused:true});
+    tl.fromTo("#s8-source",{scale:1.035,x:0},{scale:1,x:0,duration:1.6,ease:"power2.inOut"},0);
+    tl.fromTo("#s8-inputs",{opacity:0,y:18},{opacity:1,y:0,duration:.38,ease:"power4.out"},6.5);
+    tl.fromTo("#s8-arrow",{opacity:0,y:-8},{opacity:1,y:0,duration:.24},7.45);
+    tl.fromTo("#s8-outputs",{opacity:0,y:18},{opacity:1,y:0,duration:.38,ease:"power4.out"},8.2);
+    tl.fromTo("#s8-title",{opacity:0,x:-18},{opacity:1,x:0,duration:.35,ease:"power4.out"},16.0);
+    window.__timelines=window.__timelines||{};window.__timelines["scene-rule41"]=tl;
+  </script>
+</template>

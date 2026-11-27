@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape" data-composition-variables='[
+  {"id":"color-ground","type":"color","label":"Ground","default":"#F2F3EF"},
+  {"id":"color-ink","type":"color","label":"Ink","default":"#182B33"},
+  {"id":"color-accent","type":"color","label":"Signal accent","default":"#D9693C"},
+  {"id":"color-muted","type":"color","label":"Muted line","default":"#8B999B"}
+]'>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1" />
+    <title>From Rule Images to a Running Controller</title>
+    <link rel="preload" href="assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/Inter-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="assets/vendor/gsap-3.15.0.min.js"></script>
+    <style>
+      @font-face { font-family: Inter; src: url("assets/fonts/Inter-400.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+      @font-face { font-family: Inter; src: url("assets/fonts/Inter-700.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
+      @font-face { font-family: JetBrains Mono; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+      @font-face { font-family: JetBrains Mono; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
+      :root { --ground: #F2F3EF; --ink: #182B33; --accent: #D9693C; --muted: #8B999B; --display: Inter, sans-serif; --body: Inter, sans-serif; --mono: "JetBrains Mono", monospace; }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); color: var(--ink); font-family: var(--body); }
+      #root { position: absolute; inset: 0; overflow: hidden; background: var(--ground); }
+      .scene-host { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <main id="root" data-composition-id="main" data-start="0" data-duration="220" data-width="1920" data-height="1080" data-track-kind="graphics">
+      <div id="scene-source" class="clip scene-host" data-composition-id="scene-source" data-composition-src="compositions/01-source.html" data-start="0" data-duration="6.9" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-rules" class="clip scene-host" data-composition-id="scene-rules" data-composition-src="compositions/02-rules.html" data-start="6.9" data-duration="5" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-vocabulary" class="clip scene-host" data-composition-id="scene-vocabulary" data-composition-src="compositions/03-vocabulary.html" data-start="11.9" data-duration="21" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-generation" class="clip scene-host" data-composition-id="scene-generation" data-composition-src="compositions/04-generation.html" data-start="32.9" data-duration="34" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-curves" class="clip scene-host" data-composition-id="scene-curves" data-composition-src="compositions/05-curves.html" data-start="66.9" data-duration="16" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-fixed" class="clip scene-host" data-composition-id="scene-fixed" data-composition-src="compositions/06-fixed.html" data-start="82.9" data-duration="24" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-input" class="clip scene-host" data-composition-id="scene-input" data-composition-src="compositions/07-input.html" data-start="106.9" data-duration="25" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-rule41" class="clip scene-host" data-composition-id="scene-rule41" data-composition-src="compositions/08-rule41.html" data-start="131.9" data-duration="23" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-centroid-loop" class="clip scene-host" data-composition-id="scene-centroid-loop" data-composition-src="compositions/09-centroid.html" data-start="154.9" data-duration="60" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-close" class="clip scene-host" data-composition-id="scene-close" data-composition-src="compositions/11-close.html" data-start="214.9" data-duration="5.1" data-track-index="0" data-width="1920" data-height="1080"></div>
+    </main>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const compositionVariables = window.__hyperframes?.getVariables?.() || {};
+      if (compositionVariables["color-ground"]) document.documentElement.style.setProperty("--ground", compositionVariables["color-ground"]);
+      if (compositionVariables["color-ink"]) document.documentElement.style.setProperty("--ink", compositionVariables["color-ink"]);
+      if (compositionVariables["color-accent"]) document.documentElement.style.setProperty("--accent", compositionVariables["color-accent"]);
+      if (compositionVariables["color-muted"]) document.documentElement.style.setProperty("--muted", compositionVariables["color-muted"]);
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

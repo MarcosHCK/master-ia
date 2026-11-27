@@ -1,0 +1,19 @@
+{
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.5.2",
+      "onFail": "download"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "node /home/marcos/.agents/skills/hyperframes/scripts/plugin-cli.mjs preview",
+    "check": "node /home/marcos/.agents/skills/hyperframes/scripts/plugin-cli.mjs check --json",
+    "snapshot": "node /home/marcos/.agents/skills/hyperframes/scripts/plugin-cli.mjs snapshot --review",
+    "render": "node /home/marcos/.agents/skills/hyperframes/scripts/plugin-cli.mjs render"
+  },
+  "devDependencies": {
+    "hyperframes": "0.9.92"
+  }
+}

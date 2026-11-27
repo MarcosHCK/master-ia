@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F2F3EF; color: #182B33; font-family: Inter, sans-serif; }
+    .clip { position: absolute; inset: 0; }
+    .kicker { position: absolute; left: 150px; top: 76px; margin: 0; font: 700 28px/1 "JetBrains Mono", monospace; letter-spacing: .09em; color: #46575B; text-transform: uppercase; }
+    .stage-title { position: absolute; left: 150px; top: 124px; margin: 0; font-size: 56px; line-height: 1.06; font-weight: 700; letter-spacing: -.04em; }
+    .flow { position: absolute; left: 160px; top: 430px; display: flex; align-items: center; gap: 42px; font: 700 34px/1.2 "JetBrains Mono", monospace; }
+    .node { min-width: 290px; padding: 25px 0; border-bottom: 3px solid #8B999B; text-align: center; }
+    .node.hot { border-color: #D9693C; color: #D9693C; }
+    .arrow { font: 400 44px/1 Inter, sans-serif; color: #46575B; }
+    .caption { position: absolute; left: 150px; bottom: 83px; margin: 0; font: 400 28px/1.35 Inter, sans-serif; color: #46575B; }
+    .sim-wrap { position: absolute; inset: 38px 72px 116px; display: flex; align-items: center; justify-content: center; }
+    .sim-image { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sim-tag { position: absolute; left: 150px; bottom: 47px; margin: 0; font: 700 25px/1 "JetBrains Mono", monospace; color: #182B33; }
+    .sim-readout { position: absolute; right: 150px; bottom: 43px; margin: 0; font: 400 28px/1 "JetBrains Mono", monospace; color: #46575B; }
+    .header { position: absolute; left: 170px; right: 170px; top: 215px; font: 400 28px/1.8 "JetBrains Mono", monospace; color: #46575B; }
+    .header .hot { color: #D9693C; font-weight: 700; }
+    .pan { position: absolute; left: 170px; right: 170px; bottom: 168px; height: 5px; overflow: hidden; background: #AEB9B6; }
+    .pan-progress { position: absolute; inset: 0; background: #D9693C; transform-origin: left; }
+    .rule-count { position: absolute; right: 170px; bottom: 75px; font: 700 31px/1 "JetBrains Mono", monospace; color: #D9693C; }
+  </style>
+  <div id="root" data-composition-id="scene-generation" data-width="1920" data-height="1080">
+    <div id="s4-fis" class="clip" data-start="0" data-duration="13">
+      <p class="kicker" data-layout-ignore>GENERATION · STEP 1</p>
+      <h1 id="s4-fis-title" class="stage-title">Rules and shapes<br>become a FIS</h1>
+      <div class="flow"><span id="s4-rules" class="node">system.rules</span><span id="s4-plus" class="arrow">+</span><span id="s4-template" class="node">FIS template</span><span id="s4-arrow" class="arrow">→</span><span id="s4-fis-file" class="node hot">system.fis</span></div>
+      <p id="s4-fis-note" class="caption" data-hold>48 rules · Mamdani · centroid</p>
+    </div>
+    <div id="s4-sim" class="clip" data-start="13" data-duration="8">
+      <div class="sim-wrap"><img id="s4-sim-image" class="sim-image" data-hold src="assets/screenshots/simulink-model.jpg" alt="Supplied MATLAB Simulink model screenshot"></div>
+      <p id="s4-sim-tag" class="sim-tag" data-layout-ignore>SIMULINK · CONTROLLER-MODEL SIMULATION</p>
+      <p id="s4-sim-values" class="sim-readout" data-hold>DISPLAY · 26.1 · 80 · 0.8344 · 0.8344</p>
+    </div>
+    <div id="s4-codegen" class="clip" data-start="21" data-duration="8">
+      <p class="kicker" data-layout-ignore>GENERATION · STEP 3</p>
+      <h1 id="s4-code-title" class="stage-title">The FIS becomes<br>private C tables</h1>
+      <div class="flow"><span id="s4-source" class="node">system.fis</span><span id="s4-code-arrow" class="arrow">→</span><span id="s4-script" class="node">generate_fuzzy_tables.py</span><span id="s4-code-arrow2" class="arrow">→</span><span id="s4-output" class="node hot">fuzzytables.h</span></div>
+      <p id="s4-code-note" class="caption">Model run complete. The table generator reads the FIS.</p>
+    </div>
+    <div id="s4-pan" class="clip" data-start="29" data-duration="5" data-hold>
+      <div id="s4-pan-body">
+        <p class="kicker" data-layout-ignore>GENERATED · NOT HAND-EDITED</p>
+        <h1 id="s4-pan-title" class="stage-title">A compact fixed-point system</h1>
+        <div id="s4-header" class="header" data-hold>input_min[] · input_span[]<br>input_mfs[][] · output_mfs[][]<br><span class="hot">fuzzy_rules[48]</span></div>
+        <div class="pan"><div id="s4-pan-line" class="pan-progress"></div></div>
+        <span id="s4-rule-count" class="rule-count" data-hold>FUZZY_RULE_COUNT 48u</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s4-fis-title", { x: -20 }, { x: 0, duration: 0.4, ease: "power4.out" }, 0);
+    ["#s4-rules", "#s4-plus", "#s4-template", "#s4-arrow", "#s4-fis-file"].forEach((id, i) => {
+      tl.fromTo(id, { opacity: 0, x: i < 2 ? -18 : 18 }, { opacity: 1, x: 0, duration: 0.28, ease: "power4.out" }, 1.1 + i * 0.55);
+    });
+    tl.fromTo("#s4-fis-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.6);
+    tl.to("#s4-fis-note", { x: 24, duration: 0.85, ease: "power2.inOut" }, 8.2);
+    tl.to("#s4-fis-title", { x: 16, duration: 0.65, ease: "power2.inOut" }, 10.8);
+
+    tl.fromTo("#s4-sim-image", { scale: 1.035 }, { scale: 1, duration: 6.4, ease: "power2.inOut" }, 13.2);
+    tl.fromTo("#s4-sim-tag", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 13.4);
+    tl.fromTo("#s4-sim-values", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 13.7);
+    tl.to("#s4-sim-tag", { x: 18, duration: 0.65, ease: "power2.inOut" }, 18.0);
+
+    tl.fromTo("#s4-code-title", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 21.15);
+    ["#s4-source", "#s4-code-arrow", "#s4-script", "#s4-code-arrow2", "#s4-output"].forEach((id, i) => {
+      tl.fromTo(id, { opacity: 0, x: i < 2 ? -12 : 12 }, { opacity: 1, x: 0, duration: 0.22, ease: "power4.out" }, 22.1 + i * 0.42);
+    });
+    tl.fromTo("#s4-code-note", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 24.7);
+    tl.to("#s4-code-note", { x: 24, duration: 0.7, ease: "power2.inOut" }, 25.0);
+    tl.to("#s4-output", { scale: 1.035, duration: 0.28, yoyo: true, repeat: 1, ease: "power2.inOut" }, 25.4);
+
+    tl.fromTo("#s4-pan-title", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power4.out" }, 29.1);
+    tl.fromTo("#s4-header", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25 }, 29.7);
+    tl.fromTo("#s4-pan-line", { scaleX: 0 }, { scaleX: 1, duration: 2.1, ease: "power1.inOut" }, 30.1);
+    tl.fromTo("#s4-rule-count", { opacity: 0 }, { opacity: 1, duration: 0.22 }, 31.55);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-generation"] = tl;
+  </script>
+</template>

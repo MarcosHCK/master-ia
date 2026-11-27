@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F2F3EF; color: #182B33; font-family: Inter, sans-serif; }
+    .clip { position: absolute; inset: 0; }
+    .label { position: absolute; left: 150px; top: 78px; margin: 0; font: 700 28px/1 "JetBrains Mono", monospace; letter-spacing: .08em; color: #46575B; text-transform: uppercase; }
+    .title { position: absolute; left: 150px; top: 130px; margin: 0; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -.04em; }
+    .plot { position: absolute; left: 270px; top: 205px; width: 1380px; height: 650px; object-fit: contain; background: #F2F3EF; }
+    .caption { position: absolute; left: 150px; bottom: 69px; margin: 0; font: 400 28px/1.3 Inter, sans-serif; color: #46575B; }
+    .trace { position: absolute; left: 250px; right: 260px; bottom: 114px; height: 4px; overflow: hidden; background: #C9D0CD; }
+    .trace-progress { position: absolute; inset: 0; width: 28%; height: 4px; background: #D9693C; transform-origin: left; }
+  </style>
+  <div id="root" data-composition-id="scene-curves" data-width="1920" data-height="1080">
+    <div id="s5-ut" class="clip" data-start="0" data-duration="6">
+      <p class="label" data-layout-ignore>INPUT 01 · TEMPERATURE</p>
+      <h1 id="s5-ut-title" class="title">UT</h1>
+      <img id="s5-ut-plot" class="plot" data-hold data-layout-allow-overlap src="assets/mfs/UT.png" alt="Authentic UT membership plot">
+      <p class="caption">The FIS curve shapes are preserved as evidence.</p>
+    </div>
+    <div id="s5-tdiff" class="clip" data-start="6" data-duration="6">
+      <p class="label" data-layout-ignore>INPUT 02 · DIFFERENCE</p>
+      <h1 id="s5-tdiff-title" class="title">Tdiff</h1>
+      <img id="s5-tdiff-plot" class="plot" data-hold data-layout-allow-overlap src="assets/mfs/Tdiff.png" alt="Authentic Tdiff membership plot">
+      <p class="caption">Negative · zero · positive · large</p>
+    </div>
+    <div id="s5-close" class="clip" data-start="12" data-duration="4">
+      <p class="label">MEMBERSHIP</p>
+      <h1 id="s5-close-title" class="title">One value can<br>belong by degree.</h1>
+      <div class="trace" data-hold><div id="s5-trace" class="trace-progress"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-ut-title", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }, 0.2);
+    tl.fromTo("#s5-ut-plot", { scale: 0.985 }, { scale: 1, duration: 0.5, ease: "power2.out" }, 0.02);
+    tl.to("#s5-ut-title", { x: 18, duration: 0.55, ease: "power2.inOut" }, 2.5);
+    tl.fromTo("#s5-ut-plot", { x: 0 }, { x: 26, duration: 0.85, ease: "power2.inOut" }, 3.25);
+    tl.to("#s5-ut-title", { y: 12, duration: 0.45, ease: "power2.inOut" }, 4.65);
+
+    tl.fromTo("#s5-tdiff-title", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.32, ease: "power4.out" }, 6.02);
+    tl.fromTo("#s5-tdiff-plot", { scale: 0.985 }, { scale: 1, duration: 0.4, ease: "power2.out" }, 6.02);
+    tl.to("#s5-tdiff-title", { x: 18, duration: 0.55, ease: "power2.inOut" }, 8.2);
+    tl.fromTo("#s5-tdiff-plot", { x: 0 }, { x: 26, duration: 0.85, ease: "power2.inOut" }, 9.15);
+    tl.to("#s5-tdiff-title", { y: 12, duration: 0.45, ease: "power2.inOut" }, 10.5);
+
+    tl.fromTo("#s5-close-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 12.12);
+    tl.fromTo("#s5-trace", { scaleX: 0 }, { scaleX: 1, duration: 1.45, ease: "power1.inOut" }, 12.35);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-curves"] = tl;
+  </script>
+</template>

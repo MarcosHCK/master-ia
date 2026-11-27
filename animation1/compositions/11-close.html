@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F2F3EF; color: #182B33; font-family: Inter, sans-serif; }
+    .clip { position: absolute; inset: 0; }
+    .kicker { position: absolute; left: 150px; top: 78px; margin: 0; font: 700 28px/1 "JetBrains Mono", monospace; letter-spacing: .08em; color: #46575B; }
+    .title { position: absolute; left: 150px; top: 190px; width: 1620px; margin: 0; font-size: 84px; line-height: 1.06; letter-spacing: -.045em; }
+    .rule { position: absolute; left: 150px; top: 420px; width: 220px; height: 5px; background: #D9693C; transform-origin: left; }
+    .path { position: absolute; left: 150px; right: 150px; top: 555px; display: flex; align-items: center; justify-content: space-between; color: #46575B; font: 400 27px/1.2 "JetBrains Mono", monospace; }
+    .path strong { color: #182B33; font-size: 29px; }
+    .path i { color: #D9693C; font-style: normal; font-size: 34px; }
+    .index { position: absolute; right: 150px; bottom: 76px; color: #46575B; font: 400 24px/1 "JetBrains Mono", monospace; }
+  </style>
+  <div id="root" data-composition-id="scene-close" data-width="1920" data-height="1080">
+    <div id="s11-close" class="clip" data-start="0" data-duration="5.1">
+      <p class="kicker" data-layout-ignore>FROM HUMAN RULES TO EMBEDDED CONTROL</p>
+      <h1 id="s11-title" class="title">Read the rules.<br>Let the controller act.</h1>
+      <div id="s11-rule" class="rule"></div>
+      <div id="s11-path" class="path" data-layout-ignore>
+        <span><strong>READ</strong> · source rules</span><i>→</i>
+        <span><strong>INFER</strong> · fixed-point FIS</span><i>→</i>
+        <span><strong>DRIVE</strong> · PIC outputs</span>
+      </div>
+      <p class="index" data-layout-ignore>RULE TABLE · SIMULINK · PIC</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s11-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s11-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "power2.out" }, 0.62);
+    tl.fromTo("#s11-path span", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out", stagger: 0.16 }, 1.0);
+    tl.fromTo("#s11-path i", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power4.out", stagger: 0.16 }, 1.18);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-close"] = tl;
+  </script>
+</template>
