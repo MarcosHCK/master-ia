@@ -1,0 +1,103 @@
+{
+  "provider": "kokoro",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "clips": [
+    {
+      "id": "01-source",
+      "path": "assets/voice/01-source.wav",
+      "text": "Three scanned rule images become a controller that can run on a PIC.",
+      "duration_s": 5.098666667,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "02-ocr",
+      "path": "assets/voice/02-ocr-trimmed.wav",
+      "text": "Here, the images lead to a structured rule file. This is a conceptual reconstruction.",
+      "duration_s": 5.832916667,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "03-vocabulary",
+      "path": "assets/voice/03-vocabulary.wav",
+      "text": "Four inputs and four outputs each have a range and named fuzzy sets. Together, those labels let the rule table describe how the controller should respond. There are forty-eight rules; we'll follow one example rather than read them all.",
+      "duration_s": 16.256,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "04-fis-generation",
+      "path": "assets/voice/04-fis-generation.wav",
+      "text": "The rule file supplies names, ranges, labels and rules. An existing FIS template supplies the system settings and membership shapes. The FIS generator combines both to update the system FIS.",
+      "duration_s": 15.786666667,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "05-simulink",
+      "path": "assets/voice/05-simulink.wav",
+      "text": "Separately, Simulink runs the fuzzy-controller model from the FIS. It does not generate C tables.",
+      "duration_s": 7.36,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "06-c-tables",
+      "path": "assets/voice/06-c-tables.wav",
+      "text": "For firmware, a different script reads the FIS directly. It converts the fuzzy definitions and rule links into fixed-point C tables.",
+      "duration_s": 9.301333333,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "07-header",
+      "path": "assets/voice/07-header.wav",
+      "text": "The generated header is included by the C source and compiled into firmware; it is not uploaded separately to the PIC.",
+      "duration_s": 8.490666667,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "08-curves",
+      "path": "assets/voice/08-curves.wav",
+      "text": "A membership curve gives each input value a degree of belonging. These source plots show the shapes and their overlaps.",
+      "duration_s": 7.765333333,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "09-fixed-point",
+      "path": "assets/voice/09-fixed-point.wav",
+      "text": "In C, membership uses an integer scale from zero to one thousand. For each rule, the evaluator takes the minimum of its input memberships. It then combines active output shapes by maximum. The fixed-point port follows the same fuzzy logic without floating-point membership calculations.",
+      "duration_s": 20.928,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "10-input-vector",
+      "path": "assets/voice/10-input-vector-no-disclaimer.wav",
+      "text": "Now a selected ten-bit A D C vector enters the evaluator. Five hundred eighty-five maps to U T twenty-four; five hundred twelve to T-diff zero; eight hundred eighty-seven to T D eighteen; and eight hundred nineteen to E V eight.",
+      "duration_s": 17.38125,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "11-rule-41",
+      "path": "assets/voice/11-rule-41-trimmed.wav",
+      "text": "Those values match Rule forty-one: optimal, zero, humid, high. The rule points to medium, fast, de, toward.",
+      "duration_s": 14.3735,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "12-centroid-circuit",
+      "path": "assets/voice/12-centroid-circuit-trimmed.wav",
+      "text": "Centroid defuzzification returns four outputs: C S fifty, F S eighty, M O sixteen and F N eighty-four. The inputs reach the PIC through four potentiometers. Motor commands leave through gate resistors and MOSFET switches, not directly from PIC pins. Here, M O is below the LED threshold, so the LED stays off. F N crosses its threshold and commands the servo to ninety degrees. The displayed motor commands are fifty and eighty percent.",
+      "duration_s": 34.810833333,
+      "speed": 0.95,
+      "voice": "am_michael"
+    }
+  ]
+}

@@ -15,7 +15,7 @@
     .small { position:absolute;right:160px;bottom:108px;margin:0;font:400 28px/1.2 "JetBrains Mono",monospace;color:#46575B }
   </style>
   <div id="root" data-composition-id="scene-fixed" data-width="1920" data-height="1080">
-    <div id="s6" class="clip" data-start="0" data-duration="24">
+    <div id="s6" class="clip" data-start="0" data-duration="20.928">
       <p class="kicker">THE SAME CURVE · A DIFFERENT NUMBER SYSTEM</p>
       <h1 id="s6-title" class="title">Membership becomes<br>fixed-point math</h1>
       <div class="curve-wrap" data-hold><svg class="curve" viewBox="0 0 600 400" aria-label="Membership curve traced from the source FIS"><path id="s6-curve-line" class="curve-line" d="M0 390 L170 390 L300 45 L430 390 L600 390" fill="none" stroke="#D9693C" stroke-width="7"/><circle id="s6-dot" cx="0" cy="390" r="11" fill="#182B33"/></svg></div>
@@ -27,15 +27,15 @@
   </div>
   <script>
     const tl=gsap.timeline({paused:true});
-    tl.fromTo("#s6-title",{opacity:0,y:20},{opacity:1,y:0,duration:.45,ease:"power4.out"},.25);
-    ["#s6-formula-x","#s6-formula-mu","#s6-formula-rule","#s6-formula-max"].forEach((id,i)=>tl.fromTo(id,{opacity:0,x:14},{opacity:1,x:0,duration:.28,ease:"power4.out"},1.15+i*.85));
-    tl.fromTo("#s6-curve-line",{strokeDashoffset:1200},{strokeDashoffset:0,duration:2.4,ease:"power1.inOut"},4.5);
-    tl.to("#s6-dot",{attr:{cx:170,cy:390},duration:.35,ease:"power2.inOut"},4.5);
-    tl.to("#s6-dot",{attr:{cx:300,cy:45},duration:.6,ease:"power2.inOut"},4.85);
-    tl.to("#s6-dot",{attr:{cx:430,cy:390},duration:.6,ease:"power2.inOut"},5.45);
-    tl.to("#s6-dot",{attr:{cx:600,cy:390},duration:.35,ease:"power2.inOut"},6.05);
-    tl.fromTo("#s6-rule",{scaleX:0},{scaleX:1,duration:.3,ease:"power2.out"},8.2);
-    tl.fromTo("#s6-copy",{opacity:0,y:12},{opacity:1,y:0,duration:.3,ease:"power4.out"},8.7);
+    tl.fromTo("#s6-title",{opacity:0,y:20},{opacity:1,y:0,duration:.3924,ease:"power4.out"},.218);
+    ["#s6-formula-x","#s6-formula-mu","#s6-formula-rule","#s6-formula-max"].forEach((id,i)=>tl.fromTo(id,{opacity:0,x:14},{opacity:1,x:0,duration:.24416,ease:"power4.out"},1.0028+i*.7412));
+    tl.fromTo("#s6-curve-line",{strokeDashoffset:1200},{strokeDashoffset:0,duration:2.0928,ease:"power1.inOut"},3.924);
+    tl.to("#s6-dot",{attr:{cx:170,cy:390},duration:.3052,ease:"power2.inOut"},3.924);
+    tl.to("#s6-dot",{attr:{cx:300,cy:45},duration:.5232,ease:"power2.inOut"},4.2292);
+    tl.to("#s6-dot",{attr:{cx:430,cy:390},duration:.5232,ease:"power2.inOut"},4.7524);
+    tl.to("#s6-dot",{attr:{cx:600,cy:390},duration:.3052,ease:"power2.inOut"},5.2756);
+    tl.fromTo("#s6-rule",{scaleX:0},{scaleX:1,duration:.2616,ease:"power2.out"},7.1504);
+    tl.fromTo("#s6-copy",{opacity:0,y:12},{opacity:1,y:0,duration:.2616,ease:"power4.out"},7.5864);
     window.__timelines=window.__timelines||{};window.__timelines["scene-fixed"]=tl;
   </script>
 </template>

@@ -14,7 +14,7 @@
     .divider { position: absolute; left: 960px; top: 220px; width: 2px; height: 540px; background: #C5CDCA; transform-origin: top; }
   </style>
   <div id="root" data-composition-id="scene-vocabulary" data-width="1920" data-height="1080">
-    <div id="s3" class="clip" data-start="0" data-duration="21">
+    <div id="s3" class="clip" data-start="0" data-duration="16.256">
       <div id="s3-divider" class="divider"></div>
       <section class="section inputs"><p class="eyebrow">INPUTS · FROM THE RULES</p>
         <div id="s3-ut" class="variable"><span>UT</span><span>[16, 30]</span><i class="underline"></i></div>
@@ -33,17 +33,17 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s3-divider", { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: "power2.inOut" }, 0.2);
-    ["#s3-ut", "#s3-tdiff", "#s3-td", "#s3-ev"].forEach((id, i) => tl.fromTo(id, { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.3, ease: "power4.out" }, 0.35 + i * 0.34));
-    ["#s3-cs", "#s3-fs", "#s3-mo", "#s3-fn"].forEach((id, i) => tl.fromTo(id, { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.3, ease: "power4.out" }, 1.85 + i * 0.34));
-    tl.fromTo("#s3-copy", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 6.5);
-    tl.to("#s3-copy", { x: 18, duration: 0.65, ease: "power2.inOut" }, 11.0);
+    tl.fromTo("#s3-divider", { scaleY: 0 }, { scaleY: 1, duration: 0.348343, ease: "power2.inOut" }, 0.154819);
+    ["#s3-ut", "#s3-tdiff", "#s3-td", "#s3-ev"].forEach((id, i) => tl.fromTo(id, { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.232229, ease: "power4.out" }, 0.270933 + i * 0.263192));
+    ["#s3-cs", "#s3-fs", "#s3-mo", "#s3-fn"].forEach((id, i) => tl.fromTo(id, { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.232229, ease: "power4.out" }, 1.432076 + i * 0.263192));
+    tl.fromTo("#s3-copy", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.247711, ease: "power4.out" }, 5.031619);
+    tl.to("#s3-copy", { x: 18, duration: 0.503162, ease: "power2.inOut" }, 8.515048);
     ["#s3-ut", "#s3-tdiff", "#s3-td", "#s3-ev", "#s3-cs", "#s3-fs", "#s3-mo", "#s3-fn"].forEach((id,i) => {
-      const t=3.0+i*1.75;
-      tl.fromTo(id+" .underline", {scaleX:0}, { scaleX:1, duration:.22, ease:"power2.out", immediateRender:false }, t);
-      tl.to(id+" .underline", { scaleX:0, duration:.22, ease:"power2.in" }, t+.5);
-      tl.to(id, { color:"#D9693C", duration:.14 }, t);
-      tl.to(id, { color:"#182B33", duration:.2 }, t+.46);
+      const t=2.322286+i*1.354667;
+      tl.fromTo(id+" .underline", {scaleX:0}, { scaleX:1, duration:.170301, ease:"power2.out", immediateRender:false }, t);
+      tl.to(id+" .underline", { scaleX:0, duration:.170301, ease:"power2.in" }, t+0.387048);
+      tl.to(id, { color:"#D9693C", duration:.108373 }, t);
+      tl.to(id, { color:"#182B33", duration:.154819 }, t+0.356084);
     });
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-vocabulary"] = tl;

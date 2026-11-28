@@ -12,20 +12,20 @@
     .folio { position: absolute; left: 150px; bottom: 86px; font: 400 28px/1 "JetBrains Mono", monospace; color: #46575B; }
   </style>
   <div id="root" data-composition-id="scene-source" data-width="1920" data-height="1080">
-    <div id="s1-intro" class="clip" data-start="0" data-duration="3.6"><div id="s1-intro-copy" class="intro-copy"><h1 id="s1-intro-title" class="intro-title">From rule images<br>to a running controller</h1><p id="s1-intro-subtitle" class="intro-subtitle">Scanned rules → PIC control.</p><div id="s1-intro-rule" class="intro-rule"></div></div></div>
-    <div id="s1-first" class="clip" data-start="3.6" data-duration="1.0"><img id="s1-img-first" class="plate" data-start="3.6" data-duration="1.0" data-hold src="assets/screenshots/rules1.png" alt="Original rule table fragment one"><span class="folio" data-layout-ignore>SOURCE IMAGE · 01</span></div>
-    <div id="s1-a" class="clip" data-start="4.6" data-duration="1.1"><img id="s1-img-a" class="plate" data-start="4.6" data-duration="1.1" data-hold src="assets/screenshots/rules2.png" alt="Original rule table fragment two"><span class="folio" data-layout-ignore>SOURCE IMAGE · 02</span></div>
-    <div id="s1-b" class="clip" data-start="5.7" data-duration="1.2"><div id="s1-b-content" class="source-third"><img id="s1-img-b" class="plate" data-start="5.7" data-duration="1.2" data-hold src="assets/screenshots/rules3.png" alt="Original rule table fragment three"><span class="folio" data-layout-ignore>SOURCE IMAGE · 03</span></div></div>
+    <div id="s1-intro" class="clip" data-start="0" data-duration="2.973218"><div id="s1-intro-copy" class="intro-copy"><h1 id="s1-intro-title" class="intro-title">From rule images<br>to a running controller</h1><p id="s1-intro-subtitle" class="intro-subtitle">Scanned rules → PIC control.</p><div id="s1-intro-rule" class="intro-rule"></div></div></div>
+    <div id="s1-first" class="clip" data-start="2.973218" data-duration="0.825893"><img id="s1-img-first" class="plate" data-start="2.973218" data-duration="0.825893" data-hold src="assets/screenshots/rules1.png" alt="Original rule table fragment one"><span class="folio" data-layout-ignore>SOURCE IMAGE · 01</span></div>
+    <div id="s1-a" class="clip" data-start="3.799111" data-duration="0.908483"><img id="s1-img-a" class="plate" data-start="3.799111" data-duration="0.908483" data-hold src="assets/screenshots/rules2.png" alt="Original rule table fragment two"><span class="folio" data-layout-ignore>SOURCE IMAGE · 02</span></div>
+    <div id="s1-b" class="clip" data-start="4.707594" data-duration="0.991073"><div id="s1-b-content" class="source-third"><img id="s1-img-b" class="plate" data-start="4.707594" data-duration="0.991073" data-hold src="assets/screenshots/rules3.png" alt="Original rule table fragment three"><span class="folio" data-layout-ignore>SOURCE IMAGE · 03</span></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s1-intro-subtitle", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 1.1);
     tl.fromTo("#s1-intro-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "power2.out" }, 1.48);
-    tl.to("#s1-intro-copy", { opacity: 0, duration: 0.18, ease: "power2.in" }, 3.42);
-    tl.fromTo("#s1-img-first", { scale: 1.035, x: 20 }, { scale: 1, x: 0, duration: 0.46, ease: "power2.inOut" }, 3.6);
-    tl.fromTo("#s1-img-a", { scale: 1.035, x: 20 }, { scale: 1, x: 0, duration: 0.46, ease: "power2.inOut" }, 4.6);
-    tl.fromTo("#s1-img-b", { scale: 1.035, x: 20 }, { scale: 1, x: 0, duration: 0.48, ease: "power2.inOut" }, 5.7);
-    tl.to("#s1-b-content", { opacity: 0, duration: 0.18, ease: "power2.in" }, 6.72);
+    tl.to("#s1-intro-copy", { opacity: 0, duration: 0.148661, ease: "power2.in" }, 2.824557);
+    tl.fromTo("#s1-img-first", { scale: 1.035, x: 20 }, { scale: 1, x: 0, duration: 0.379911, ease: "power2.inOut" }, 2.973218);
+    tl.fromTo("#s1-img-a", { scale: 1.035, x: 20 }, { scale: 1, x: 0, duration: 0.379911, ease: "power2.inOut" }, 3.799111);
+    tl.fromTo("#s1-img-b", { scale: 1.035, x: 20 }, { scale: 1, x: 0, duration: 0.396429, ease: "power2.inOut" }, 4.707594);
+    tl.to("#s1-b-content", { opacity: 0, duration: 0.148661, ease: "power2.in" }, 5.550006);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-source"] = tl;
   </script>

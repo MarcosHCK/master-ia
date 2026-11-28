@@ -2,29 +2,87 @@
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #F2F3EF; color: #182B33; font-family: Inter, sans-serif; }
     .clip { position: absolute; inset: 0; }
-    .fragments { position: absolute; left: 130px; top: 280px; width: 860px; display: flex; align-items: center; gap: 20px; }
-    .fragment { width: 260px; height: 245px; object-fit: contain; border: 1px solid #A8B2B1; }
-    .extract { position: absolute; left: 1050px; top: 330px; width: 700px; font: 400 34px/1.65 "JetBrains Mono", monospace; color: #33464B; }
-    .file { position: absolute; left: 1050px; top: 610px; margin: 0; font: 700 74px/1 Inter, sans-serif; letter-spacing: -0.04em; color: #182B33; }
-    .file::after { content: ""; display: block; width: 100%; height: 5px; margin-top: 19px; background: #D9693C; transform-origin: left; }
-    .topline { position: absolute; top: 95px; left: 170px; font: 700 28px/1 "JetBrains Mono", monospace; letter-spacing: .08em; color: #46575B; text-transform: uppercase; }
+    .topline { position: absolute; top: 78px; left: 150px; margin: 0; font: 700 27px/1 "JetBrains Mono", monospace; letter-spacing: .08em; color: #46575B; }
+    .heading { position: absolute; top: 128px; left: 150px; margin: 0; font: 700 57px/1.04 Inter, sans-serif; letter-spacing: -.04em; color: #182B33; }
+    .source-rail { position: absolute; left: 150px; top: 300px; width: 500px; display: flex; gap: 14px; }
+    .source-rail figure { width: 157px; margin: 0; }
+    .source-rail img { width: 157px; height: 176px; object-fit: contain; border: 1px solid #A8B2B1; display: block; background: #fff; }
+    .source-rail figcaption { margin-top: 9px; font: 700 18px/1 "JetBrains Mono", monospace; color: #46575B; }
+    .process-word { position:absolute;left:150px;top:525px;margin:0;font:700 25px/1 "JetBrains Mono",monospace;letter-spacing:.04em;color:#D9693C }
+    .merge-line { position:absolute;left:650px;top:382px;width:85px;height:2px;background:#8B999B;transform-origin:left }
+    .merge-node { position:absolute;left:733px;top:368px;width:28px;height:28px;border:2px solid #8B999B;border-radius:50%;background:#F2F3EF }
+    .extract-arrow { position:absolute;left:763px;top:382px;width:43px;height:2px;background:#8B999B;transform-origin:left }
+    .extract-arrow::after { content:"";position:absolute;right:0;top:-5px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #8B999B }
+    .extract-title { position:absolute;left:820px;top:281px;margin:0;font:700 23px/1 "JetBrains Mono",monospace;letter-spacing:.05em;color:#46575B }
+    .fields { position:absolute;left:820px;top:332px;width:480px;display:grid;grid-template-columns:1fr 1fr;column-gap:34px;row-gap:22px }
+    .field { border-bottom:1px solid #B8C1BE;padding:0 0 11px;font:400 29px/1.2 "JetBrains Mono",monospace;color:#182B33;opacity:0 }
+    .field span { display:block;margin-bottom:6px;font:700 17px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:#667173 }
+    .rule-proof { position:absolute;left:820px;top:758px;width:480px;padding-top:14px;border-top:2px solid #B8C1BE;opacity:0 }
+    .rule-proof .rule-label { margin:0 0 12px;font:700 18px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:#46575B }
+    .rule-proof .antecedent { margin:0 0 10px;font:400 21px/1.45 "JetBrains Mono",monospace;color:#182B33 }
+    .rule-proof .consequent { margin:0;font:700 21px/1.45 "JetBrains Mono",monospace;color:#D9693C }
+    .convert { position:absolute;left:1350px;top:380px;width:92px;height:2px;background:#8B999B;transform-origin:left }
+    .file-block { position:absolute;left:1450px;top:300px;width:330px;opacity:0 }
+    .fis-right .declaration { font-size:21px; }
+    .file-label { margin:0 0 13px;font:700 17px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#46575B }
+    .file-name { margin:0;padding-bottom:13px;border-bottom:4px solid #D9693C;font:700 47px/1.08 Inter,sans-serif;letter-spacing:-.04em;color:#182B33 }
+    .file-detail { margin:20px 0 0;font:400 22px/1.5 "JetBrains Mono",monospace;color:#46575B }
+    .file-detail strong { color:#D9693C }
+    .honesty { position:absolute;left:150px;bottom:73px;margin:0;font:400 20px/1.3 "JetBrains Mono",monospace;color:#46575B }
+    .honesty strong { color:#D9693C }
   </style>
   <div id="root" data-composition-id="scene-rules" data-width="1920" data-height="1080">
-    <div id="s2" class="clip" data-start="0" data-duration="5">
-      <span class="topline" data-layout-ignore>IMAGE → TEXT → SOURCE FILE</span>
-      <div id="s2-fragments" class="fragments"><img id="s2-img1" class="fragment" data-hold src="assets/screenshots/rules1.png" alt="Source table fragment 1"><img id="s2-img2" class="fragment" data-hold src="assets/screenshots/rules2.png" alt="Source table fragment 2"><img id="s2-img3" class="fragment" data-hold src="assets/screenshots/rules3.png" alt="Source table fragment 3"></div>
-      <div id="s2-extract" class="extract"><span id="s2-input-list">UT · Tdiff · TD · EV</span><br><span id="s2-output-list">CS · Fs · Mo · Fn</span></div>
-      <p id="s2-file" class="file">system.rules</p>
+    <div id="s2" class="clip" data-start="0" data-duration="5.832917">
+      <p class="topline" data-layout-ignore>CONCEPTUAL OCR · SOURCE-DERIVED EXAMPLE</p>
+      <h1 id="s2-heading" class="heading">From scanned table to structured rules</h1>
+
+      <div id="s2-sources" class="source-rail">
+        <figure><img id="s2-img1" data-hold src="assets/screenshots/rules1.png" alt="Unaltered rule table source image one"><figcaption>IMAGE · 01</figcaption></figure>
+        <figure><img id="s2-img2" data-hold src="assets/screenshots/rules2.png" alt="Unaltered rule table source image two"><figcaption>IMAGE · 02</figcaption></figure>
+        <figure><img id="s2-img3" data-hold src="assets/screenshots/rules3.png" alt="Unaltered rule table source image three"><figcaption>IMAGE · 03</figcaption></figure>
+      </div>
+      <p id="s2-process-word" class="process-word" data-layout-ignore>READ → EXTRACT</p>
+      <div id="s2-merge-line" class="merge-line" data-layout-ignore></div>
+      <div id="s2-merge-node" class="merge-node" data-layout-ignore></div>
+      <div id="s2-extract-arrow" class="extract-arrow" data-layout-ignore></div>
+
+      <p id="s2-extract-title" class="extract-title">DECLARATIONS · system.rules</p>
+      <div class="fields">
+        <div id="s2-ut" class="field"><span>INPUT 01</span>UT [16, 30]<br>low · optimal · high</div>
+        <div id="s2-tdiff" class="field"><span>INPUT 02</span>Tdiff [−5, 5]<br>negative · zero · positive · large</div>
+        <div id="s2-td" class="field"><span>INPUT 03</span>TD [5, 20]<br>optimal · humid</div>
+        <div id="s2-ev" class="field"><span>INPUT 04</span>EV [0, 10]<br>low · high</div>
+      </div>
+      <div id="s2-rule-proof" class="rule-proof">
+        <p class="rule-label">RULE 41 · SOURCE ROW, NOT GENERATED EXAMPLE</p>
+        <p class="antecedent">UT optimal · Tdiff zero<br>TD humid · EV high</p>
+        <p class="consequent">CS medium · Fs fast<br>Mo de · Fn toward</p>
+      </div>
+
+      <div id="s2-convert" class="convert" data-layout-ignore></div>
+      <div id="s2-file" class="file-block">
+        <p class="file-label">STRUCTURED OUTPUT</p>
+        <p class="file-name">system.rules</p>
+        <p class="file-detail">4 inputs · 4 outputs<br><strong>48 numbered rules</strong></p>
+      </div>
+      <p class="honesty"><strong>Illustration:</strong> steps are conceptual; the supplied source images remain unchanged.</p>
     </div>
   </div>
-    tl.fromTo("#s2-img3", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.28, ease: "power4.out" }, 0.9);
-    tl.fromTo("#s2-input-list", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power4.out" }, 1.55);
-    tl.fromTo("#s2-output-list", { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power4.out" }, 2.1);
-    tl.fromTo("#s2-fragments", { x: 0 }, { x: 24, duration: 0.55, ease: "power2.inOut" }, 2.6);
-    tl.fromTo("#s2-file", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 2.05);
-    tl.fromTo("#s2-extract", { x: 0 }, { x: 28, duration: 0.7, ease: "power2.inOut" }, 2.9);
-    tl.fromTo("#s2-file", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 2.05);
-    tl.fromTo("#s2-extract", { x: 0 }, { x: 28, duration: 0.7, ease: "power2.inOut" }, 2.9);
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-heading", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.141657, ease: "power4.out" }, 0.033331);
+    tl.fromTo("#s2-sources", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.166655, ease: "power4.out" }, 0.158322);
+    tl.fromTo("#s2-process-word", { opacity: 0 }, { opacity: 1, duration: 0.099993, ease: "power4.out" }, 0.33331);
+    ["#s2-img1", "#s2-img2", "#s2-img3"].forEach((id, i) => tl.fromTo(id, { opacity: 0.35 }, { opacity: 1, duration: 0.09166, ease: "power2.out" }, 0.437469 + i * 0.216651));
+    tl.fromTo("#s2-merge-line", { scaleX: 0 }, { scaleX: 1, duration: 0.158322, ease: "power2.inOut" }, 1.166583);
+    tl.fromTo("#s2-merge-node", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.09166, ease: "power4.out" }, 1.270743);
+    tl.fromTo("#s2-extract-arrow", { scaleX: 0 }, { scaleX: 1, duration: 0.099993, ease: "power2.inOut" }, 1.333238);
+    tl.fromTo("#s2-extract-title", { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.116658, ease: "power4.out" }, 1.395734);
+    ["#s2-ut", "#s2-tdiff", "#s2-td", "#s2-ev"].forEach((id, i) => tl.fromTo(id, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.099993, ease: "power4.out" }, 1.666548 + i * 0.22915));
+    tl.fromTo("#s2-rule-proof", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.124991, ease: "power4.out" }, 2.499821);
+    tl.fromTo("#s2-convert", { scaleX: 0 }, { scaleX: 1, duration: 0.158322, ease: "power2.inOut" }, 3.458086);
+    tl.fromTo("#s2-file", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.133324, ease: "power4.out" }, 3.562246);
+    tl.to("#s2-process-word", { opacity: 0.55, duration: 0.104159 }, 3.791396);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-rules"] = tl;
   </script>

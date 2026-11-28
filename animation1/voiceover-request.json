@@ -1,0 +1,59 @@
+{
+  "provider": "kokoro",
+  "voice": "am_michael",
+  "lang": "en",
+  "speed": 0.95,
+  "lines": [
+    {
+      "id": "01-source",
+      "text": "Three scanned rule images become a controller that can run on a PIC."
+    },
+    {
+      "id": "02-ocr",
+      "text": "Here, the images lead to a structured rule file. This is a conceptual reconstruction."
+    },
+    {
+      "id": "03-vocabulary",
+      "text": "Four inputs and four outputs each have a range and named fuzzy sets. Together, those labels let the rule table describe how the controller should respond. There are forty-eight rules; we'll follow one example rather than read them all."
+    },
+    {
+      "id": "04-fis-generation",
+      "text": "The rule file supplies names, ranges, labels and rules. An existing FIS template supplies the system settings and membership shapes. The FIS generator combines both to update the system FIS."
+    },
+    {
+      "id": "05-simulink",
+      "text": "Separately, Simulink runs the fuzzy-controller model from the FIS. It does not generate C tables."
+    },
+    {
+      "id": "06-c-tables",
+      "text": "For firmware, a different script reads the FIS directly. It converts the fuzzy definitions and rule links into fixed-point C tables."
+    },
+    {
+      "id": "07-header",
+      "text": "The generated header is included by the C source and compiled into firmware; it is not uploaded separately to the PIC."
+    },
+    {
+      "id": "08-curves",
+      "text": "A membership curve gives each input value a degree of belonging. These source plots show the shapes and their overlaps."
+    },
+    {
+      "id": "09-fixed-point",
+      "text": "In C, membership uses an integer scale from zero to one thousand. For each rule, the evaluator takes the minimum of its input memberships. It then combines active output shapes by maximum. The fixed-point port follows the same fuzzy logic without floating-point membership calculations."
+    },
+    {
+      "id": "10-input-vector",
+      "text": "Now a selected ten-bit A D C vector enters the evaluator. Five hundred eighty-five maps to U T twenty-four; five hundred twelve to T-diff zero; eight hundred eighty-seven to T D eighteen; and eight hundred nineteen to E V eight."
+    },
+    {
+      "id": "11-rule-41",
+      "text": "Those values match Rule forty-one: optimal, zero, humid, high. The rule points to medium, fast, de, toward."
+    },
+    {
+      "id": "12-centroid-circuit",
+      "text": "Centroid defuzzification returns four outputs: C S fifty, F S eighty, M O sixteen and F N eighty-four. The inputs reach the PIC through four potentiometers. Motor commands leave through gate resistors and MOSFET switches, not directly from PIC pins. Here, M O is below the LED threshold, so the LED stays off. F N crosses its threshold and commands the servo to ninety degrees. The displayed motor commands are fifty and eighty percent."
+    }
+  ],
+  "bgm": {
+    "mode": "none"
+  }
+}

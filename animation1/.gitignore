@@ -4,7 +4,15 @@
 /media/
 /node_modules/
 
+# Locally generated voice/music assets and timing guides are delivered separately.
+/assets/voice/
+/assets/bgm/
+/renders/voiceover-*.wav
+/renders/voiceover-*.json
+
 /assets/**/*
 /renders/**/*
+/scripts/**/*
 /.hyperframes/**/*
 /.thumbnails/**/*
+/.waveform-cache/**/*

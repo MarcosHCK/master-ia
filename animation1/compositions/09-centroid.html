@@ -35,7 +35,7 @@
     .component-state { fill:#D9693C;font:700 19px "JetBrains Mono",monospace;opacity:0 }
   </style>
   <div id="root" data-composition-id="scene-centroid-loop" data-width="1920" data-height="1080">
-    <div id="s9-integrated" class="clip" data-start="0" data-duration="60">
+    <div id="s9-integrated" class="clip" data-start="0" data-duration="34.890833">
       <p class="kicker">ILLUSTRATIVE · EVALUATOR-VERIFIED</p>
       <h1 id="s9-title" class="title">One checked vector, wired to the PIC.</h1>
       <p id="s9-subtitle" class="subtitle">Centroid outputs become real component signals — not direct motor or servo power.</p>
@@ -222,29 +222,29 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s9-title", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.12);
-    tl.fromTo("#s9-subtitle", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.42);
+    tl.fromTo("#s9-title", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.818259, ease: "power4.out" }, 0.245478);
+    tl.fromTo("#s9-subtitle", { opacity: 0 }, { opacity: 1, duration: 0.613694 }, 0.859172);
     ["#s9-in0", "#s9-in1", "#s9-in2", "#s9-in3"].forEach((id, i) => {
-      tl.fromTo(id, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.26, ease: "power4.out" }, 0.8 + i * 0.24);
+      tl.fromTo(id, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.531869, ease: "power4.out" }, 1.636001 + i * 0.4908);
     });
     ["#s9-out-cs", "#s9-out-fs", "#s9-out-mo", "#s9-out-fn"].forEach((id, i) => {
-      tl.fromTo(id, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 2.2 + i * 0.32);
+      tl.fromTo(id, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.572908, ease: "power4.out" }, 4.839377 + i * 0.654194);
     });
     ["#s9-pot-dot0", "#s9-pot-dot1", "#s9-pot-dot2", "#s9-pot-dot3"].forEach((id, i) => {
-      tl.fromTo(id, { attr: { cx: 315 }, opacity: 0 }, { attr: { cx: 640 }, opacity: 1, duration: 0.64, ease: "power2.inOut" }, 4.2 + i * 0.42);
-      tl.to(`#s9-an${i}-path`, { strokeDashoffset: 0, opacity: 1, duration: 0.64, ease: "power2.inOut" }, 4.2 + i * 0.42);
+      tl.fromTo(id, { attr: { cx: 315 }, opacity: 0 }, { attr: { cx: 640 }, opacity: 1, duration: 1.311491, ease: "power2.inOut" }, 8.607305 + i * 0.86073);
+      tl.to(`#s9-an${i}-path`, { strokeDashoffset: 0, opacity: 1, duration: 1.311491, ease: "power2.inOut" }, 8.607305 + i * 0.86073);
     });
-    tl.to("#s9-rb1-path", { strokeDashoffset: 0, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 8.4);
-    tl.to("#s9-out-dot-m1", { attr: { cx: 1180, cy: 261 }, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 8.4);
-    tl.to("#s9-rb2-path", { strokeDashoffset: 0, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 10.0);
-    tl.to("#s9-out-dot-m2", { attr: { cx: 1430, cy: 261 }, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 10.0);
-    tl.to("#s9-rb0-path", { strokeDashoffset: 0, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 12.0);
-    tl.to("#s9-rb3-path", { strokeDashoffset: 0, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 13.0);
-    tl.fromTo("#s9-led-state", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 12.0);
-    tl.fromTo("#s9-servo-state", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 13.0);
-    tl.to("#s9-out-dot-led", { attr: { cx: 1170, cy: 375 }, opacity: 1, duration: 0.65, ease: "power2.inOut" }, 12.0);
-    tl.to("#s9-out-dot-servo", { attr: { cx: 1320, cy: 440 }, opacity: 1, duration: 0.65, ease: "power2.inOut" }, 13.0);
-    tl.to("#s9-out-dot-m1,#s9-out-dot-m2,#s9-out-dot-led,#s9-out-dot-servo", { opacity: 0.22, duration: 0.4 }, 16.0);
+    tl.to("#s9-rb1-path", { strokeDashoffset: 0, opacity: 1, duration: 1.637351, ease: "power2.inOut" }, 17.201182);
+    tl.to("#s9-out-dot-m1", { attr: { cx: 1180, cy: 261 }, opacity: 1, duration: 1.637351, ease: "power2.inOut" }, 17.201182);
+    tl.to("#s9-rb2-path", { strokeDashoffset: 0, opacity: 1, duration: 1.637351, ease: "power2.inOut" }, 20.48115);
+    tl.to("#s9-out-dot-m2", { attr: { cx: 1430, cy: 261 }, opacity: 1, duration: 1.637351, ease: "power2.inOut" }, 20.48115);
+    tl.to("#s9-rb0-path", { strokeDashoffset: 0, opacity: 1, duration: 1.637351, ease: "power2.inOut" }, 24.578327);
+    tl.to("#s9-rb3-path", { strokeDashoffset: 0, opacity: 1, duration: 1.637351, ease: "power2.inOut" }, 26.625041);
+    tl.fromTo("#s9-led-state", { opacity: 0 }, { opacity: 1, duration: 0.613694 }, 24.578327);
+    tl.fromTo("#s9-servo-state", { opacity: 0 }, { opacity: 1, duration: 0.613694 }, 26.625041);
+    tl.to("#s9-out-dot-led", { attr: { cx: 1170, cy: 375 }, opacity: 1, duration: 1.330635, ease: "power2.inOut" }, 24.578327);
+    tl.to("#s9-out-dot-servo", { attr: { cx: 1320, cy: 440 }, opacity: 1, duration: 1.330635, ease: "power2.inOut" }, 26.625041);
+    tl.to("#s9-out-dot-m1,#s9-out-dot-m2,#s9-out-dot-led,#s9-out-dot-servo", { opacity: 0.22, duration: 0.818259 }, 32.758981);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-centroid-loop"] = tl;
   </script>

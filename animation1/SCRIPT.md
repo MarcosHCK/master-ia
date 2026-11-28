@@ -2,15 +2,15 @@
 
 **Working title:** From Rule Images to a Running Controller  
 **Form:** Animated explainer screenplay; not animation code  
-**Target runtime:** 3:40 (220 seconds)
+**Target runtime:** 2:49.6 (169.565166667 seconds; within the five-minute maximum)
 **Frame:** 1920×1080, 30 fps, 16:9  
-**Voice:** No voice-over. Music, restrained sound effects, and on-screen copy tell the story.  
+**Voice:** Twelve user-approved narration clips are active; the requested disclaimer phrases and redundant closing take are excluded from the mix. The closing scene remains silent. Music remains on hold; restrained sound effects and on-screen copy remain part of the sound design.
 **Story spine:** The three source images become `system.rules` and `system.fis`; a linked Simulink model provides a simulation interlude, then the FIS becomes private fixed-point tables compiled into firmware. One checked input example then travels through the evaluator to the PIC outputs.
 
 ## Production rules for this screenplay
 
-- The opening begins with the title “From rule images to a running controller” alone for 1.1 seconds. The subtitle “Scanned rules → PIC control.” appears at 1.1 seconds and remains with it until 3.4 seconds; source-table images follow at 3.6 seconds. Keep those source images unchanged and at their correct aspect ratios.
-- The stated OCR step is based on the user's account: the three images were supplied to an LLM chat for OCR, and the extracted content was formatted as `report12/system.rules`. There is no supplied screenshot of that chat. Show this as a typographic image-to-text-to-file transformation; **do not invent an LLM chat window or imply a specific model/interface**.
+- The opening begins with the title “From rule images to a running controller” alone for 1.1 seconds. The subtitle “Scanned rules → PIC control.” appears at 1.1 seconds; the three source images follow during the remainder of the first narration line. Keep those source images unchanged and at their correct aspect ratios.
+- The stated OCR step is based on the user's account: the three images were supplied to an LLM chat for OCR, and the extracted content was formatted as `report12/system.rules`. There is no supplied screenshot of that chat. Illustrate the process with an explicit conceptual, source-derived diagram—not a recreated OCR application or chat. Preserve actual declaration names/ranges and label Rule 41 as a representative source row. Do not imply that the exact depicted intermediate steps or layout are a literal capture of the OCR interaction.
 - One genuine MATLAB/Simulink screenshot has been supplied at `assets/screenshots/simulink-model.jpg`; use it as the actual application image, preserve its content/aspect ratio, and do not redraw its interface. No VS Code or MATLAB/Octave screenshots beyond this one are supplied. Other file views must remain source-derived typography, not counterfeit application screenshots.
 - Any decorative code excerpt is taken verbatim from the cited project file. Graphics may explain code, but cannot suggest that a mock interface is a real screenshot.
 - One worked example is labeled **illustrative / evaluator-verified**, not as a hardware capture. Its readings and outputs were checked by compiling `report12/fuzzy.c` with a small external test harness; no project source was modified for that check.
@@ -19,14 +19,14 @@
 ## Screenplay
 
 ### 1. INTRODUCTION + THE SOURCE — THREE RULE IMAGES  
-**00:00–00:06.9**
+**00:00–00:05.698667**
 
 **PICTURE / ACTION**  
-Open on **“From rule images to a running controller”** alone for exactly 1.1 seconds; do not show the rule image or any other copy during this hold. At 1.1 seconds, reveal **“Scanned rules → PIC control.”** Keep the title present as the subtitle lands, and hold both until 3.4 seconds. Clear the card, then begin the source-table sequence at 3.6 seconds with `rules1.png` → `rules2.png` → `rules3.png`. Give each authentic image a clear glimpse with a slight framing move. Fade out the final image and its folio together over the last 0.18 seconds; cut directly into the OCR/source-file scene once it has fully faded. Do not add a separate count-only end card or alter the table contents.
+Open on **“From rule images to a running controller”** alone for exactly 1.1 seconds; do not show the rule image or any other copy during this hold. At 1.1 seconds, reveal **“Scanned rules → PIC control.”** As the narration finishes, move through the three original source tables: `rules1.png` → `rules2.png` → `rules3.png`. Give each authentic image a short clear glimpse with a slight framing move. Fade the last image and its folio together just before the cut to the OCR/source-file scene. Do not add a count-only end card or alter the table contents.
 
 **ON-SCREEN COPY**  
 **00:00–00:01.1 — “From rule images to a running controller” only.**  
-**00:01.1–00:03.4 — title + “Scanned rules → PIC control.”**  
+**00:01.1 onward — title + “Scanned rules → PIC control.” until the source-image transition.**
 **“SOURCE IMAGE · 01”** → **“SOURCE IMAGE · 02”** → **“SOURCE IMAGE · 03”**; the final image fades out before the OCR/source-file scene.
 
 **SOUND**  
@@ -38,19 +38,19 @@ A measured, curious music bed begins. Three restrained image-arrival ticks; no f
 - `/home/marcos/Documents/projects/master/ia/animation1/media/rules3.png` — rule 25 onward through rule 48.
 
 ### 2. OCR BECOMES A SOURCE FILE  
-**00:06.9–00:11.9**
+**00:05.698667–00:11.531583**
 
 **PICTURE / ACTION**  
-The three image fragments converge on a simple, labeled **LLM-assisted OCR** step. A few extracted words/columns resolve into a compact text-table motif, then snap into the filename `system.rules`. This is a quick editorial transformation—not a recreation of a chat window or a claim about a particular LLM interface.
+Show the three unchanged source images as inputs to a clearly labeled **CONCEPTUAL OCR · SOURCE-DERIVED EXAMPLE** diagram. A “READ → EXTRACT” cue leads to representative declarations from the actual `system.rules`: `UT [16, 30]` with `low / optimal / high`, `Tdiff [-5, 5]` with `negative / zero / positive / large`, `TD [5, 20]`, and `EV [0, 10]`. Briefly highlight actual Rule 41 (`optimal · zero · humid · high` → `medium · fast · de · toward`) as a source-row example, then resolve the declarations and numbered rows into the `system.rules` source-file name. Hold the qualification that the visualized extraction steps are conceptual; preserve all screenshot pixels and do not present any invented intermediate as a literal OCR result, GUI, or chat capture.
 
 **ON-SCREEN COPY**  
-**“LLM-assisted OCR”** → **“`system.rules`”**
+Three unchanged source images → **CONCEPTUAL OCR** → source-derived declarations + Rule 41 example → **`system.rules`** (4 inputs · 4 outputs · 48 numbered rules)
 
 **SOUND**  
 One soft text-set sound; the music pulse carries directly into the next development step.
 
 ### 3. GIVE THE RULES A VOCABULARY  
-**00:11.9–00:32.9**
+**00:11.531583–00:27.787583**
 
 **PICTURE / ACTION**  
 From the actual declarations at the top of `system.rules`, bring four input names in from the left and four output names from the right. Keep the layout relational, not as a row of cards. Add each variable's membership labels and range as it is named; the full 48-row table stays out of view.
@@ -64,21 +64,21 @@ Ranges appear with their labels: `UT [16, 30]`, `Tdiff [-5, 5]`, `TD [5, 20]`, `
 Four low, distinct ticks for the inputs; four answering ticks for the outputs. No synthesized chimes.
 
 ### 4. RULE TABLE TO FUZZY INFERENCE SYSTEM  
-**00:32.9–01:06.9**
+**00:27.787583–01:08.72625**
 
 **PICTURE / ACTION**  
-Show the generation path and its simulation interlude as a compact source-derived flow:
+Show both generation pipelines with their inputs and outputs distinct; do not imply Simulink produces the C header:
 
-1. **00:32.9–00:45.9 (13 s):** `system.rules` plus the existing `system.fis` template pass through `generate_fis.py` and produce the updated `system.fis`. The rules file supplies names, labels, ranges, and rules; the template supplies system settings and membership-function shapes matched by label. The default template and output are the same `system.fis` path.
-2. **00:45.9–00:53.9 (8 s):** Insert the supplied screenshot `assets/screenshots/simulink-model.jpg` as genuine MATLAB/Simulink evidence, preserving its 1920×1020 aspect ratio. Its refreshed Current Folder shows `report12/report.slx`, `report12/system.fis`, and `report12/system.rules`. Pan from its four Constant/Slider Gain inputs through the Mux and Fuzzy Logic Controller to the Display. The staged `.slx` controller block references `report12/system.fis`, matching the visible file tree. The screenshot's four slider values `{19.2719, 0.11521, 12.2581, 8.3871}` were evaluated with the current FIS in Octave and yield `{26.0980, 80, 0.8344, 0.8344}`, matching the rounded Display values. Label these as screenshot/Simulink-example values, distinct from the C evaluator vector later. The `.slx` UT slider lower bound is 18 while the FIS UT domain begins at 16; preserve that difference in the source note. This is a fuzzy-controller model simulation, not an electrical circuit/plant simulation.
-3. **00:53.9–01:01.9 (8 s):** From the simulation image, transition to the actual `system.fis` entering `generate_fuzzy_tables.py`, which produces the private C header `fuzzytables.h`. This is a pipeline interlude: the generator reads `system.fis` directly; Simulink verifies/runs the controller model but is not an input to the header generator.
-4. **01:01.9–01:06.9 (5 s):** Make a fast, source-faithful pan through the generated header: glimpse its fixed-point input ranges, membership tables, output tables, and rule array, including `FUZZY_RULE_COUNT 48u`. Keep the pan quick but legible; it is an overview, not a reading of all 48 rows. End by showing `fuzzy.c` including `fuzzytables.h`, then the C build resolving into the PIC firmware. The header is compiled into firmware; it is not separately copied or loaded onto the microcontroller.
+1. **00:27.787583–00:43.57425 (15.786667 s):** Visually separate the contributions. `system.rules` supplies the names, ranges, labels and 48 rules; the existing `system.fis` template supplies settings and membership-function shapes. The conceptual `generate_fis.py` node matches membership functions by label, updates the rules, and produces the updated `system.fis`. Show the path into the generator from both sources and the output leaving it. The template and output use the same `system.fis` path. Any membership-shape examples are explanatory marks based on the source template, not screenshots.
+2. **00:43.57425–00:50.93425 (7.36 s):** Insert the supplied screenshot `assets/screenshots/simulink-model.jpg` as genuine MATLAB/Simulink evidence, preserving its 1920×1020 aspect ratio. Its refreshed Current Folder shows `report12/report.slx`, `report12/system.fis`, and `report12/system.rules`. Pan from its four Constant/Slider Gain inputs through the Mux and Fuzzy Logic Controller to the Display. The staged `.slx` controller block references `report12/system.fis`, matching the visible file tree. The screenshot's four slider values `{19.2719, 0.11521, 12.2581, 8.3871}` were evaluated with the current FIS in Octave and yield `{26.0980, 80, 0.8344, 0.8344}`, matching the rounded Display values. Label these as screenshot/Simulink-example values, distinct from the C evaluator vector later. The `.slx` UT slider lower bound is 18 while the FIS UT domain begins at 16; preserve that difference in the source note. This is a fuzzy-controller model simulation, not an electrical circuit/plant simulation.
+3. **00:50.93425–01:00.235583 (9.301333 s):** Show the separate path `system.fis` → `generate_fuzzy_tables.py` → `fuzzytables.h`. The generator reads the FIS directly, uses hundredths for input parameters and normalized `0–100` output shapes, and encodes rule labels as indexed C records. Simulink verifies/runs the controller model but is not an input to this table generator.
+4. **01:00.235583–01:08.72625 (8.490667 s):** Give the actual generated-header structure time to read: `input_min[]`, `input_span[]`, `input_mfs[][]`, `output_mfs[][]`, `FUZZY_RULE_COUNT 48u`, and `fuzzy_rules[48]`. Show the actual `fuzzy.c` include relationship and resolve to the firmware build. The header is compiled into firmware; it is not separately copied or loaded onto the microcontroller.
 
 **ON-SCREEN COPY**  
-**“1 · Rules + FIS template → `system.fis`”**
-**“2 · Simulink controller-model simulation”**
-**“3 · `system.fis` → `generate_fuzzy_tables.py` → `fuzzytables.h`”**
-**“4 · Private tables included by `fuzzy.c` → compiled firmware”**
+**“system.rules + existing FIS template → `generate_fis.py` → updated `system.fis`”**
+**“Simulink controller-model simulation · separate evidence”**
+**“`system.fis` → `generate_fuzzy_tables.py` → `fuzzytables.h`”**
+**“`fuzzy.c` includes generated tables → firmware build”**
 
 **FAST FILE PANS / READABLE DETAILS**
 1. `report12/system.rules`: declaration lines and the aligned rule-table header, then a short sweep over numbered rows.  
@@ -93,7 +93,7 @@ A restrained mechanical rhythm joins the music as the stages proceed. Let the ac
 `generate_fis.py` defaults `--rules` to `system.rules`, `--template` to the existing `system.fis`, and `--output` to that same path. It carries matching membership-function shapes forward from the template. The refreshed screenshot's MATLAB Current Folder visibly lists `report12/report.slx`, `report12/system.fis`, and `report12/system.rules`. The staged `.slx` controller block references `report12/system.fis`; from the repo root, that resolves to the current `system.fis`. The model's Slider Gain values `{19.2719, 0.11521, 12.2581, 8.3871}` evaluated through the current FIS in Octave to `{26.0980, 80, 0.8344, 0.8344}`, matching the screenshot's rounded Display values `{26.1, 80, 0.8344, 0.8344}`. Keep these Simulink values distinct from the later C-vector example. The model's UT slider lower bound is 18 while the FIS UT range is `[16,30]`; preserve that difference. The actual `generate_fuzzy_tables.py` reads `system.fis` directly and writes the generated, git-ignored `fuzzytables.h`; Simulink does not generate that header. `fuzzy.c` includes the header, so its tables become part of compiled firmware. The header is not a separate file transferred to the PIC.
 
 ### 5. SEE THE MEMBERSHIP CURVES  
-**01:06.9–01:22.9**
+**01:08.72625–01:16.491583**
 
 **PICTURE / ACTION**  
 Use genuine plot files already generated for report12. Begin with `assets/mfs/UT.png`, then transition to `assets/mfs/Tdiff.png`. Trace the existing curves and labels without redrawing them into a different result. A small source label identifies `plot_membership_functions.m` as the plotter.
@@ -106,7 +106,7 @@ Use genuine plot files already generated for report12. Begin with `assets/mfs/UT
 The music opens slightly; a soft line-draw sound follows each plotted curve.
 
 ### 6. PORT THE LOGIC TO FIXED-POINT C  
-**01:22.9–01:46.9**
+**01:16.491583–01:37.419583**
 
 **PICTURE / ACTION**  
 Move from one real membership curve into a verbatim excerpt from `fuzzy.c`. Show the integer membership scale and fixed-point parameters, then the rule loop. Animate one membership strength clipping the rule strength; combine the active consequents with max aggregation. Keep only the relevant source lines and the diagram needed to explain them.
@@ -121,7 +121,7 @@ Move from one real membership curve into a verbatim excerpt from `fuzzy.c`. Show
 `fuzzy.c` scales membership strengths to `0–1000`; the rule count is 48. Depict min/max operations as the code implements them.
 
 ### 7. ONE INPUT VECTOR ENTERS  
-**01:46.9–02:11.9**
+**01:37.659583–01:55.120833**
 
 **PICTURE / ACTION**  
 Introduce a labeled illustrative 10-bit ADC vector. It travels through the evaluator's linear input mapping; each converted value lands on its corresponding existing membership plot. Make clear that these are selected demonstration values, not live readings from connected hardware.
@@ -135,7 +135,7 @@ Introduce a labeled illustrative 10-bit ADC vector. It travels through the evalu
 Four quiet ticks as the converted values land. The rhythm pauses once all four are in place.
 
 ### 8. RULE 41 FIRES  
-**02:11.9–02:34.9**
+**01:55.120833–02:09.574333**
 
 **PICTURE / ACTION**  
 Return to the actual `assets/screenshots/rules3.png`. Magnify the real row 41 without redrawing or altering it. Connect the worked example's labels to that row. Then transform the four antecedents into four consequents, preserving the table's actual spelling and case in the evidence insert.
@@ -153,7 +153,7 @@ One low impact as the real row is framed; a short, distinct tick for each conseq
 In this selected vector, the input values land at the peaks/plateaus for `optimal`, `zero`, `humid`, and `high`, so rule 41 is the matching rule. The row shown is from `/home/marcos/Documents/projects/master/ia/report12/system.rules` and the supplied screenshot `assets/screenshots/rules3.png`.
 
 ### 9. CENTROID OUTPUTS → CONNECTED PIC CIRCUIT  
-**02:34.9–03:34.9**
+**02:09.574333–02:44.465167**
 
 **PICTURE / ACTION**  
 Unify the evaluator result and PIC hardware in one continuous schematic scene. Keep the verified ADC vector and all four returned values in a readable data strip above the circuit, so the viewer can match each number to its physical path. Show four standard potentiometer/resistor symbols across shared `VDD` and `GND` rails, each with a wiper arrow and wire into generic PIC analog inputs `RA0/AN0` through `RA3/AN3`. The controller routes `RB1` and `RB2` through separate 1 kΩ gate resistors to two `IRLZ44N` low-side MOSFET switches; each type-130 motor has its own motor-supply branch and flyback diode. `RB0` reaches LED1 through a current-limiting resistor; for this vector the LED is off. `RB3` supplies only the servo control signal; S1 uses a separate supply. Show PIC ground, both motor returns, potentiometer ground, and servo-supply ground joined at common ground. Reveal the four wiper signals in order, then trace the four output signals to their matching loads. Do not invent a PIC package pinout or imply a PIC output pin directly powers any actuator.
@@ -177,7 +177,7 @@ The three user-provided rule-table screenshots appear after the title and are al
 
 | Screenplay use | Supplied source path | Notes |
 | --- | --- | --- |
-| First source image after the title | `assets/screenshots/rules1.png` | Byte-identical staged copy; starts at 3.6 s, following the title-only hold and subtitle. |
+| First source image after the title | `assets/screenshots/rules1.png` | Byte-identical staged copy; starts at 2.973218 s after the title and opening narration. |
 | Rules 2–24 and partial row 25 | `assets/screenshots/rules2.png` | Byte-identical staged copy; keep table text legible. |
 | Rule 25 through rule 48 | `assets/screenshots/rules3.png` | Byte-identical staged copy; revisit this image for row 41. |
 | Simulink controller model | `assets/screenshots/simulink-model.jpg` | Byte-identical 1920×1020 screenshot; preserve the application image and labels. |
@@ -195,4 +195,4 @@ Source copies are staged at `assets/screenshots/rules1.png`, `assets/screenshots
 - Fixed-point evaluator: `/home/marcos/Documents/projects/master/ia/report12/fuzzy.c` and `/home/marcos/Documents/projects/master/ia/report12/fuzzy.h`.
 - PIC loop, peripherals, and LCD: `/home/marcos/Documents/projects/master/ia/report12/main.c`, `/home/marcos/Documents/projects/master/ia/report12/lcd.c`, `/home/marcos/Documents/projects/master/ia/report12/lcd.h`, and `/home/marcos/Documents/projects/master/ia/report12/README.md`.
 - Worked vector was compiled and run against the current `fuzzy.c`: ADC `{585, 512, 887, 819}` maps to `{UT=24.0, Tdiff=0.0, TD=18.0, EV=8.0}` and returns `{CS=50, Fs=80, Mo=16, Fn=84}`. The test harness was temporary and is not part of the project.
-- The screenplay is implemented in `/home/marcos/Documents/projects/master/ia/animation1/index.html` and `compositions/01-source.html` through `11-close.html`. The supplied rule-table and Simulink images remain byte-preserved under `assets/screenshots/`. The 220-second runtime is unchanged; no delivery render has been made; soundtrack integration remains pending in `AUDIO_PLAN.md`.
+- The screenplay is implemented in `/home/marcos/Documents/projects/master/ia/animation1/index.html` and `compositions/01-source.html` through `11-close.html`. The supplied rule-table and Simulink images remain byte-preserved under `assets/screenshots/`. The current 169.565166667-second (2:49.6) timeline is below the five-minute maximum; the input-to-Rule-41 cut uses an 80 ms VO handoff with the later sequence rippled in sync. No delivery render has been made; soundtrack integration remains on hold in `AUDIO_PLAN.md`.
