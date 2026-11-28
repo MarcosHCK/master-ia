@@ -21,12 +21,20 @@
       "text": "The rule file supplies names, ranges, labels and rules. An existing FIS template supplies the system settings and membership shapes. The FIS generator combines both to update the system FIS."
     },
     {
+      "id": "14-fis-labels",
+      "text": "It matches labels to existing curves; rules become FIS indices."
+    },
+    {
       "id": "05-simulink",
       "text": "Separately, Simulink runs the fuzzy-controller model from the FIS. It does not generate C tables."
     },
     {
       "id": "06-c-tables",
       "text": "For firmware, a different script reads the FIS directly. It converts the fuzzy definitions and rule links into fixed-point C tables."
+    },
+    {
+      "id": "15-c-table-scale",
+      "text": "It checks FIS support, then scales inputs and output curves for fixed-point tables."
     },
     {
       "id": "07-header",

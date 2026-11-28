@@ -14,9 +14,9 @@ The film should explain both **what the program does** and **how its pieces were
 
 ## Runtime and delivery assumptions
 
-- Target length: **3–4 minutes**; current cut is **2:49.6** (169.565166667 seconds) after the latest narration edits; hard maximum: **5 minutes**.
+- Target length: **3–4 minutes**; expanded picture cut is **3:01.6** (181.565166667 seconds), including two added generator explanations; hard maximum: **5 minutes**. All active narration is mounted.
 - Default output: **1920×1080, 30 fps** in HyperFrames.
-- Intended sound: instrumental music and action-tied sound effects; no voiceover. The exact source is pending; see `AUDIO_PLAN.md`.
+- Fourteen voiceover clips are active, including the two synthesized generator explanations. Music and action-tied sound remain a separate pending handoff; see `AUDIO_PLAN.md`.
 - Use original diagrams and graphic representations for the algorithm and hardware. For MATLAB/Octave and VS Code workflow shots, use only pre-made screenshots whose paths you provide in the script. Do not capture, fabricate, or redraw those applications' interfaces. If no screenshot is provided for a planned beat, leave it pending or replace it with an accurate diagram or source-code excerpt.
 
 ## Source-of-truth material
@@ -73,11 +73,12 @@ Proposed logical flow (for planning only; not yet the movie script):
 
 ## Animation readiness
 
-- The screenplay and current 3:03.8 cut are in `/home/marcos/Documents/projects/master/ia/animation1/SCRIPT.md`; implementation is in `index.html` and `compositions/01-source.html` through `11-close.html`.
+- The screenplay and current expanded cut are in `/home/marcos/Documents/projects/master/ia/animation1/SCRIPT.md`; implementation is in `index.html` and `compositions/01-source.html` through `11-close.html`.
 - Numerical art direction and frame ranges remain in `/home/marcos/Documents/projects/master/ia/animation1/SPEC.md` and `/home/marcos/Documents/projects/master/ia/animation1/STORYBOARD.md`.
+- Generator explanation follows the source scripts: `generate_fis.py` parses/checks the declarations and labeled table, preserves matched membership shapes from the FIS template, and emits indexed FIS rules; `generate_fuzzy_tables.py` validates the supported FIS subset and emits scaled/normalized C membership and rule tables. Rule membership IDs stay 1-based; Rule 41 is at zero-based C array slot `fuzzy_rules[40]`.
 - Authentic source images and plots are staged under project-relative `assets/` paths. Source screenshots remain byte-preserved; the table is framed by CSS only.
-- The HyperFrames root timeline contains ten mounted compositions at 1920×1080, 30 fps, 169.565166667 seconds (2:49.6). Three disclaimer sentences and take 10's residual closing phrase are excluded from trimmed copies; original takes remain untouched. Take 13 is not mounted. Take 11 follows take 10 after an 80 ms pause; the Rule 41 scene and later picture/voice beats shift earlier in sync. The retained closing scene remains entirely silent.
+- The HyperFrames root timeline contains ten mounted compositions at 1920×1080, 30 fps, 181.565166667 seconds (3:01.6). All fourteen active narration clips are mounted with measured durations. The complete take 15 is 160 ms longer than its reserved 5.92 s estimate; 80 ms falls in its existing picture handoff and narration takes 07–12 are shifted 80 ms later. Picture timing is unchanged. Three disclaimer sentences and take 10's residual closing phrase remain excluded from trimmed copies; original takes remain untouched. Take 13 is not mounted. The retained closing scene remains entirely silent.
 - The verified input vector remains distinct from the Simulink screenshot values. Rule 41 is shown in an original-source crop with a separate source-matched explanation.
 - The integrated centroid/PIC scene uses the evaluator-checked ADC vector `{585,512,887,819}` and outputs `{CS=50,Fs=80,Mo=16,Fn=84}`. P1–P4 potentiometers reproduce the supplied `media/Potentiometer_symbol.svg` appearance with direct final-size zigzag, dark wiper stem, and open chevron coordinates (no scaling transforms); each chevron tip sits 16 SVG units left of its wiper center and the stem angles to meet it. Only the analog signal traces animate orange from their dark wire underlays. Their outer terminals connect to separate VDD and GND buses. RB1/RB2 connect through 1 kΩ series resistors to the gate leads of the exact MOSFET SVG artwork supplied in `media/Mosfet_n-ch_circuit.svg2.svg`; RB0/RB3 orange overlays follow the moved LED and servo signal wires. The shared `.pot-resistor` outline style keeps the gate and LED resistors correct. The motor +5V rail has an adjacent but isolated vertical riser beside PIC VDD; PIC pins do not power motor loads. Latest check `.hyperframes/artifacts/checks/777ce477-6006-49d3-b4f7-043bf61454b3.json`; snapshots and results are recorded in `REVIEW.md`.
 - Soundtrack acquisition is still pending; no authenticated catalog or local MusicGen engine is available. See `AUDIO_PLAN.md`. Do not fabricate a music file or imply the preview has sound.
-- Next handoff: review the updated HyperFrames desktop-app preview at `http://127.0.0.1:3002/#project/animation1`; provide/confirm a soundtrack; then run the final audio check and delivery render after approval.
+- Next handoff: review the two new local TTS takes and updated guide in the HyperFrames desktop-app preview at `http://127.0.0.1:3002/#project/animation1`; provide/confirm a soundtrack; then run the final audio check and delivery render after approval.

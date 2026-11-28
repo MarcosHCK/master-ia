@@ -36,6 +36,14 @@
       "voice": "am_michael"
     },
     {
+      "id": "14-fis-labels",
+      "path": "assets/voice/14-fis-labels.wav",
+      "text": "It matches labels to existing curves; rules become FIS indices.",
+      "duration_s": 5.376,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
       "id": "05-simulink",
       "path": "assets/voice/05-simulink.wav",
       "text": "Separately, Simulink runs the fuzzy-controller model from the FIS. It does not generate C tables.",
@@ -48,6 +56,14 @@
       "path": "assets/voice/06-c-tables.wav",
       "text": "For firmware, a different script reads the FIS directly. It converts the fuzzy definitions and rule links into fixed-point C tables.",
       "duration_s": 9.301333333,
+      "speed": 0.95,
+      "voice": "am_michael"
+    },
+    {
+      "id": "15-c-table-scale",
+      "path": "assets/voice/15-c-table-scale.wav",
+      "text": "It checks FIS support, then scales inputs and output curves for fixed-point tables.",
+      "duration_s": 6.08,
       "speed": 0.95,
       "voice": "am_michael"
     },
