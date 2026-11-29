@@ -1,64 +1,56 @@
 {
   "provider": "kokoro",
-  "voice": "am_michael",
-  "lang": "en",
+  "voice": "ef_dora",
+  "lang": "es",
   "speed": 0.95,
   "lines": [
     {
       "id": "01-source",
-      "text": "Three scanned rule images become a controller that can run on a PIC."
+      "text": "Tres imágenes escaneadas con reglas determinan el camino hacia un controlador con lógica difusa funcionando en un microcontrolador."
     },
     {
       "id": "02-ocr",
-      "text": "Here, the images lead to a structured rule file. This is a conceptual reconstruction."
+      "text": "A partir de las imágenes, reconstruimos conceptualmente un archivo de reglas estructurado."
     },
     {
       "id": "03-vocabulary",
-      "text": "Four inputs and four outputs each have a range and named fuzzy sets. Together, those labels let the rule table describe how the controller should respond. There are forty-eight rules; we'll follow one example rather than read them all."
+      "text": "Cada una de las cuatro entradas y cuatro salidas tiene un rango y conjuntos difusos con nombre. Juntas, esas etiquetas describen cómo debe responder el controlador. Hay 48 reglas."
     },
     {
       "id": "04-fis-generation",
-      "text": "The rule file supplies names, ranges, labels and rules. An existing FIS template supplies the system settings and membership shapes. The FIS generator combines both to update the system FIS."
-    },
-    {
-      "id": "14-fis-labels",
-      "text": "It matches labels to existing curves; rules become FIS indices."
+      "text": "El archivo de reglas aporta nombres, rangos, etiquetas y reglas. La plantilla de sistema difuso existente aporta los ajustes y las formas de las funciones de pertenencia. El generador combina ambos y actualiza el archivo que describe el sistema difuso."
     },
     {
       "id": "05-simulink",
-      "text": "Separately, Simulink runs the fuzzy-controller model from the FIS. It does not generate C tables."
+      "text": "En paralelo, Simulink ejecuta el modelo del controlador difuso desde el archivo para validar su funcionamiento."
     },
     {
       "id": "06-c-tables",
-      "text": "For firmware, a different script reads the FIS directly. It converts the fuzzy definitions and rule links into fixed-point C tables."
-    },
-    {
-      "id": "15-c-table-scale",
-      "text": "It checks FIS support, then scales inputs and output curves for fixed-point tables."
+      "text": "Para programar el microcontrolador, otro script lee directamente el archivo que describe el sistema difuso y convierte las funciones de pertenencia y las referencias a reglas en tablas de C con aritmética de punto fijo."
     },
     {
       "id": "07-header",
-      "text": "The generated header is included by the C source and compiled into firmware; it is not uploaded separately to the PIC."
+      "text": "La cabecera generada se incluye en el código y se compila junto al sistema de inferencia para cargarse en el microcontrolador."
     },
     {
       "id": "08-curves",
-      "text": "A membership curve gives each input value a degree of belonging. These source plots show the shapes and their overlaps."
+      "text": "Cada función asigna un grado de pertenencia a cada valor. Las gráficas originales muestran sus formas y solapamientos."
     },
     {
       "id": "09-fixed-point",
-      "text": "In C, membership uses an integer scale from zero to one thousand. For each rule, the evaluator takes the minimum of its input memberships. It then combines active output shapes by maximum. The fixed-point port follows the same fuzzy logic without floating-point membership calculations."
+      "text": "En C, la pertenencia se representa con enteros de cero a mil. Cada regla toma el mínimo de sus entradas; las salidas activas se combinan por máximo. Así, la aritmética de punto fijo conserva la lógica difusa sin necesidad de cálculos de coma flotante."
     },
     {
       "id": "10-input-vector",
-      "text": "Now a selected ten-bit A D C vector enters the evaluator. Five hundred eighty-five maps to U T twenty-four; five hundred twelve to T-diff zero; eight hundred eighty-seven to T D eighteen; and eight hundred nineteen to E V eight."
+      "text": "Como ejemplo entra al evaluador un vector ADC seleccionado de diez bits: 585 corresponde a 24 para u te; 512, a 0 para t e diferencial; 887, a 18 para te de; y 819, a 8 para e ve."
     },
     {
       "id": "11-rule-41",
-      "text": "Those values match Rule forty-one: optimal, zero, humid, high. The rule points to medium, fast, de, toward."
+      "text": "Este ejemplo coincide con la regla 41: óptimo, cero, húmedo, alto; sus salidas son medio, rápido, de, hacia. Los identificadores de pertenencia difusa empiezan en uno."
     },
     {
       "id": "12-centroid-circuit",
-      "text": "Centroid defuzzification returns four outputs: C S fifty, F S eighty, M O sixteen and F N eighty-four. The inputs reach the PIC through four potentiometers. Motor commands leave through gate resistors and MOSFET switches, not directly from PIC pins. Here, M O is below the LED threshold, so the LED stays off. F N crosses its threshold and commands the servo to ninety degrees. The displayed motor commands are fifty and eighty percent."
+      "text": "La desfusificación por centroide devuelve cuatro salidas: ce ese 50, efe ese 80, eme o 16 y efe ene 84. Las entradas llegan al microcontrolador desde cuatro potenciómetros. Las señales para los motores pasan por transistores MOSFET, así que ningún pin del microcontrolador alimenta directamente una carga. Como eme o queda por debajo del umbral, el LED queda apagado. Efe ene supera su umbral y ordena al servomotor situarse en 90 grados. Las salidas de motor son 50 y 80 por ciento."
     }
   ],
   "bgm": {

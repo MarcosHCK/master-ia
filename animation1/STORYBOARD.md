@@ -1,21 +1,21 @@
-# From Rule Images to a Running Controller — Storyboard
+# De las imágenes de reglas a un controlador en funcionamiento — Guion gráfico
 
-Frame ranges are zero-based, half-open at 30 fps. The expanded root timeline is 5,447 frames / 181.565166667 seconds, within the five-minute maximum. Twelve original narration clips are retained unchanged, with two measured generator explanations now mounted. The three specified disclaimer sentences and take 10's leftover ending phrase remain excluded; original takes remain untouched. Take 13 is not mounted; the 5.1-second closing scene remains silent. Later audio clips are shifted 80 ms after the measured 6.080-second take 15; picture timing is unchanged.
+Los rangos de fotogramas son desde cero y semiabiertos, a 30 fps. El corte español actualizado dura 4.686,66 fotogramas equivalentes / 156,222 s (2:36.222). Hay doce tomas de Kokoro (`ef_dora`, 0,95×), con voz provisional pendiente de aprobación de naturalidad; los WAV ingleses y españoles anteriores siguen intactos. La escena final de 5,1 s permanece en silencio.
 
-| Beat | Current picture / narration notes | Source / handoff |
+| Escena | Imagen / narración | Fuente / transición |
 | --- | --- | --- |
-| Opening and OCR | Original source images flow through during the opening narration; the OCR/source-file scene follows. | `assets/screenshots/rules1.png`, `rules2.png`, `rules3.png`; conceptual OCR, no captured interface. |
-| Vocabulary | Four inputs and four outputs resolve with ranges and labels. | `system.rules` / FIS declarations. |
-| Generation | `system.rules` + existing FIS template → validate/match labels and preserve curve shapes → Rule 41 FIS indices; a distinct Simulink screenshot; then direct FIS contract checks/scaling → four-field C membership records and indexed rule array → `fuzzy.c` include. | `assets/screenshots/simulink-model.jpg`; actual generator/header values. Membership IDs stay 1-based; Rule 41 is stored at zero-based `fuzzy_rules[40]`. Simulink is separate from C-table generation. |
-| Membership and fixed point | Authentic UT and Tdiff plots lead into the integer-membership explanation. | Original plots and relevant `fuzzy.c` logic. |
-| Input vector | The shortened take ends after EV 8; the “verified, not live hardware” disclaimer sentence is removed. | Evaluator-verified example; no claim of a live sensor sample. |
-| Rule 41 | The spoken explanation ends after “de, toward”; its hardware-measurement disclaimer is removed. | Original, unaltered `rules3.png` row 41. |
-| Centroid circuit | The spoken output explanation ends after the 50/80-percent motor values; the physical-circuit-test disclaimer is removed. | Source-documented PIC/circuit diagram; illustrative vector. |
-| Close | Separate 5.1-second takeaway card remains in silence after narration. | “Read the rules. Let the controller act.”; no CTA/logo. |
+| Apertura y OCR | Las capturas originales aparecen durante la narración; después, la escena conceptual de OCR y archivo fuente. | `assets/screenshots/rules1.png`, `rules2.png`, `rules3.png`; no se representa una interfaz capturada. |
+| Vocabulario | Se presentan cuatro entradas y cuatro salidas con rangos y etiquetas en español; se conservan los nombres de variables. | Declaraciones de `system.rules` / FIS. |
+| Generación | `system.rules` + plantilla FIS existente → validar/vincular etiquetas y conservar formas → índices FIS de la regla 41; captura separada de Simulink; después, validación/escalado de la FIS → registros C y arreglo de reglas indexado → inclusión desde `fuzzy.c`. | Captura original `assets/screenshots/simulink-model.jpg`; valores del generador/cabecera. Los ID de pertenencia empiezan en 1; la regla 41 se guarda en `fuzzy_rules[40]`, índice C desde 0. Simulink es independiente de la generación de tablas C. |
+| Pertenencia y punto fijo | Las gráficas originales UT y Tdiff dan paso a la explicación de aritmética entera. | Gráficas originales y lógica de `fuzzy.c`. |
+| Vector de entrada | Vector ADC de ejemplo verificado por el evaluador; no se afirma que sea una lectura en vivo. | Ejemplo ilustrativo. |
+| Regla 41 | La explicación en español acompaña la fila 41 original sin modificar. | Fila de `rules3.png`. |
+| Circuito del centroide | Las salidas calculadas se relacionan con los motores, LED y servomotor; no se afirma una prueba física. | Esquema PIC documentado y vector ilustrativo. |
+| Cierre | Tarjeta final independiente de 5,1 s sin narración. | «Lee las reglas. Deja actuar al controlador.»; LEER → INFERIR → ACTUAR; sin llamada promocional ni logotipo. |
 
-## Asset handoff
+## Entrega de recursos
 
-- `assets/screenshots/rules1.png`, `rules2.png`, `rules3.png`: supplied source images, byte-preserved.
-- `assets/screenshots/simulink-model.jpg`: authentic supplied Simulink screenshot, preserved.
-- `assets/models/report.slx`: staged source model; its UT slider lower bound remains distinct from the FIS UT range.
-- `assets/mfs/*.png`: authentic membership plots, copied unchanged.
+- `assets/screenshots/rules1.png`, `rules2.png`, `rules3.png`: capturas fuente suministradas, preservadas byte a byte.
+- `assets/screenshots/simulink-model.jpg`: captura Simulink original, preservada.
+- `assets/models/report.slx`: modelo fuente preparado; el límite inferior del control UT sigue siendo distinto del rango UT de la FIS.
+- `assets/mfs/*.png`: gráficas de pertenencia originales, copiadas sin cambios.

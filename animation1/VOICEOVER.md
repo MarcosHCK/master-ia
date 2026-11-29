@@ -1,90 +1,76 @@
-# Voiceover draft — From Rule Images to a Running Controller
-**Status:** The twelve user-approved original clips remain unchanged. The two additional generator-explanation clips have been synthesized locally with Kokoro and mounted; measured durations are recorded in `voiceover-assets.json`. Take 10's leftover ending phrase and redundant take 13 remain excluded; original WAVs are preserved.
-**Picture runtime:** 3:01.6 (181.565166667 seconds; picture expanded by 12 seconds). Narration takes 14 and 15 are mounted; the complete take 15 runs 80 ms past its reserved read window, so later narration audio is shifted by 80 ms without changing picture timing.
-**Delivery direction:** One warm, clear, neutral English narrator. Curious and precise, not salesy. Speak at a measured, conversational pace; leave air around the evidence and let the music carry the visual holds.
-**Use:** The 12 active approved takes remain in their original order, speed, and audio content. New explanation clips 14 and 15 are mounted after the FIS and C-table narration, respectively. The complete measured take 15 is retained; narration takes 07–12 are shifted 80 ms later to make room, with picture timing unchanged.
+# Voz en off — De las imágenes de reglas a un controlador en funcionamiento
 
-## Timed narration
+**Estado:** El guion español actualizado está en `voiceover-request.json` y contiene 12 lecturas. Se sintetizó una versión de prueba con Kokoro `ef_dora` a 0,95×; sus WAV están en `assets/voice/es-edited/` y sus duraciones medidas en `voiceover-assets.json`. El audio fuente inglés permanece intacto en `assets/voice/`.
 
-### 1. Source images · 00:00–00:05.7787
+**Voz:** Kokoro ofrece solo una voz nativa española instalada aquí, `ef_dora`. Como el usuario considera poco natural su sonido, esta síntesis es provisional hasta revisar el preview o probar una voz alternativa. En este entorno las voces alternativas en español requieren HeyGen y no hay sesión iniciada.
 
-**Read window:** 00:00.6–00:05.6987; 80 ms pause before take 2.
+**Duración de imagen:** 2:36.222 (156,222 s). Se reajustaron las ventanas para las tomas nuevas; el cierre independiente sigue durando 5,1 s y permanece sin narración.
 
-> Three scanned rule images become a controller that can run on a PIC.
+**Mezcla:** Catorce tomas antiguas fueron sustituidas por las doce lecturas del request. Las nuevas tomas se alinean consecutivamente con 80 ms de pausa, empezando en 00:00.600. La guía `renders/voiceover-timing-preview.wav` reproduce solo voz; no se infieren marcas por palabra.
 
-### 2. OCR to source file · 00:05.7787–00:11.6116
+## Narración por escenas
 
-> Here, the images lead to a structured rule file. This is a conceptual reconstruction.
+### 1. Imágenes de origen · 00:00–00:08.829
 
-### 3. The rules' vocabulary · 00:11.6116–00:27.9476
+> Tres imágenes escaneadas con reglas determinan el camino hacia un controlador con lógica difusa funcionando en un microcontrolador.
 
-> Four inputs and four outputs each have a range and named fuzzy sets. Together, those labels let the rule table describe how the controller should respond. There are forty-eight rules; we’ll follow one example rather than read them all.
+### 2. OCR a archivo fuente · 00:08.829–00:14.200
 
-### 4. FIS and embedded-table generation · 00:27.9476–01:20.8863
+> A partir de las imágenes, reconstruimos conceptualmente un archivo de reglas estructurado.
 
-**Source rules + FIS template · 00:27.9476–00:43.7343**
+### 3. Vocabulario de las reglas · 00:14.200–00:25.629
 
-> The rule file supplies names, ranges, labels and rules. An existing FIS template supplies the system settings and membership shapes. The FIS generator combines both to update the system FIS.
+> Cada una de las cuatro entradas y cuatro salidas tiene un rango y conjuntos difusos con nombre. Juntas, esas etiquetas describen cómo debe responder el controlador. Hay 48 reglas.
 
-**Measured read:** 00:43.7343–00:49.1103 (5.376 s); 624 ms remain before Simulink narration.
+### 4. Generación FIS · 00:25.629–00:41.069
 
-> It matches labels to existing curves; rules become FIS indices.
+> El archivo de reglas aporta nombres, rangos, etiquetas y reglas. La plantilla de sistema difuso existente aporta los ajustes y las formas de las funciones de pertenencia. El generador combina ambos y actualiza el archivo que describe el sistema difuso.
 
-**Separate Simulink model simulation · 00:49.7343–00:57.0943**
+### 5. Simulación Simulink · 00:41.069–00:47.741
 
-> Separately, Simulink runs the fuzzy-controller model from the FIS. It does not generate C tables.
+> En paralelo, Simulink ejecuta el modelo del controlador difuso desde el archivo para validar su funcionamiento.
 
-**FIS to C tables · 00:57.0943–01:12.3956**
+### 6. Tablas C · 00:47.741–01:00.963
 
-> For firmware, a different script reads the FIS directly. It converts the fuzzy definitions and rule links into fixed-point C tables.
+> Para programar el microcontrolador, otro script lee directamente el archivo que describe el sistema difuso y convierte las funciones de pertenencia y las referencias a reglas en tablas de C con aritmética de punto fijo.
 
-**Measured read:** 01:06.3956–01:12.4756 (6.080 s); the final ~80 ms is a low-level tail across the picture's header-stage boundary. Subsequent narration is shifted 80 ms later; the picture cut is unchanged.
+### 7. Cabecera y firmware · 01:00.963–01:08.467
 
-> It checks FIS support, then scales inputs and output curves for fixed-point tables.
+> La cabecera generada se incluye en el código y se compila junto al sistema de inferencia para cargarse en el microcontrolador.
 
-**Header included in firmware · 01:12.3956–01:20.8863**
+### 8. Curvas de pertenencia · 01:08.467–01:15.928
 
-> The generated header is included by the C source and compiled into firmware; it is not uploaded separately to the PIC.
+> Cada función asigna un grado de pertenencia a cada valor. Las gráficas originales muestran sus formas y solapamientos.
 
-### 5. Membership curves · 01:20.8863–01:28.6516
+### 9. Aritmética de punto fijo · 01:15.928–01:31.730
 
-> A membership curve gives each input value a degree of belonging. These source plots show the shapes and their overlaps.
+> En C, la pertenencia se representa con enteros de cero a mil. Cada regla toma el mínimo de sus entradas; las salidas activas se combinan por máximo. Así, la aritmética de punto fijo conserva la lógica difusa sin necesidad de cálculos de coma flotante.
 
-### 6. Fixed-point C · 01:28.6516–01:49.6596
+### 10. Vector de entrada · 01:31.731–01:47.619
 
-> In C, membership uses an integer scale from zero to one thousand. For each rule, the evaluator takes the minimum of its input memberships. It then combines active output shapes by maximum. The fixed-point port follows the same fuzzy logic without floating-point membership calculations.
+> Como ejemplo entra al evaluador un vector ADC seleccionado de diez bits: 585 corresponde a 24 para u te; 512, a 0 para te diferencial; 887, a 18 para te de; y 819, a 8 para e ve.
 
-### 7. Worked input vector · 01:49.6596–02:07.1208
+### 11. Regla 41 · 01:47.619–01:58.899
 
-**Read window:** The edited take cuts at 02:07.0408, after “E-V eight” and before the leftover verification phrase; there is an 80 ms pause before Rule 41.
+> Este ejemplo coincide con la regla 41: óptimo, cero, húmedo, alto; sus salidas son medio, rápido, de, hacia. Los identificadores de pertenencia difusa empiezan en uno.
 
-> Now a selected ten-bit ADC vector enters the evaluator. Five hundred eighty-five maps to U-T twenty-four; five hundred twelve to T-diff zero; eight hundred eighty-seven to T-D eighteen; and eight hundred nineteen to E-V eight.
+### 12. Salidas del centroide al circuito PIC · 01:58.899–02:31.122
 
-### 8. Rule 41 · 02:07.1208–02:21.5743
+> La desfusificación por centroide devuelve cuatro salidas: ce ese 50, efe ese 80, eme o 16 y efe ene 84. Las entradas llegan al microcontrolador desde cuatro potenciómetros. Las señales para los motores pasan por transistores MOSFET, así que ningún pin del microcontrolador alimenta directamente una carga. Como eme o queda por debajo del umbral, el LED queda apagado. Efe ene supera su umbral y ordena al servomotor situarse en 90 grados. Las salidas de motor son 50 y 80 por ciento.
 
-**Read window:** Ends at 02:21.4943; 80 ms pause before the centroid scene.
+### Cierre · 02:31.122–02:36.222
 
-> Those values match Rule 41: optimal, zero, humid, high. The rule points to medium, fast, “de,” toward.
+La escena final «Lee las reglas. Deja actuar al controlador» y el recorrido LEER → INFERIR → ACTUAR permanecen sin narración.
 
-### 9. Centroid outputs to PIC circuit · 02:21.5743–02:56.4652
+## Notas de pronunciación y precisión
 
-> Centroid defuzzification returns four outputs: C-S fifty, F-s eighty, M-o sixteen and F-n eighty-four. The inputs reach the PIC through four potentiometers. Motor commands leave through gate resistors and MOSFET switches—not directly from PIC pins. Here, M-o is below the LED threshold, so the LED stays off. F-n crosses its threshold and commands the servo to ninety degrees. The displayed motor commands are fifty and eighty percent.
+- La escritura de nombres y variables se conserva en pantalla; la locución usa aproximaciones fonéticas («u te», «te diferencial», «te de», «e ve», «ce ese», «efe ese», «eme o», «efe ene»).
+- «De» es la etiqueta literal de la fuente para `Mo`; no sustituirla por «ventilador» en la regla 41 aunque esa interpretación no coincida con el actuador descrito en el README.
+- La escena del centroide dice expresamente que los pines PIC no alimentan directamente cargas. El servomotor recibe una orden de 90°, no una afirmación de movimiento medido.
+- El vector es ilustrativo y está verificado con el evaluador, no se presenta como lectura de hardware en vivo.
 
-### 10. Close · 02:56.4652–03:01.5652
+## Notas de producción
 
-The closing title and READ → INFER → DRIVE scene remains, without narration.
-
-## Pronunciation / read notes
-
-- Say **PIC** like “pick.” Say **FIS** as the letters F-I-S. “C tables” means tables compiled into C firmware.
-- Read `UT`, `Tdiff`, `TD`, and `EV` as letter names (U-T, T-diff, T-D, E-V). For output names, use the displayed labels: C-S, F-s, M-o, F-n. Keep all source labels visible and correctly cased on screen.
-- “De” is the source’s literal output label; preserve it as a label rather than translating it.
-- Keep **conceptual**, **representative**, and **evaluator-verified** qualifications. Do not imply an OCR screen capture, live sensor feed, or measured physical hardware result.
-- The output threshold is source-grounded: `Mo 16` leaves the LED off and `Fn 84` selects the 90-degree servo command. The motor percentages are controller outputs, not evidence of motors turning.
-
-## Timing and mix notes
-
-- The original cut had an 80 ms handoff after take 10; the 12-second generation expansion now moves Rule 41 and all later picture/voice beats 12 seconds later. Take 13 is not mounted; the closing scene remains silent. Do not speed up or replace the approved takes. Music is still on hold.
-- Treat the displayed filename/code details as visual evidence; the narration explains the relationship rather than spelling every path aloud.
-- The takes use voice `am_michael` at speed `0.95`; durations and final text are listed in `voiceover-assets.json`. The original takes are preserved; the composition uses trimmed copies for clips 2, 10, 11, and 12.
-- Fourteen narration clips are mounted. The rebuilt `renders/voiceover-timing-preview.wav` spans the picture runtime; the final scene is silent. No word-level timestamps are inferred from scene ranges.
+- El request contiene las doce tomas activas; las dos frases suplementarias anteriores (`14-fis-labels` y `15-c-table-scale`) ya no forman parte de la voz ni del timeline.
+- Los WAV antiguos en inglés y los primeros WAV españoles se conservaron; el nuevo set usa la ruta `assets/voice/es-edited/` para mantener ambos intactos.
+- La guía mide 156,222 s, mono a 24 kHz, con ganancia común 0,92. Revisar auditivamente pronunciación, naturalidad y ritmo antes de aprobar una voz o render de entrega.

@@ -1,84 +1,84 @@
-# Animation 1 — Production Plan
+# Animación 1 — Plan de producción
 
-## Purpose
+## Propósito
 
-Create an animated explainer about the program in `/home/marcos/Documents/projects/master/ia/report12`: a PIC-based Mamdani fuzzy controller that reads four potentiometers and drives two motor outputs, an LED, a servo, and an LCD.
+Crear un explicador animado del programa en `/home/marcos/Documents/projects/master/ia/report12`: un controlador difuso Mamdani basado en PIC, que lee cuatro potenciómetros y acciona dos salidas de motor, un LED, un servomotor y una pantalla LCD.
 
-The film should explain both **what the program does** and **how its pieces were put together**, without claiming to know the author's actual coding chronology. The available Git history adds the report files in one commit, so the film will follow the source's logical flow unless a more detailed development history is supplied.
+La película debe explicar **qué hace el programa** y **cómo se conectan sus partes**, sin afirmar conocer el orden cronológico real de programación. El historial Git disponible añade los informes en un solo commit; por ello, se seguirá el flujo lógico de la fuente, salvo que se aporte una historia de desarrollo más detallada.
 
-## Audience and takeaway
+## Público y mensaje central
 
-- **Audience:** technically curious viewers who may not already know fuzzy logic or embedded firmware.
-- **One thing to remember:** a table of human-readable fuzzy rules is translated into a fixed-point controller that turns sensor readings into concrete hardware actions.
-- **Viewer question:** how do four analog controls become coordinated outputs on a PIC?
+- **Público:** personas con curiosidad técnica que quizá aún no conozcan la lógica difusa o el firmware embebido.
+- **Idea central:** una tabla de reglas difusas legibles se traduce en un controlador de punto fijo que convierte lecturas de sensores en acciones concretas de hardware.
+- **Pregunta guía:** ¿cómo se convierten cuatro controles analógicos en salidas coordinadas de un PIC?
 
-## Runtime and delivery assumptions
+## Duración y entrega
 
-- Target length: **3–4 minutes**; expanded picture cut is **3:01.6** (181.565166667 seconds), including two added generator explanations; hard maximum: **5 minutes**. All active narration is mounted.
-- Default output: **1920×1080, 30 fps** in HyperFrames.
-- Fourteen voiceover clips are active, including the two synthesized generator explanations. Music and action-tied sound remain a separate pending handoff; see `AUDIO_PLAN.md`.
-- Use original diagrams and graphic representations for the algorithm and hardware. For MATLAB/Octave and VS Code workflow shots, use only pre-made screenshots whose paths you provide in the script. Do not capture, fabricate, or redraw those applications' interfaces. If no screenshot is provided for a planned beat, leave it pending or replace it with an accurate diagram or source-code excerpt.
+- Duración objetivo: **3–4 minutos**; el corte español retimado dura **2:36.222** (156,222 s) y se ajusta a las lecturas medidas; máximo: **5 minutos**.
+- Formato de salida: **1920×1080, 30 fps** en HyperFrames.
+- El request actualizado contiene doce tomas en español, sintetizadas provisionalmente con Kokoro `ef_dora` a 0,95×; las duraciones medidas retimaron la imagen a 156,222 s. El usuario pidió revisar una voz más natural. Los WAV fuente en inglés y el set español anterior permanecen intactos. La música y los efectos ligados a acciones siguen pendientes; ver `AUDIO_PLAN.md`.
+- Usar diagramas originales para el algoritmo y el hardware. Para planos de flujos MATLAB/Octave y VS Code, utilizar únicamente capturas ya suministradas y referenciadas en el guion. No capturar, inventar ni redibujar las interfaces. Si falta una captura prevista, dejar ese plano pendiente o sustituirlo por un diagrama fiel o un fragmento de código fuente.
 
-## Source-of-truth material
+## Fuentes de referencia
 
-Use these files as the factual basis for claims and visuals:
+Usar estos archivos como base factual de afirmaciones y elementos visuales:
 
-- `/home/marcos/Documents/projects/master/ia/report12/README.md` — pin mapping, wiring notes, inputs/outputs, and controller overview.
-- `/home/marcos/Documents/projects/master/ia/report12/system.rules` — four input variables, four output variables, membership labels, ranges, and the 48-rule table.
-- `/home/marcos/Documents/projects/master/ia/report12/generate_fis.py` and `/home/marcos/Documents/projects/master/ia/report12/system.fis` — generation from rules and existing FIS template; authentic membership-function plots are staged in `/home/marcos/Documents/projects/master/ia/animation1/assets/mfs/`.
-- `/home/marcos/Documents/projects/master/ia/animation1/assets/screenshots/simulink-model.jpg` — user-supplied MATLAB/Simulink screenshot for the new simulation interlude; preserve as genuine application imagery.
-- `/home/marcos/Documents/projects/master/ia/animation1/assets/models/report.slx` — staged Simulink model; its controller block references `report12/system.fis`. Its UT slider lower bound is 18; FIS UT range starts at 16.
-- `/home/marcos/Documents/projects/master/ia/report12/generate_fuzzy_tables.py`, `/home/marcos/Documents/projects/master/ia/report12/fuzzytables.h`, and `/home/marcos/Documents/projects/master/ia/report12/fuzzystructs.h` — generated fixed-point tables and their private C types, sourced from the FIS and included by the evaluator for firmware compilation.
-- `/home/marcos/Documents/projects/master/ia/report12/fuzzy.c` and `/home/marcos/Documents/projects/master/ia/report12/fuzzy.h` — fixed-point membership evaluation, rule firing, aggregation, centroid defuzzification, and safe zero outputs if no rule fires.
-- `/home/marcos/Documents/projects/master/ia/report12/main.c`, `/home/marcos/Documents/projects/master/ia/report12/lcd.c`, and `/home/marcos/Documents/projects/master/ia/report12/lcd.h` — ADC sampling, scaling, timer/PWM control, servo/LED/motor outputs, and LCD pages.
-- `/home/marcos/Documents/projects/master/ia/report12/plot_membership_functions.m` — plot generation from the FIS.
-- `/home/marcos/Documents/projects/master/ia/animation1/SPEC.md` and `/home/marcos/Documents/projects/master/ia/animation1/STORYBOARD.md` — numerical visual spec and frame-ranged shot plan.
-- `/home/marcos/Documents/projects/master/ia/animation1/AUDIO_PLAN.md` — soundtrack status and pending handoff.
+- `/home/marcos/Documents/projects/master/ia/report12/README.md` — asignación de pines, notas de cableado, entradas/salidas y visión general del controlador.
+- `/home/marcos/Documents/projects/master/ia/report12/system.rules` — cuatro variables de entrada, cuatro de salida, etiquetas de pertenencia, rangos y tabla de 48 reglas.
+- `/home/marcos/Documents/projects/master/ia/report12/generate_fis.py` y `/home/marcos/Documents/projects/master/ia/report12/system.fis` — generación desde las reglas y la plantilla FIS existente; las gráficas de pertenencia originales están en `/home/marcos/Documents/projects/master/ia/animation1/assets/mfs/`.
+- `/home/marcos/Documents/projects/master/ia/animation1/assets/screenshots/simulink-model.jpg` — captura MATLAB/Simulink suministrada por el usuario para el interludio de simulación; conservarla como imagen auténtica de la aplicación.
+- `/home/marcos/Documents/projects/master/ia/animation1/assets/models/report.slx` — modelo Simulink preparado; su bloque de control referencia `report12/system.fis`. El límite inferior UT del control deslizante es 18; el rango UT de la FIS empieza en 16.
+- `/home/marcos/Documents/projects/master/ia/report12/generate_fuzzy_tables.py`, `/home/marcos/Documents/projects/master/ia/report12/fuzzytables.h` y `/home/marcos/Documents/projects/master/ia/report12/fuzzystructs.h` — tablas privadas de punto fijo y sus tipos C, generados desde la FIS e incluidos por el evaluador al compilar el firmware.
+- `/home/marcos/Documents/projects/master/ia/report12/fuzzy.c` y `/home/marcos/Documents/projects/master/ia/report12/fuzzy.h` — evaluación de pertenencia en punto fijo, activación de reglas, agregación, desfusificación por centroide y salidas cero si no se activa ninguna regla.
+- `/home/marcos/Documents/projects/master/ia/report12/main.c`, `/home/marcos/Documents/projects/master/ia/report12/lcd.c` y `/home/marcos/Documents/projects/master/ia/report12/lcd.h` — muestreo y escalado ADC, temporizadores/PWM, salidas de servomotor/LED/motor y páginas LCD.
+- `/home/marcos/Documents/projects/master/ia/report12/plot_membership_functions.m` — generación de gráficas a partir de la FIS.
+- `/home/marcos/Documents/projects/master/ia/animation1/SPEC.md` y `/home/marcos/Documents/projects/master/ia/animation1/STORYBOARD.md` — especificación visual numérica y planificación de planos por fotogramas.
+- `/home/marcos/Documents/projects/master/ia/animation1/AUDIO_PLAN.md` — estado de la música y tareas pendientes.
 
-## User-provided screenshots and staged assets
+## Capturas suministradas y recursos preparados
 
-- The user supplied an authentic MATLAB/Simulink screenshot at `/home/marcos/Documents/projects/master/ia/animation1/media/screenshot1.jpg`; the refreshed Current Folder shows `report12/report.slx`, `report12/system.fis`, and `report12/system.rules`. The latest source image is staged as `assets/screenshots/simulink-model.jpg` for the simulation interlude. No VS Code or Octave screenshot is supplied.
-- Application screenshots are authentic workflow evidence—not required assets and not a reason to delay the rest of the story.
-- When you want a screenshot in the screenplay, provide its exact source path in that script beat. The script should record the source path, which application/workflow step it shows, the detail the viewer should notice, and the intended timing and treatment (for example, crop, pointer highlight, or slow zoom).
-- Do not take new screenshots, search for substitutes, or invent application UI. If a source path has not been supplied, mark the visual as `SCREENSHOT NEEDED` or use source-derived graphics/code instead.
-- During video production, preserve each original and copy the supplied image into `/home/marcos/Documents/projects/master/ia/animation1/assets/screenshots/` under a stable filename. Reference the staged asset using a project-relative path in the HyperFrames composition; never rely on an absolute machine path at render time.
-- Keep the screenshot's contents faithful. Cropping, framing, and motion may guide attention, but must not alter code or results in a way that changes their meaning. Avoid exposing credentials or personal data; flag any sensitive details for your review rather than silently editing them.
-- Existing plots under `/home/marcos/Documents/projects/master/ia/report12/mfs/` are real project-generated plot assets, not MATLAB/Octave or VS Code screenshots. Byte-identical project copies are staged in `/home/marcos/Documents/projects/master/ia/animation1/assets/mfs/`; use those relative asset paths and do not describe them as application screenshots.
+- El usuario suministró una captura auténtica de MATLAB/Simulink en `/home/marcos/Documents/projects/master/ia/animation1/media/screenshot1.jpg`; la carpeta actualizada muestra `report12/report.slx`, `report12/system.fis` y `report12/system.rules`. La captura fuente está preparada como `assets/screenshots/simulink-model.jpg` para el interludio de simulación. No se suministraron capturas de VS Code ni Octave.
+- Las capturas de aplicaciones son evidencia auténtica del flujo; no son requisito ni motivo para retrasar el resto de la historia.
+- Si se quiere incluir una captura en el guion, indicar su ruta fuente exacta. Registrar qué aplicación o paso muestra, qué detalle debe observarse y el tiempo/tratamiento previsto (recorte, resaltado o acercamiento lento).
+- No tomar capturas nuevas, buscar sustitutos ni inventar interfaces. Si no se ha suministrado la ruta de una captura, marcar el plano como `SCREENSHOT NEEDED` o utilizar gráficos/código derivados de la fuente.
+- Durante la producción, preservar cada original y copiar la imagen suministrada en `/home/marcos/Documents/projects/master/ia/animation1/assets/screenshots/` con un nombre estable. Referenciar el recurso con una ruta relativa al proyecto en HyperFrames; no depender de rutas absolutas de la máquina al renderizar.
+- Mantener fiel el contenido de las capturas. El recorte, encuadre y movimiento pueden guiar la atención, pero no alterar código ni resultados. No exponer credenciales ni datos personales; señalar cualquier detalle sensible para revisión en vez de modificarlo a escondidas.
+- Las gráficas existentes en `/home/marcos/Documents/projects/master/ia/report12/mfs/` son recursos generados por el proyecto, no capturas de MATLAB/Octave ni VS Code. Sus copias idénticas byte a byte están preparadas en `/home/marcos/Documents/projects/master/ia/animation1/assets/mfs/`; usar esas rutas relativas y no describirlas como capturas de aplicaciones.
 
-## Story approach
+## Enfoque narrativo
 
-Use a **single worked example** as the narrative spine: one clearly identified, source-checked set of input readings follows the program from potentiometers through fuzzy inference to outputs. The visuals should make each step grow from the previous one rather than presenting the whole system as a static block diagram.
+Usar **un único ejemplo trabajado** como eje narrativo: un conjunto de lecturas claramente identificadas y verificadas en la fuente recorre el programa desde los potenciómetros, pasa por la inferencia difusa y llega a las salidas. Cada plano debe desarrollarse a partir del anterior, sin presentar todo el sistema como un diagrama estático.
 
-Proposed logical flow (for planning only; not yet the movie script):
+Flujo lógico propuesto (solo como planificación; no es el guion de la película):
 
-1. **Hook — the control problem:** show four changing measurements and pose the question of how a small controller decides what to do.
-2. **Inputs — physical to numeric:** identify `UT`, `Tdiff`, `TD`, and `EV`; show their ADC readings being mapped into the ranges defined by the rules.
-3. **Fuzzy sets — values become degrees:** introduce membership curves progressively, using the existing membership plots and the labels in the FIS.
-4. **Rule design — readable decisions:** show selected rules from the 48-row table activating from the worked example; avoid putting the entire rule table on screen at once.
-5. **Simulation — inspect the controller model:** after `system.fis` is produced, show the supplied running Simulink model screenshot as an authentic simulation interlude. The staged `.slx` references `report12/system.fis` relative to repo root; an independent Octave check matches its slider values to the screenshot Display. The screenshot folder pane still shows `report.*` names, so avoid claiming the screenshot is the same saved revision. Keep these Simulink values distinct from the later verified C-vector example and note the model UT slider range (18–30) versus FIS range (16–30).
-6. **Generation — FIS to private C tables:** after the Simulink interlude, show the actual `system.fis` going directly through `generate_fuzzy_tables.py` into private `fuzzytables.h`; show the header included by `fuzzy.c` and compiled into firmware, not copied to the PIC.
-7. **Inference — combine and resolve:** visualize Mamdani min/max processing and centroid defuzzification as implemented in `fuzzy.c`; distinguish the conceptual diagram from exact measured output values.
-8. **Firmware — from result to action:** follow `fuzzy_evaluate` in the PIC loop as outputs become motor speeds, an LED state, and one of two servo positions; show the LCD alternating between input and output pages.
-9. **Payoff — follow one complete data loop:** animate potentiometer wiper voltages through AN0–AN3, ADC counts, scaled FIS-domain values, `fuzzy_evaluate`, and the returned motor/LED/servo commands. If time allows, visualize the actual RB1/RB2 motor PWM, RB0 LED logic, RB3 servo pulse, and finish with the LCD input/output pages. End on the takeaway that human-readable rules have become embedded control behavior.
+1. **Apertura — el problema de control:** mostrar cuatro mediciones cambiantes y plantear cómo decide un controlador qué hacer.
+2. **Entradas — de lo físico a lo numérico:** identificar `UT`, `Tdiff`, `TD` y `EV`; mostrar cómo sus lecturas ADC se mapean a los rangos definidos por las reglas.
+3. **Conjuntos difusos — los valores se vuelven grados:** introducir progresivamente las curvas de pertenencia originales y las etiquetas de la FIS.
+4. **Diseño de reglas — decisiones legibles:** mostrar cómo el ejemplo activa reglas seleccionadas de la tabla de 48 filas; no mostrar toda la tabla a la vez.
+5. **Simulación — inspección del modelo:** tras generar `system.fis`, mostrar la captura suministrada del modelo Simulink en ejecución como interludio auténtico. El `.slx` preparado referencia `report12/system.fis` respecto de la raíz del repositorio; una comprobación independiente en Octave confirma que los valores del control deslizante coinciden con Display. El panel de archivos de la captura aún muestra nombres `report.*`; no afirmar que sea la misma revisión guardada. Distinguir estos valores Simulink del vector C verificado posterior y anotar el rango del deslizador UT (18–30) frente al de la FIS (16–30).
+6. **Generación — de la FIS a tablas C privadas:** tras Simulink, mostrar `system.fis` como entrada directa de `generate_fuzzy_tables.py` y la salida privada `fuzzytables.h`; mostrar cómo `fuzzy.c` la incluye y compila en el firmware, sin copiarla al PIC.
+7. **Inferencia — combinar y resolver:** visualizar min/máx de Mamdani y la desfusificación por centroide según `fuzzy.c`; distinguir el diagrama conceptual de los valores de salida medidos.
+8. **Firmware — del resultado a la acción:** seguir `fuzzy_evaluate` en el bucle del PIC hasta las velocidades de motor, el estado del LED y una de dos posiciones del servomotor; mostrar el LCD alternando páginas de entrada y salida.
+9. **Resultado — seguir un ciclo de datos completo:** animar las tensiones de cursor de los potenciómetros por AN0–AN3, cuentas ADC, valores escalados al dominio FIS, `fuzzy_evaluate` y órdenes devueltas para motores/LED/servomotor. Si el tiempo lo permite, mostrar el PWM real de motor RB1/RB2, la lógica del LED RB0, el pulso de servomotor RB3 y terminar con las páginas de entrada/salida del LCD. Cerrar con la idea de que las reglas legibles se han convertido en control integrado.
 
-## Accuracy rules
+## Reglas de precisión
 
-- Every numeric example and output shown must be reproducible from the project source. Verify any selected input vector against the evaluator before scripting it as a factual example.
-- Keep project facts separate from creative illustration. Label illustrative ranges, simulated hardware, or simplified visuals explicitly.
-- Describe four potentiometer inputs and outputs `CS`, `Fs`, `Mo`, and `Fn` as documented. Use the README's mappings: `CS` and `Fs` control motor speed; `Mo` controls the LED; `Fn` selects servo position.
-- Explain that ADC values are linearly scaled to the configured FIS ranges, and that inference uses fixed-point arithmetic and centroid defuzzification.
-- If no rule fires, the evaluator returns zero outputs; do not imply an error recovery or physical safety property beyond what the source documents.
-- Do not claim measured control performance, response quality, hardware test results, or development chronology without evidence.
-- Keep electrical safety details concise and faithful to the README; never depict PIC pins directly powering motors or the servo.
+- Todo ejemplo numérico y salida mostrado debe poder reproducirse desde el código fuente. Verificar cada vector de entrada con el evaluador antes de guionarlo como ejemplo factual.
+- Separar los hechos del proyecto de las ilustraciones creativas. Rotular explícitamente los rangos ilustrativos, el hardware simulado y las visualizaciones simplificadas.
+- Describir las cuatro entradas de potenciómetro y las salidas `CS`, `Fs`, `Mo` y `Fn` tal como están documentadas. Según el README, `CS` y `Fs` controlan la velocidad del motor, `Mo` controla el LED y `Fn` selecciona la posición del servomotor.
+- Explicar que los valores ADC se escalan linealmente a los rangos FIS configurados y que la inferencia utiliza aritmética de punto fijo y desfusificación por centroide.
+- Si no se activa ninguna regla, el evaluador devuelve salidas cero; no insinuar recuperación de errores ni propiedades de seguridad física más allá de lo documentado.
+- No afirmar rendimiento de control medido, calidad de respuesta, pruebas de hardware ni cronología de desarrollo sin evidencia.
+- Mantener concisos y fieles al README los detalles de seguridad eléctrica; nunca mostrar pines PIC alimentando directamente motores o servomotor.
 
-## Animation readiness
+## Preparación de la animación
 
-- The screenplay and current expanded cut are in `/home/marcos/Documents/projects/master/ia/animation1/SCRIPT.md`; implementation is in `index.html` and `compositions/01-source.html` through `11-close.html`.
-- Numerical art direction and frame ranges remain in `/home/marcos/Documents/projects/master/ia/animation1/SPEC.md` and `/home/marcos/Documents/projects/master/ia/animation1/STORYBOARD.md`.
-- Generator explanation follows the source scripts: `generate_fis.py` parses/checks the declarations and labeled table, preserves matched membership shapes from the FIS template, and emits indexed FIS rules; `generate_fuzzy_tables.py` validates the supported FIS subset and emits scaled/normalized C membership and rule tables. Rule membership IDs stay 1-based; Rule 41 is at zero-based C array slot `fuzzy_rules[40]`.
-- Authentic source images and plots are staged under project-relative `assets/` paths. Source screenshots remain byte-preserved; the table is framed by CSS only.
-- The HyperFrames root timeline contains ten mounted compositions at 1920×1080, 30 fps, 181.565166667 seconds (3:01.6). All fourteen active narration clips are mounted with measured durations. The complete take 15 is 160 ms longer than its reserved 5.92 s estimate; 80 ms falls in its existing picture handoff and narration takes 07–12 are shifted 80 ms later. Picture timing is unchanged. Three disclaimer sentences and take 10's residual closing phrase remain excluded from trimmed copies; original takes remain untouched. Take 13 is not mounted. The retained closing scene remains entirely silent.
-- The verified input vector remains distinct from the Simulink screenshot values. Rule 41 is shown in an original-source crop with a separate source-matched explanation.
-- The integrated centroid/PIC scene uses the evaluator-checked ADC vector `{585,512,887,819}` and outputs `{CS=50,Fs=80,Mo=16,Fn=84}`. P1–P4 potentiometers reproduce the supplied `media/Potentiometer_symbol.svg` appearance with direct final-size zigzag, dark wiper stem, and open chevron coordinates (no scaling transforms); each chevron tip sits 16 SVG units left of its wiper center and the stem angles to meet it. Only the analog signal traces animate orange from their dark wire underlays. Their outer terminals connect to separate VDD and GND buses. RB1/RB2 connect through 1 kΩ series resistors to the gate leads of the exact MOSFET SVG artwork supplied in `media/Mosfet_n-ch_circuit.svg2.svg`; RB0/RB3 orange overlays follow the moved LED and servo signal wires. The shared `.pot-resistor` outline style keeps the gate and LED resistors correct. The motor +5V rail has an adjacent but isolated vertical riser beside PIC VDD; PIC pins do not power motor loads. Latest check `.hyperframes/artifacts/checks/777ce477-6006-49d3-b4f7-043bf61454b3.json`; snapshots and results are recorded in `REVIEW.md`.
-- Soundtrack acquisition is still pending; no authenticated catalog or local MusicGen engine is available. See `AUDIO_PLAN.md`. Do not fabricate a music file or imply the preview has sound.
-- Next handoff: review the two new local TTS takes and updated guide in the HyperFrames desktop-app preview at `http://127.0.0.1:3002/#project/animation1`; provide/confirm a soundtrack; then run the final audio check and delivery render after approval.
+- El guion español y el corte localizado están en `/home/marcos/Documents/projects/master/ia/animation1/SCRIPT.md`; la implementación está en `index.html` y `compositions/01-source.html` a `11-close.html`.
+- La dirección artística numérica y los rangos de fotogramas están en `/home/marcos/Documents/projects/master/ia/animation1/SPEC.md` y `/home/marcos/Documents/projects/master/ia/animation1/STORYBOARD.md`.
+- La explicación de los generadores sigue los scripts fuente: `generate_fis.py` analiza las declaraciones y la tabla rotulada, conserva las formas de pertenencia coincidentes de la plantilla FIS y emite reglas FIS indexadas; `generate_fuzzy_tables.py` valida el subconjunto FIS admitido y emite tablas C escaladas y normalizadas. Los ID de pertenencia empiezan en 1; la regla 41 ocupa la posición C `fuzzy_rules[40]`, cuyo índice comienza en 0.
+- Las capturas y gráficas originales están preparadas en rutas relativas de `assets/`. Las capturas permanecen idénticas byte a byte; la tabla solo se encuadra mediante CSS.
+- El timeline raíz contiene diez composiciones a 1920×1080, 30 fps y 156,222 s (2:36.222). Las doce tomas del request actualizado tienen duraciones medidas en `voiceover-assets.json`; la guía se reconstruye mediante `scripts/assemble_voiceover_guide.py`. El manifiesto inglés se conserva en `voiceover-assets.en-original.json`; los WAV originales ingleses y el set español anterior permanecen intactos. La escena final sigue en silencio.
+- El vector verificado se distingue de los valores de la captura Simulink. La regla 41 se muestra en un recorte de la fuente original con una explicación aparte, fiel a la fuente.
+- La escena integrada centroide/PIC utiliza el vector ADC verificado `{585,512,887,819}` y devuelve `{CS=50,Fs=80,Mo=16,Fn=84}`. Los potenciómetros P1–P4 reproducen el aspecto del recurso `media/Potentiometer_symbol.svg` mediante un zigzag a tamaño final, vástago oscuro y cursor abierto (sin transformaciones de escala); la punta queda 16 unidades SVG a la izquierda del centro del cursor y el vástago se inclina hasta alcanzarla. Solo las señales analógicas se animan en naranja sobre conductores oscuros. Sus terminales exteriores se conectan a buses VDD y GND separados. RB1/RB2 pasan por resistencias serie de 1 kΩ a las compuertas de la geometría MOSFET exacta de `media/Mosfet_n-ch_circuit.svg2.svg`; las superposiciones naranjas de RB0/RB3 siguen los cables reubicados del LED y servomotor. El estilo `.pot-resistor` compartido conserva correctas las resistencias de compuerta y LED. La línea de motor +5V tiene un montante vertical adyacente pero aislado junto a VDD del PIC; los pines del PIC no alimentan las cargas de motor. La última comprobación está en `.hyperframes/artifacts/checks/777ce477-6006-49d3-b4f7-043bf61454b3.json`; `REVIEW.md` registra capturas y resultados.
+- La música sigue pendiente y no hay catálogo autenticado ni motor MusicGen local listo. Consultar `AUDIO_PLAN.md`. No inventar un archivo musical ni insinuar que la vista previa contiene música.
+- Próximo paso: revisar en la vista previa HyperFrames `http://127.0.0.1:3002/#project/animation1` el nuevo guion, la pronunciación provisional `ef_dora` y el ritmo retimado; aprobar la voz o habilitar una alternativa española y decidir la banda sonora antes de las comprobaciones de audio y el render de entrega.

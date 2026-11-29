@@ -35,31 +35,31 @@
     .component-state { fill:#D9693C;font:700 19px "JetBrains Mono",monospace;opacity:0 }
   </style>
   <div id="root" data-composition-id="scene-centroid-loop" data-width="1920" data-height="1080">
-    <div id="s9-integrated" class="clip" data-start="0" data-duration="34.890833">
-      <p class="kicker">ILLUSTRATIVE · EVALUATOR-VERIFIED</p>
-      <h1 id="s9-title" class="title">One checked vector, wired to the PIC.</h1>
-      <p id="s9-subtitle" class="subtitle">Centroid outputs become real component signals — not direct motor or servo power.</p>
+    <div id="s9-integrated" class="clip" data-start="0" data-duration="32.222667">
+      <p class="kicker">ILUSTRATIVO · VERIFICADO CON EL EVALUADOR</p>
+      <h1 id="s9-title" class="title">Un vector verificado, conectado al PIC.</h1>
+      <p id="s9-subtitle" class="subtitle">Las salidas del centroide son señales para los componentes; no alimentan motores ni servomotores.</p>
 
-      <div class="data-row inputs" aria-label="Verified ADC input vector">
+      <div class="data-row inputs" aria-label="Vector de entrada ADC verificado">
         <div id="s9-in0" class="datum">AN0 · <b>585</b> → UT <strong>24.0</strong></div>
         <div id="s9-in1" class="datum">AN1 · <b>512</b> → Tdiff <strong>0.0</strong></div>
         <div id="s9-in2" class="datum">AN2 · <b>887</b> → TD <strong>18.0</strong></div>
         <div id="s9-in3" class="datum">AN3 · <b>819</b> → EV <strong>8.0</strong></div>
       </div>
-      <div class="data-row outputs" aria-label="Evaluator outputs and hardware actions">
+      <div class="data-row outputs" aria-label="Salidas del evaluador y acciones del hardware">
         <div id="s9-out-cs" class="datum">CS <b>50</b> → M1 <strong>50% · 10/20</strong></div>
         <div id="s9-out-fs" class="datum">Fs <b>80</b> → M2 <strong>80% · 16/20</strong></div>
-        <div id="s9-out-mo" class="datum">Mo <b>16 &lt; 50</b> → <strong>LED off</strong></div>
-        <div id="s9-out-fn" class="datum">Fn <b>84 ≥ 50</b> → <strong>servo 90°</strong></div>
+        <div id="s9-out-mo" class="datum">Mo <b>16 &lt; 50</b> → <strong>LED apagado</strong></div>
+        <div id="s9-out-fn" class="datum">Fn <b>84 ≥ 50</b> → <strong>servomotor 90°</strong></div>
       </div>
 
-      <svg id="s9-circuit" class="circuit" viewBox="0 0 1680 600" role="img" aria-label="Connected input and actuator circuit: four VDD-to-ground potentiometers feed PIC analog inputs RA0/AN0 through RA3/AN3. PIC RB1 and RB2 drive IRLZ44N low-side motor switches through 1 kilo-ohm gate resistors, each motor has a flyback diode and separate motor supply. RB0 drives an LED through a current-limiting resistor, and RB3 sends a signal to a separately powered servo. Orange traces animate analog input and PIC output signals over static dark wires; all circuit grounds are common.">
+      <svg id="s9-circuit" class="circuit" viewBox="0 0 1680 600" role="img" aria-label="Circuito de entradas y actuadores: cuatro potenciómetros entre VDD y tierra alimentan las entradas analógicas del PIC, RA0/AN0 a RA3/AN3. RB1 y RB2 controlan interruptores MOSFET IRLZ44N de lado bajo mediante resistencias de puerta de 1 kiloohmio; cada motor tiene un diodo de rueda libre y una alimentación independiente. RB0 controla un LED con una resistencia limitadora de corriente; RB3 envía una señal a un servomotor con alimentación independiente. Las trazas naranjas animan las señales analógicas y de salida sobre los cables oscuros; todas las tierras son comunes.">
         <defs>
           <marker id="s9-arrow-small" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8 Z" fill="#182B33" /></marker>
         </defs>
 
-        <text class="label" x="70" y="31">INPUTS</text>
-        <text class="label" x="1430" y="31">OUTPUTS</text>
+        <text class="label" x="70" y="31">ENTRADAS</text>
+        <text class="label" x="1430" y="31">SALIDAS</text>
 
         <!-- Shared PIC VDD powers the potentiometer reference rail. -->
         <path class="wire" d="M70 72 V380 M70 72 H790 V95" />
@@ -120,7 +120,7 @@
 
         <!-- Two independent motor supplies, low-side N-MOSFETs, and flyback diodes. -->
         <path class="wire" d="M916 72 H1518" />
-        <text class="label" x="810" y="78">POWER +5V</text>
+        <text class="label" x="810" y="78">ALIMENTACIÓN +5V</text>
 
         <!-- M1 motor and parallel flyback diode (cathode to +V_MOTOR). -->
         <path class="wire" d="M1215 72 V148 M1215 202 V215 M1215 215 V242" />
@@ -180,7 +180,7 @@
         <path class="pot-resistor" d="M1055 375 L1065 365 L1075 385 L1085 365 L1095 385 L1105 365 L1115 385 L1125 375" />
         <path class="led-symbol" d="M1170 360 L1193 375 L1170 385 Z M1198 359 V391 M1178 355 L1168 345 M1189 355 L1199 345" />
         <text class="small-label" x="1215" y="405">LED1</text>
-        <text id="s9-led-state" class="component-state" x="1400" y="350" text-anchor="end">OFF · Mo 16 &lt; 50</text>
+        <text id="s9-led-state" class="component-state" x="1440" y="350" text-anchor="end">APAGADO · Mo 16 &lt; 50</text>
 
         <!-- Servo has its own supply and a signal-only connection from RB3. -->
         <path class="wire" d="M930 440 H1120 H1320" />
@@ -188,7 +188,7 @@
         <rect class="component-fill" x="1320" y="390" width="235" height="100" rx="4" />
         <circle class="symbol" cx="1348" cy="461" r="18" />
         <text id="s9-servo-state" class="component-state" x="1422" y="425" text-anchor="middle">90° · Fn 84 ≥ 50</text>
-        <text class="small-label" x="1500" y="475">SERVO</text>
+        <text class="small-label" x="1435" y="515" text-anchor="middle">SERVOMOTOR</text>
         <text class="small-label" x="1576" y="405">+5V</text>
         <text class="small-label" x="1576" y="480">GND</text>
         <path class="wire" d="M1555 418 H1610 V375 M1555 455 H1610 V548" />
@@ -211,7 +211,7 @@
         <!-- Every ground shown here is intentionally tied to this common return. -->
         <path class="wire" d="M500 435 V548 H1640" />
         <path class="wire" d="M500 435 V548" />
-        <text class="gnd-note" x="840" y="578" text-anchor="middle">COMMON GROUND · PIC · POTS · MOTOR SUPPLIES · SERVO SUPPLY</text>
+        <text class="gnd-note" x="840" y="578" text-anchor="middle">TIERRA COMÚN · PIC · POTENCIÓMETROS · MOTORES · SERVOMOTOR</text>
 
         <circle id="s9-out-dot-m1" class="signal-dot" cx="930" cy="165" r="8" />
         <circle id="s9-out-dot-m2" class="signal-dot" cx="930" cy="230" r="8" />
@@ -244,7 +244,7 @@
     tl.fromTo("#s9-servo-state", { opacity: 0 }, { opacity: 1, duration: 0.613694 }, 26.625041);
     tl.to("#s9-out-dot-led", { attr: { cx: 1170, cy: 375 }, opacity: 1, duration: 1.330635, ease: "power2.inOut" }, 24.578327);
     tl.to("#s9-out-dot-servo", { attr: { cx: 1320, cy: 440 }, opacity: 1, duration: 1.330635, ease: "power2.inOut" }, 26.625041);
-    tl.to("#s9-out-dot-m1,#s9-out-dot-m2,#s9-out-dot-led,#s9-out-dot-servo", { opacity: 0.22, duration: 0.818259 }, 32.758981);
+    tl.to("#s9-out-dot-m1,#s9-out-dot-m2,#s9-out-dot-led,#s9-out-dot-servo", { opacity: 0.22, duration: 0.818259 }, 31.2);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-centroid-loop"] = tl;
   </script>

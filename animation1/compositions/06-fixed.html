@@ -15,14 +15,14 @@
     .small { position:absolute;right:160px;bottom:108px;margin:0;font:400 28px/1.2 "JetBrains Mono",monospace;color:#46575B }
   </style>
   <div id="root" data-composition-id="scene-fixed" data-width="1920" data-height="1080">
-    <div id="s6" class="clip" data-start="0" data-duration="20.928">
-      <p class="kicker">THE SAME CURVE · A DIFFERENT NUMBER SYSTEM</p>
-      <h1 id="s6-title" class="title">Membership becomes<br>fixed-point math</h1>
-      <div class="curve-wrap" data-hold><svg class="curve" viewBox="0 0 600 400" aria-label="Membership curve traced from the source FIS"><path id="s6-curve-line" class="curve-line" d="M0 390 L170 390 L300 45 L430 390 L600 390" fill="none" stroke="#D9693C" stroke-width="7"/><circle id="s6-dot" cx="0" cy="390" r="11" fill="#182B33"/></svg></div>
-      <div id="s6-formula" class="formula" data-hold><span id="s6-formula-x">x = domain × 100</span><span id="s6-formula-mu">μ = <strong>0…1000</strong></span><span id="s6-formula-rule">rule = min(inputs)</span><span id="s6-formula-max">aggregate = max(rules)</span></div>
+    <div id="s6" class="clip" data-start="0" data-duration="15.802">
+      <p class="kicker">LA MISMA CURVA · OTRO SISTEMA NUMÉRICO</p>
+      <h1 id="s6-title" class="title">La pertenencia pasa<br>a aritmética de punto fijo</h1>
+      <div class="curve-wrap" data-hold><svg class="curve" viewBox="0 0 600 400" aria-label="Curva de pertenencia trazada desde la FIS original"><path id="s6-curve-line" class="curve-line" d="M0 390 L170 390 L300 45 L430 390 L600 390" fill="none" stroke="#D9693C" stroke-width="7"/><circle id="s6-dot" cx="0" cy="390" r="11" fill="#182B33"/></svg></div>
+      <div id="s6-formula" class="formula" data-hold><span id="s6-formula-x">x = dominio × 100</span><span id="s6-formula-mu">μ = <strong>0…1000</strong></span><span id="s6-formula-rule">regla = mínimo(entradas)</span><span id="s6-formula-max">agregación = máximo(reglas)</span></div>
       <div id="s6-rule" class="rule"></div>
-      <p id="s6-copy" class="rule-copy">No floating-point membership math.</p>
-      <p class="small">`fuzzy.c` · integer arithmetic</p>
+      <p id="s6-copy" class="rule-copy">Sin cálculos de pertenencia en coma flotante.</p>
+      <p class="small">`fuzzy.c` · aritmética entera</p>
     </div>
   </div>
   <script>
@@ -35,7 +35,7 @@
     tl.to("#s6-dot",{attr:{cx:430,cy:390},duration:.5232,ease:"power2.inOut"},4.7524);
     tl.to("#s6-dot",{attr:{cx:600,cy:390},duration:.3052,ease:"power2.inOut"},5.2756);
     tl.fromTo("#s6-rule",{scaleX:0},{scaleX:1,duration:.2616,ease:"power2.out"},7.1504);
-    tl.fromTo("#s6-copy",{opacity:0,y:12},{opacity:1,y:0,duration:.2616,ease:"power4.out"},7.5864);
+    tl.fromTo("#s6-copy",{opacity:0,y:12},{opacity:1,y:0,duration:.2616,ease:"power4.out"},10.1);
     window.__timelines=window.__timelines||{};window.__timelines["scene-fixed"]=tl;
   </script>
 </template>

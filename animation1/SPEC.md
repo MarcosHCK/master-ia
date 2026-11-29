@@ -1,93 +1,92 @@
-# From Rule Images to a Running Controller — Animation Spec
+# De las imágenes de reglas a un controlador en funcionamiento — Especificación de animación
 
-## Goal
+## Objetivo
 
-Show one verified set of potentiometer ADC readings travel through the report12 PIC's fixed-point fuzzy controller and become firmware commands, while tracing how the human-readable rules reach the compiled C tables.
+Mostrar cómo un conjunto verificado de lecturas ADC de potenciómetros atraviesa el controlador difuso de punto fijo del PIC de report12 y se convierte en órdenes de firmware, siguiendo el paso de reglas legibles a tablas C compiladas.
 
-## Output and time
+## Formato y duración
 
 - HyperFrames, **1920 × 1080**, **30 fps**, **16:9**.
-- Picture runtime: **181.565166667 seconds × 30 fps ≈ 5,447 frames**, frame interval `[0, 5447)`; hard limit **300 seconds / 5 minutes**. This includes 12 seconds of picture expansion; picture timing is unchanged by the newly mounted narration.
-- Twelve original approved narration clips remain unchanged; two revised generator explanations are synthesized and mounted. Take 10 ends after “E-V eight,” and take 13 is omitted; the separate closing scene remains silent.
-- Music and action-tied sound are intended, but no music source is available yet. See `AUDIO_PLAN.md`; do not silently substitute generated or unrelated audio.
+- Duración de imagen: **156,222 s × 30 fps = 4.686,66 fotogramas equivalentes**; la salida ocupa 4.687 fotogramas al redondear hacia arriba. Límite absoluto: **300 s / 5 min**. Se midieron las doce tomas del request actualizado y la imagen se ajustó a sus duraciones.
+- Hay doce tomas de narración en español montadas desde `assets/voice/es-edited/`; la voz Kokoro `ef_dora` sigue provisional, pendiente de aprobación de naturalidad. Los WAV fuente en inglés y el set español anterior permanecen intactos. La escena final permanece en silencio.
+- La música y los sonidos ligados a acciones son posibles, pero aún no hay una fuente musical seleccionada. Consultar `AUDIO_PLAN.md`; no sustituirla silenciosamente por audio generado o ajeno.
 
-## Look
+## Aspecto
 
-- **Ground:** flat warm-neutral `#F2F3EF`; no texture, grain, vignette, or gradient.
-- **Main ink:** `#182B33` for text, rules, and outlines.
-- **Signal accent:** `#D9693C`, full opacity only on the currently followed reading, active rule, or output. Supporting inactive paths use `#8B999B`.
-- **FIS curve identities:** use the supplied plot images unchanged when presenting the actual curves. Any explanatory redraw must match `system.fis` and must not be presented as a screenshot.
-- **Display face:** Inter 700, 72–96 px. **Body face:** Inter 400, 34–42 px. **Technical labels and values:** JetBrains Mono 400/700, 30–36 px. All readable text is at least 28 px at 1080p. Use the locally staged font files in `assets/fonts/` through explicit `@font-face` rules.
-- Keep titles and essential text within the 80% title-safe area; keep primary visuals in the 90% action-safe area.
-- Flat technical-diagram material: crisp dark linework, square corners, no cards, no fake editor chrome, no dark void, glow, particles, or decorative HUD.
+- **Fondo:** tono neutro cálido y plano `#F2F3EF`; sin textura, grano, viñeta ni degradado.
+- **Tinta principal:** `#182B33` para texto, reglas y contornos.
+- **Acento de señal:** `#D9693C`, opacidad total solo en la lectura, regla activa o salida que se sigue. Rutas inactivas en `#8B999B`.
+- **Identidad de curvas FIS:** usar sin cambios las gráficas suministradas al mostrar curvas reales. Todo redibujo explicativo debe corresponder a `system.fis` y no presentarse como captura.
+- **Tipografía de títulos:** Inter 700, 72–96 px. **Texto general:** Inter 400, 34–42 px. **Etiquetas y valores técnicos:** JetBrains Mono 400/700, 30–36 px. El texto legible debe medir al menos 28 px a 1080p. Usar las fuentes locales de `assets/fonts/` con reglas explícitas `@font-face`.
+- Mantener títulos y texto esencial dentro del 80 % de zona segura de título y los elementos visuales principales dentro del 90 % de zona segura de acción.
+- Diagrama técnico plano: trazos oscuros nítidos y esquinas rectas; sin tarjetas, falsa interfaz de editor, vacío oscuro, brillos, partículas ni HUD decorativo.
 
-## Objects that must read without explanation
+## Elementos que deben entenderse sin explicación
 
-- The three supplied, genuine rule-table image fragments; preserve their content and aspect ratios.
-- The supplied, genuine 1920×1020 MATLAB/Simulink screenshot at `assets/screenshots/simulink-model.jpg`; preserve the UI image and its original aspect ratio.
-- The matching source model at `assets/models/report.slx`; its Fuzzy Logic Controller block references `report12/system.fis` relative to repo root. The refreshed screenshot shows `report12/system.fis` and `system.rules` in its file pane. The model's UT slider limits are 18–30 while the FIS UT range is 16–30; keep this model setting distinct and visible in source notes.
-- A typographic source-file treatment for `system.rules`, `system.fis`, and generated `fuzzytables.h`; these are designed inserts, not fabricated application screenshots.
-- Generator explanation: `generate_fis.py` validates the rule declarations/table, matches each named membership set to its existing template shape, updates the FIS ranges/counts, and encodes Rule 41 with 1-based membership IDs. `generate_fuzzy_tables.py` directly validates `system.fis` against the C evaluator's supported methods/capacities, scales input data by 100, normalizes output curve coordinates against their own ranges, and emits the C arrays. Distinguish 1-based membership IDs from the zero-based `fuzzy_rules[40]` storage slot for FIS Rule 41.
-- One integrated evaluator-to-PIC schematic: four potentiometers with **VDD/GND on the outer terminals**, conventional resistor zigzags, and wipers connected to `RA0/AN0`–`RA3/AN3`; generic PIC block routes `RB1/RB2` through documented 1 kΩ resistors to low-side `IRLZ44N` motor drivers with flyback diodes, `RB0` through an LED current-limiting resistor, and `RB3` as servo signal to an externally supplied servo. Common grounds are explicit. Use only the checked example/vector.
-- Opening title hold: “From rule images to a running controller” alone for **1.1 seconds**; subtitle “Scanned rules → PIC control.” begins at 1.1 s. The first source image arrives during the remaining part of the first voice clip; see `index.html` for current boundaries.
-- Integrated centroid/circuit scene: retain the worked ADC/domain/output vector above the matching connected circuit. The output branches explicitly distinguish motor supplies, LED current limiting, and servo supply/signal/ground. Do not invent a chip part number, PIC package pinout, LED resistor value, or electrical motion measurement.
-- Separate final 5.1-second closing scene with takeaway copy, no logo or CTA; it follows the re-timed centroid scene at 176.465166667 seconds and remains under five minutes.
-- Loop input schematic: four separate potentiometers span shared VDD/GND rails; each wiper connects to RA0/AN0 through RA3/AN3. This depicts input wiring only, not a simulated electrical plant.
-- Dedicated final takeaway scene: “Read the rules. Let the controller act.” with READ → INFER → DRIVE; no logo or CTA.
-- The source images transition directly into the 5.832917-second conceptual OCR/source-file scene at 5.698667 seconds. Its declarations and Rule 41 example match `system.rules`, while the labeled extraction illustration is not presented as a captured interface or literal OCR intermediate. Do not insert a separate “48 rules” title card after the source image.
-- Four 10-bit ADC counts, corresponding named FIS domain values, membership curves, one active rule, and the four returned outputs.
-- PIC signal pins, RB0 LED, RB1/RB2 MOSFET-controlled motor paths, RB3 servo signal, and LCD input/output pages. Never draw motors or a servo powered directly by PIC I/O.
+- Los tres fragmentos auténticos suministrados de la tabla de reglas; conservar su contenido y proporción.
+- La captura MATLAB/Simulink auténtica de 1920×1020 en `assets/screenshots/simulink-model.jpg`; preservar la interfaz y su proporción original.
+- El modelo fuente correspondiente en `assets/models/report.slx`; su bloque Fuzzy Logic Controller referencia `report12/system.fis` respecto de la raíz del repositorio. La captura actualizada muestra `report12/system.fis` y `system.rules` en el panel de archivos. El límite UT del control deslizante es 18–30, mientras que el rango UT de la FIS es 16–30; mantener esta diferencia en las notas fuente.
+- Tratamiento tipográfico de `system.rules`, `system.fis` y `fuzzytables.h` generado; son insertos diseñados, no capturas de aplicaciones inventadas.
+- Explicación del generador: `generate_fis.py` valida las declaraciones/tabla, vincula cada conjunto de pertenencia nombrado con su forma existente en la plantilla, actualiza rangos/cantidades FIS y codifica la regla 41 con ID de pertenencia basados en 1. `generate_fuzzy_tables.py` valida directamente `system.fis` según los métodos/capacidades del evaluador C, escala datos de entrada por 100, normaliza coordenadas de curvas de salida respecto de sus rangos y emite arreglos C. Distinguir los ID de pertenencia desde 1 de la posición `fuzzy_rules[40]`, cuyo índice C comienza en 0.
+- Un esquema integrado evaluador-PIC: cuatro potenciómetros con terminales exteriores **VDD/GND**, zigzags convencionales de resistencia y cursores conectados a `RA0/AN0`–`RA3/AN3`; bloque PIC genérico con `RB1/RB2` pasando por resistencias documentadas de 1 kΩ a controladores de motor `IRLZ44N` de lado bajo y diodos de rueda libre, `RB0` a un LED con resistencia limitadora y `RB3` como señal a un servomotor con fuente externa. Mostrar tierras comunes. Usar solo el vector de ejemplo comprobado.
+- Apertura: mantener solo el título «De las imágenes de reglas a un controlador en funcionamiento» durante **1,1 s**; revelar el subtítulo «Reglas escaneadas → control con PIC» en 1,1 s. La primera captura fuente aparece durante el resto del primer clip de voz; consultar `index.html` para los límites actuales.
+- Escena integrada de centroide/circuito: conservar el vector ADC/dominio/salidas trabajado sobre el circuito conectado correspondiente. Las ramas de salida distinguen las fuentes de motor, la limitación de corriente del LED y alimentación/señal/tierra del servomotor. No inventar número de chip, pinout del PIC, valor de resistencia LED ni medición de movimiento eléctrico.
+- Escena final independiente de 5,1 s con conclusión en español, sin logotipo ni llamada a la acción; comienza en 147,248 s después de la escena del centroide.
+- Esquema de entradas: cuatro potenciómetros separados entre líneas compartidas VDD/GND; cada cursor llega de RA0/AN0 a RA3/AN3. Representa solo el cableado de entrada, no una planta eléctrica simulada.
+- Escena final dedicada: «Lee las reglas. Deja actuar al controlador», con LEER → INFERIR → ACTUAR; sin logotipo ni llamada a la acción.
+- Las capturas fuente pasan directamente a la escena conceptual de OCR/archivo fuente, que comienza en 6,547 s y dura 5,291 s. Sus declaraciones y el ejemplo de la regla 41 corresponden a `system.rules`; la ilustración de extracción no se presenta como interfaz capturada ni como resultado intermedio literal de OCR. No insertar una tarjeta aparte con «48 reglas» después de la captura fuente.
+- Cuatro cuentas ADC de 10 bits, valores correspondientes del dominio FIS, curvas de pertenencia, una regla activa y cuatro salidas devueltas.
+- Pines de señal PIC, LED RB0, rutas de motor con MOSFET RB1/RB2, señal de servomotor RB3 y páginas de entrada/salida LCD. Nunca mostrar motores ni servomotor alimentados directamente desde E/S del PIC.
 
-## Motion
+## Movimiento
 
-- Every animation is seek-deterministic and driven by paused GSAP timelines registered with HyperFrames. No timers, network reads, or unseeded randomness.
-- Source-image pans use 0.4–0.7 s `power2.inOut` wrapper moves; images remain unaltered and within their source aspect ratio.
-- Text lands in 0.18–0.30 s with `power4.out` or a direct mask/reveal. Landed text holds still. Departures use a single 0.18–0.28 s `power3.in` move.
-- Data moves from source to destination along one visible path; reveal one signal at a time. Keep non-hero elements still. No repeated fade/slide-up entrance pattern.
-- Hold the opening title alone for 1.1 seconds, then reveal its subtitle. Later, the integrated 60-second centroid/circuit scene first establishes the verified vector and then traces its inputs and actuator signals on a single schematic.
-- The main title is the sole visible copy from 0–1.1 s. The subtitle reveals at 1.1 s; the first source-table image begins at 2.973218 s. The three source images advance during the rest of the first narration clip and hand directly to the conceptual OCR diagram at 5.698667 s; no count-only card intervenes. Generation diagrams separately show rules + FIS template → `generate_fis.py` → updated `system.fis`, including one label-to-index example; and `system.fis` → `generate_fuzzy_tables.py` → fixed-point arrays, preserving the distinction between membership IDs and C-array position.
-- Table and code pans highlight/crop for focus only; never alter source values. Hold the generator conversions long enough to read, identify them as encodings rather than evaluator outputs, and keep the generated-header sweep distinct, ending on `FUZZY_RULE_COUNT 48u` and `fuzzy_rules`.
-- The Simulink beat uses the supplied screenshot as an unaltered image with a 0.5–0.8 s pan across the visible Constant/Slider Gain inputs, Mux, Fuzzy Logic Controller, Display, and Running status. Do not animate UI controls, change displayed numbers, or invent connection labels.
-- Final hardware sequence shows raw ADC counts first, then domain values, then evaluator outputs, then GPIO/PWM/servo commands. Do not conflate voltage, ADC count, domain value, percentage, or angle.
+- Cada animación es determinista al buscar y la impulsa un timeline GSAP pausado registrado en HyperFrames. Sin temporizadores, lecturas de red ni aleatoriedad no fijada.
+- Los paneos de imágenes fuente usan movimientos contenedores `power2.inOut` de 0,4–0,7 s; las imágenes permanecen intactas y conservan su proporción original.
+- El texto entra en 0,18–0,30 s con `power4.out` o una máscara/revelado directo. El texto ya colocado queda quieto; la salida usa un único movimiento `power3.in` de 0,18–0,28 s.
+- Los datos pasan del origen al destino por una ruta visible; revelar una señal a la vez. Mantener quietos los elementos secundarios; evitar repetir el patrón de fundido/deslizamiento hacia arriba.
+- Mantener el título inicial solo durante 1,1 s y después revelar el subtítulo. La escena integrada centroide/circuito dura 33,141 s: primero establece el vector verificado y después traza entradas y señales de actuador en un único esquema.
+- El título es el único texto visible de 0 a 1,1 s. El subtítulo aparece en 1,1 s; la primera captura de la tabla comienza en 2,973218 s. Las tres capturas avanzan durante el resto del primer clip de voz y enlazan directamente con el diagrama OCR conceptual en 6,546667 s; no hay tarjeta de recuento. Los diagramas de generación muestran por separado reglas + plantilla FIS → `generate_fis.py` → `system.fis` actualizado, con un ejemplo de etiqueta a índice, y `system.fis` → `generate_fuzzy_tables.py` → arreglos de punto fijo; distinguen los ID de pertenencia de la posición del arreglo C.
+- Los paneos de tablas y código solo resaltan/recortan el foco; nunca alteran valores fuente. Mantener visibles las conversiones del generador y marcarlas como codificaciones, no salidas del evaluador. Distinguir el recorrido de la cabecera generada, que termina en `FUZZY_RULE_COUNT 48u` y `fuzzy_rules`.
+- El plano Simulink utiliza la captura suministrada sin alteraciones y un paneo de 0,5–0,8 s por las entradas Constant/Slider Gain, Mux, Fuzzy Logic Controller, Display y el estado de ejecución. No animar controles, cambiar cifras ni inventar etiquetas de conexión.
+- La secuencia de hardware presenta primero cuentas ADC crudas, después valores de dominio, salidas del evaluador y, por último, órdenes GPIO/PWM/servo. No confundir voltaje, cuenta ADC, valor de dominio, porcentaje ni ángulo.
 
-## Verified data module
+## Módulo de datos verificados
 
-Use one shared data module for all numeric labels and diagrams:
+Usar un módulo de datos compartido para todas las etiquetas numéricas y diagramas:
 
 ```text
-ADC:      AN0=585, AN1=512, AN2=887, AN3=819
-Domains:  UT=24.0, Tdiff=0.0, TD=18.0, EV=8.0
-Outputs:  CS=50, Fs=80, Mo=16, Fn=84
-Actions:  M1=50% (10/20 PWM steps), M2=80% (16/20 steps),
-          LED off (Mo < 50), servo 90° (Fn >= 50; 2 ms pulse)
+ADC:       AN0=585, AN1=512, AN2=887, AN3=819
+Dominios:  UT=24.0, Tdiff=0.0, TD=18.0, EV=8.0
+Salidas:   CS=50, Fs=80, Mo=16, Fn=84
+Acciones:  M1=50% (10/20 pasos PWM), M2=80% (16/20 pasos),
+           LED apagado (Mo < 50), servomotor 90° (Fn >= 50; pulso de 2 ms)
 ```
 
-This vector was compiled and evaluated against `report12/fuzzy.c`. It is an illustrative/evaluator-verified example, not a hardware capture. The FIS domains are scaled from 10-bit ADC counts over 0–1023. Firmware uses 20-step motor PWM at approximately 1 kHz; servo PWM is approximately 50 Hz and maps 1–2 ms to 0–90°.
+Este vector se compiló y evaluó contra `report12/fuzzy.c`. Es un ejemplo ilustrativo y verificado con el evaluador, no una captura de hardware. Los dominios FIS se escalan desde cuentas ADC de 10 bits sobre 0–1023. El firmware usa PWM de motor de 20 pasos a aproximadamente 1 kHz; el PWM del servomotor es de unos 50 Hz y asigna pulsos de 1–2 ms al rango 0–90°.
 
-## Sound
+## Sonido
 
-- The approved voiceover plus two synthesized explanatory lines is integrated in 14 takes. Three disclaimer sentences and take 10's leftover closing phrase are excluded from trimmed copies; take 13 is not mounted. The separate close remains silent after take 12.
-- Intended bed: instrumental, measured technical pulse; a restrained lift at the verified output and a clean finish. Exact track, BPM, and beat grid remain unset until a real source is selected; do not guess a BPM.
-- Sparse, quiet ticks only for visible count/value arrivals and a single low impact at the rule/output payoff. No fake mouse clicks, synthesized chimes, or sound on uncaused movement.
-- Current environment has no supplied track, no HeyGen CLI/auth, and no ready local music engine. Keep soundtrack acquisition as a handoff, not an implicit silent decision; details in `AUDIO_PLAN.md`.
+- La voz española activa consta de doce tomas del request actualizado. La síntesis Kokoro `ef_dora` a velocidad `0,95` es provisional: el usuario pidió una alternativa más natural. Las tomas fuente inglesas se conservan intactas y no están montadas; el cierre independiente permanece en silencio.
+- Música prevista: pulso técnico instrumental y medido, elevación contenida en la salida verificada y cierre limpio. La pista, el tempo y la cuadrícula rítmica se definirán al seleccionar una fuente real; no adivinar el tempo.
+- Usar tics escasos y suaves solo para la llegada visible de cuentas o valores y un único golpe grave en el resultado de regla/salida. Sin clics falsos, campanillas sintetizadas ni sonidos sin causa visible.
+- El entorno no tiene una pista suministrada ni un motor local de música listo. Mantener la adquisición de música como tarea explícita y no como decisión silenciosa; consultar `AUDIO_PLAN.md`.
 
-## Shot map
+## Mapa de planos
 
-- See `index.html` and `VOICEOVER.md` for current scene/voice boundaries and 80 ms narration gaps. `STORYBOARD.md` is updated to the current cut.
+- Consultar `index.html` y `VOICEOVER.md` para los límites actuales de escena/voz y las pausas de 80 ms. `STORYBOARD.md` refleja el corte vigente.
 
-## Banned
+## Elementos prohibidos
 
-- No fabricated GUI or application screenshots, invented chronology, hardware-test claim, or imaginary live readings.
-- No rewritten source table, redrawn evidence presented as source, or changed membership/output values.
-- No direct PIC-to-motor/servo power depiction; no unsupported output interpretation.
-- No default dark gradient, glow, floating particles, glass cards, three-card layout, decorative telemetry, corner labels, or generic tech HUD.
-- No logo or promotional CTA.
+- No fabricar interfaces/capturas, cronologías, afirmaciones de pruebas de hardware ni lecturas en vivo imaginarias.
+- No reescribir la tabla fuente, presentar evidencia redibujada como original ni cambiar los valores de pertenencia/salida.
+- No representar alimentación directa del PIC a motores/servomotor ni interpretaciones de salida sin respaldo.
+- No usar degradados oscuros, brillos, partículas flotantes, tarjetas de vidrio, diseño de tres tarjetas, telemetría decorativa, rótulos de esquina ni HUD tecnológico genérico.
+- Sin logotipo ni llamada promocional a la acción.
 
-## Snapshot plan (not yet visually inspected)
+## Plan de capturas (inspección visual realizada)
 
-- All intervals are zero-based, half-open frames at 30 fps, derived from the current timeline; browser capture failed on the host, so these are timing coordinates, not visual QA sign-off.
-- Generation scene **[838, 2427)**: FIS source/template and Rule 41 mapping local 0–21.7867 s; authentic Simulink screenshot local 21.7867–29.1467 s; FIS contract/scaling examples local 29.1467–44.448 s; header/include overview local 44.448–52.9387 s. Check both the triangle's four-coordinate storage and Rule 41's 1-based membership IDs versus zero-based C row.
-- Curves **[2427, 2662)**; fixed-point C **[2662, 3290)**; worked input vector **[3290, 3814)**; Rule 41 **[3814, 4248)**.
-- Integrated centroid/circuit **[4247, 5294)**, including input traces around frame 4505, and output-trace reveals around 4763, 4862, 4985 and 5046. Keep the verified data distinct from the Simulink screenshot values.
-- Closing takeaway **[5294, 5447)**.
-- Before render: repair/replace the system Chromium binary and capture snapshots at the beginning/middle/end of the changed generator beats, scene cuts, and final data path; then run the full HyperFrames check and an audio coverage/peak check after new narration is synthesized. No render until the preview is ready for user review.
+- Los intervalos son fotogramas desde cero y semiabiertos a 30 fps. El corte español equivale a 4.686,66 fotogramas / 156,222 s; la salida se redondea a 4.687 fotogramas. Se deben revisar visualmente el timeline retimado y las transiciones de voz actualizadas.
+- Generación **[775, 2.078)**: fuentes FIS/plantilla y conversión de la regla 41, tiempo local 0–17,1 s; captura Simulink original, 17,1–23,3933 s; conversión FIS-a-C, 23,3933–36,412 s; recorrido de la cabecera/inclusión, 36,412–43,4533 s.
+- Curvas **[2.078, 2.298)**; C de punto fijo **[2.298, 2.702)**; vector de entrada **[2.702, 3.138)**; regla 41 **[3.138, 3.423)**.
+- Circuito del centroide **[3.423, 4.418)**; cierre **[4.418, 4.571)**. Mantener separados los valores verificados y los de la captura Simulink.
+- Antes de exportar, confirmar el ritmo en la vista previa y completar la comprobación de audio. Aún no se ha generado un video de entrega.

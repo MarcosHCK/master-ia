@@ -14,21 +14,21 @@
     .divider { position: absolute; left: 960px; top: 220px; width: 2px; height: 540px; background: #C5CDCA; transform-origin: top; }
   </style>
   <div id="root" data-composition-id="scene-vocabulary" data-width="1920" data-height="1080">
-    <div id="s3" class="clip" data-start="0" data-duration="16.256">
+    <div id="s3" class="clip" data-start="0" data-duration="11.429333">
       <div id="s3-divider" class="divider"></div>
-      <section class="section inputs"><p class="eyebrow">INPUTS · FROM THE RULES</p>
+      <section class="section inputs"><p class="eyebrow">ENTRADAS · DESDE LAS REGLAS</p>
         <div id="s3-ut" class="variable"><span>UT</span><span>[16, 30]</span><i class="underline"></i></div>
         <div id="s3-tdiff" class="variable"><span>Tdiff</span><span>[−5, 5]</span><i class="underline"></i></div>
         <div id="s3-td" class="variable"><span>TD</span><span>[5, 20]</span><i class="underline"></i></div>
         <div id="s3-ev" class="variable"><span>EV</span><span>[0, 10]</span><i class="underline"></i></div>
       </section>
-      <section class="section outputs"><p class="eyebrow">OUTPUTS · TO THE PIC</p>
+      <section class="section outputs"><p class="eyebrow">SALIDAS · HACIA EL PIC</p>
         <div id="s3-cs" class="variable"><span>CS</span><span>[0, 100]</span><i class="underline"></i></div>
         <div id="s3-fs" class="variable"><span>Fs</span><span>[0, 100]</span><i class="underline"></i></div>
         <div id="s3-mo" class="variable"><span>Mo</span><span>[0, 1]</span><i class="underline"></i></div>
         <div id="s3-fn" class="variable"><span>Fn</span><span>[0, 1]</span><i class="underline"></i></div>
       </section>
-      <p id="s3-copy" class="caption">Four inputs. Four outputs.<br>One rule vocabulary.</p>
+      <p id="s3-copy" class="caption">Cuatro entradas. Cuatro salidas.<br>Un mismo vocabulario de reglas.</p>
     </div>
   </div>
   <script>
@@ -37,9 +37,9 @@
     ["#s3-ut", "#s3-tdiff", "#s3-td", "#s3-ev"].forEach((id, i) => tl.fromTo(id, { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.232229, ease: "power4.out" }, 0.270933 + i * 0.263192));
     ["#s3-cs", "#s3-fs", "#s3-mo", "#s3-fn"].forEach((id, i) => tl.fromTo(id, { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.232229, ease: "power4.out" }, 1.432076 + i * 0.263192));
     tl.fromTo("#s3-copy", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.247711, ease: "power4.out" }, 5.031619);
-    tl.to("#s3-copy", { x: 18, duration: 0.503162, ease: "power2.inOut" }, 8.515048);
+    tl.to("#s3-copy", { x: 18, duration: 0.503162, ease: "power2.inOut" }, 6.55);
     ["#s3-ut", "#s3-tdiff", "#s3-td", "#s3-ev", "#s3-cs", "#s3-fs", "#s3-mo", "#s3-fn"].forEach((id,i) => {
-      const t=2.322286+i*1.354667;
+      const t=1.6+i*1.05;
       tl.fromTo(id+" .underline", {scaleX:0}, { scaleX:1, duration:.170301, ease:"power2.out", immediateRender:false }, t);
       tl.to(id+" .underline", { scaleX:0, duration:.170301, ease:"power2.in" }, t+0.387048);
       tl.to(id, { color:"#D9693C", duration:.108373 }, t);

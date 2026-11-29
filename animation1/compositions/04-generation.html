@@ -12,6 +12,7 @@
     .declaration { margin:0 0 10px;padding:0 0 9px;border-bottom:1px solid #B8C1BE;font:400 22px/1.22 "JetBrains Mono",monospace;color:#182B33;white-space:nowrap }
     #s4-tdiff-declaration { white-space:normal; }
     .declaration strong { color:#D9693C;font-weight:700 }
+    #s4-system-settings { font-size:18px; }
     .template-note { margin:18px 0 0;font:400 20px/1.35 "JetBrains Mono",monospace;color:#46575B }
     .template-note strong { color:#182B33 }
     .template-mfs { margin-top:15px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px }
@@ -53,7 +54,7 @@
     .code-detail-head { margin:0 0 15px;font:700 17px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:#46575B }
     .code-row { margin:0 0 13px;font:400 22px/1.25 "JetBrains Mono",monospace;color:#182B33 }
     .code-row strong { color:#D9693C }
-    .fixed-callout { position:absolute;left:990px;top:415px;width:780px;padding-top:15px;border-top:2px solid #B8C1BE;font:400 25px/1.16 "JetBrains Mono",monospace;color:#46575B;opacity:0 }
+    .fixed-callout { position:absolute;left:990px;top:415px;width:780px;padding-top:15px;border-top:2px solid #B8C1BE;font:400 21px/1.16 "JetBrains Mono",monospace;color:#46575B;opacity:0 }
     .fixed-callout strong { color:#D9693C }
     .scale-proof { position:absolute;left:150px;right:150px;top:650px;padding-top:12px;border-top:2px solid #B8C1BE;opacity:0 }
     .scale-proof-head { margin:0 0 7px;font:700 25px/1.2 "JetBrains Mono",monospace;letter-spacing:.05em;color:#46575B }
@@ -71,87 +72,87 @@
     .rule-count { position: absolute; right: 170px; bottom: 72px; font: 700 30px/1 "JetBrains Mono", monospace; color: #D9693C; }
   </style>
   <div id="root" data-composition-id="scene-generation" data-width="1920" data-height="1080">
-    <div id="s4-fis" class="clip" data-start="0" data-duration="21.786667">
-      <p class="kicker" data-layout-ignore>GENERATION · STEP 1 · CONCEPTUAL SOURCE MAP</p>
-      <h1 id="s4-fis-title" class="stage-title">Two source files contribute<br>different things</h1>
+    <div id="s4-fis" class="clip" data-start="0" data-duration="15.44">
+      <p class="kicker" data-layout-ignore>GENERACIÓN · PASO 1 · MAPA CONCEPTUAL DE FUENTES</p>
+      <h1 id="s4-fis-title" class="stage-title">Dos archivos fuente aportan<br>elementos distintos</h1>
       <div class="fis-left">
-        <p class="source-head">FROM system.rules</p>
-        <p class="declaration">UT := {<strong>low, optimal, high</strong>} [16, 30]</p>
-      <p id="s4-tdiff-declaration" class="declaration">Tdiff := {negative, <strong>zero</strong>, positive, large} [−5, 5]</p>
-        <p class="declaration">TD := {optimal, humid} [5, 20]</p>
-        <p class="declaration">EV := {low, high} [0, 10]</p>
-        <p class="template-note"><strong>Rules file provides:</strong> names · ranges · labels · 48 rules</p>
+        <p class="source-head">DESDE system.rules</p>
+        <p class="declaration">UT := {<strong>bajo · óptimo · alto</strong>} [16, 30]</p>
+        <p id="s4-tdiff-declaration" class="declaration">Tdiff := {negativo, <strong>cero</strong>, positivo, grande} [−5, 5]</p>
+        <p class="declaration">TD := {óptimo, húmedo} [5, 20]</p>
+        <p class="declaration">EV := {bajo, alto} [0, 10]</p>
+        <p class="template-note"><strong>El archivo de reglas aporta:</strong> nombres · rangos · etiquetas · 48 reglas</p>
       </div>
       <div id="s4-rules-arrow" class="rules-arrow" data-layout-ignore></div>
       <div id="s4-fis-generator" class="generator">
         <p class="generator-name">generate_fis.py</p>
-        <p class="generator-detail">parse + validate<br>match labels · keep MF shapes<br>rewrite rules to FIS indices</p>
+        <p class="generator-detail">analizar y validar<br>vincular etiquetas · conservar formas<br>convertir reglas a índices FIS</p>
       </div>
       <div id="s4-template-arrow" class="template-arrow" data-layout-ignore></div>
       <div id="s4-output-arrow" class="output-arrow" data-layout-ignore></div>
-      <p id="s4-fis-file" class="fis-file">UPDATED · system.fis</p>
+      <p id="s4-fis-file" class="fis-file">ACTUALIZADO · system.fis</p>
       <div class="fis-right">
-        <p class="source-head">PRESERVED FROM EXISTING system.fis</p>
-        <p id="s4-system-settings" class="declaration">Mamdani · AND min · OR max · centroid</p>
-        <p class="template-note"><strong>Template provides:</strong> FIS settings + named membership-function shapes; matching shapes are preserved, not inferred from the rule table.</p>
+        <p class="source-head">SE CONSERVA DE system.fis</p>
+        <p id="s4-system-settings" class="declaration">Mamdani · AND mínimo · OR máximo · centroide</p>
+        <p class="template-note"><strong>La plantilla aporta:</strong> ajustes FIS y formas de pertenencia con nombre; las formas coincidentes se conservan, no se deducen de la tabla de reglas.</p>
         <div id="s4-template-mfs" class="template-mfs">
-          <div class="mf-mini">UT · low<svg viewBox="0 0 160 58" aria-label="Left-shoulder trapezoid membership function shape from template"><path d="M5 13H80L130 48H155" /></svg></div>
-          <div class="mf-mini">UT · optimal<svg viewBox="0 0 160 58" aria-label="Triangle membership function shape from template"><path d="M5 48H42L80 12L118 48H155" /></svg></div>
-          <div class="mf-mini">UT · high<svg viewBox="0 0 160 58" aria-label="Right-shoulder trapezoid membership function shape from template"><path d="M5 48L55 13H155" /></svg></div>
+          <div class="mf-mini">UT · bajo<svg viewBox="0 0 160 58" aria-label="Forma trapezoidal de hombro izquierdo de la plantilla"><path d="M5 13H80L130 48H155" /></svg></div>
+          <div class="mf-mini">UT · óptimo<svg viewBox="0 0 160 58" aria-label="Forma triangular de la plantilla"><path d="M5 48H42L80 12L118 48H155" /></svg></div>
+          <div class="mf-mini">UT · alto<svg viewBox="0 0 160 58" aria-label="Forma trapezoidal de hombro derecho de la plantilla"><path d="M5 48L55 13H155" /></svg></div>
         </div>
-        <p class="mf-caveat">Schematic shape cues · not to scale</p>
+        <p class="mf-caveat">Formas esquemáticas · no a escala</p>
       </div>
-      <p id="s4-fis-output-note" class="fis-output-note">UPDATED system.fis · 4 inputs · 4 outputs · 48 rules</p>
-      <p class="caption" data-layout-ignore>Illustrative structure · exact memberships/settings remain from the source FIS template.</p>
+      <p id="s4-fis-output-note" class="fis-output-note">system.fis actualizado · 4 entradas · 4 salidas · 48 reglas</p>
+      <p class="caption" data-layout-ignore>Estructura ilustrativa · las pertenencias y ajustes exactos provienen de la plantilla FIS original.</p>
       <div id="s4-rule-conversion" class="rule-conversion">
-        <p class="rule-conversion-label">RULE 41 · MATCHED MF IDS STAY 1-BASED</p>
-        <p id="s4-rule-conversion-words" class="rule-conversion-words">optimal · zero · humid · high → medium · fast · de · toward</p>
-        <p id="s4-rule-conversion-indices" class="rule-conversion-indices">2 2 2 2, 2 3 1 2 (1) : 1 · 1-based FIS MF IDs</p>
+        <p class="rule-conversion-label">REGLA 41 · LOS ID DE PERTENENCIA SIGUEN DESDE 1</p>
+        <p id="s4-rule-conversion-words" class="rule-conversion-words">óptimo · cero · húmedo · alto → medio · rápido · de · hacia</p>
+        <p id="s4-rule-conversion-indices" class="rule-conversion-indices">2 2 2 2, 2 3 1 2 (1) : 1 · ID FIS basados en 1</p>
       </div>
     </div>
 
-    <div id="s4-sim" class="clip" data-start="21.786667" data-duration="7.36">
-      <div class="sim-wrap"><img id="s4-sim-image" class="sim-image" data-hold src="assets/screenshots/simulink-model.jpg" alt="Supplied MATLAB Simulink model screenshot"></div>
-      <p id="s4-sim-tag" class="sim-tag" data-layout-ignore>SIMULINK · CONTROLLER-MODEL SIMULATION</p>
-      <p id="s4-sim-values" class="sim-readout" data-hold>DISPLAY · 26.1 · 80 · 0.8344 · 0.8344</p>
+    <div id="s4-sim" class="clip" data-start="15.44" data-duration="6.672">
+      <div class="sim-wrap"><img id="s4-sim-image" class="sim-image" data-hold src="assets/screenshots/simulink-model.jpg" alt="Captura original, sin modificar, del modelo de MATLAB Simulink"></div>
+      <p id="s4-sim-tag" class="sim-tag" data-layout-ignore>SIMULINK · SIMULACIÓN DEL MODELO DE CONTROL</p>
+      <p id="s4-sim-values" class="sim-readout" data-hold>PANTALLA · 26.1 · 80 · 0.8344 · 0.8344</p>
     </div>
 
-    <div id="s4-codegen" class="clip" data-start="29.146667" data-duration="15.301333">
-      <p class="kicker" data-layout-ignore>GENERATION · STEP 2 · FIS TO EMBEDDED TABLES</p>
-      <h1 id="s4-code-title" class="step-title">The system.fis is quantized into C data</h1>
+    <div id="s4-codegen" class="clip" data-start="22.112" data-duration="13.221333">
+      <p class="kicker" data-layout-ignore>GENERACIÓN · PASO 2 · DE LA FIS A TABLAS INTEGRADAS</p>
+      <h1 id="s4-code-title" class="step-title">system.fis se codifica como datos C</h1>
       <div id="s4-source" class="flow-node node-fis">system.fis</div>
       <span id="s4-code-arrow" class="flow-arrow arrow-one">→</span>
       <div id="s4-script" class="flow-node node-script">generate_fuzzy_tables.py</div>
       <span id="s4-code-arrow2" class="flow-arrow arrow-two">→</span>
       <div id="s4-output" class="flow-node node-header">fuzzytables.h</div>
       <div id="s4-code-details" class="code-details">
-        <p class="code-detail-head">PARSED AND CHECKED BEFORE EMISSION</p>
-        <p class="code-row">4 inputs · 4 outputs · <strong>48 rules</strong></p>
-        <p class="code-row">input + output membership functions</p>
-        <p class="code-row">ranges · curve parameters · rule indices</p>
+        <p class="code-detail-head">SE ANALIZA Y VALIDA ANTES DE GENERAR</p>
+        <p class="code-row">4 entradas · 4 salidas · <strong>48 reglas</strong></p>
+        <p class="code-row">funciones de pertenencia de entrada y salida</p>
+        <p class="code-row">rangos · parámetros de curva · índices de reglas</p>
       </div>
-      <p id="s4-fixed-callout" class="fixed-callout"><strong>SUPPORTED FIS CONTRACT:</strong><br>Mamdani · AND min · OR max<br>implication min · aggregate max · centroid<br>triangle / trapezoid · unit-weight AND<br>4 inputs / 4 outputs · max 255 rules<br>MF caps: 4 in / 3 out · finite int16-fit values</p>
+      <p id="s4-fixed-callout" class="fixed-callout"><strong>FIS COMPATIBLE:</strong><br>Mamdani · AND mín. · OR máx.<br>implicación mín. · agregación máx. · centroide<br>triángulo / trapecio · AND peso 1<br>4 entradas / 4 salidas · máx. 255 reglas<br>MF: 4 entradas / 3 salidas máx. · int16 finitos</p>
       <div id="s4-scale-proof" class="scale-proof">
-        <p class="scale-proof-head">ACTUAL SYSTEM.FIS VALUES → GENERATED C ENCODING</p>
+        <p class="scale-proof-head">VALORES REALES DE system.fis → CODIFICACIÓN C GENERADA</p>
         <p id="s4-scale-range" class="scale-proof-row">UT [16,30] → input_min <strong>1600</strong> · span <strong>1400</strong></p>
-        <p id="s4-scale-input-mf" class="scale-proof-row">UT low trap [15,16,21,24] ×100 → <strong>[1500,1600,2100,2400]</strong></p>
-        <p id="s4-scale-output-mf" class="scale-proof-row">Fn toward [0.5,1,1.5] → <strong>[50,100,150,150]</strong> · triangle</p>
-        <p id="s4-scale-rule" class="scale-proof-row">Rule 41 → <strong>fuzzy_rules[40]</strong> · zero-based C row<br>1-based MF IDs: {2,2,2,2} → {2,3,1,2}</p>
+        <p id="s4-scale-input-mf" class="scale-proof-row">UT bajo trapecio [15,16,21,24] ×100 → <strong>[1500,1600,2100,2400]</strong></p>
+        <p id="s4-scale-output-mf" class="scale-proof-row">Fn hacia [0.5,1,1.5] → <strong>[50,100,150,150]</strong> · triángulo</p>
+        <p id="s4-scale-rule" class="scale-proof-row">Regla 41 → <strong>fuzzy_rules[40]</strong> · fila C desde cero<br>ID de pertenencia desde 1: {2,2,2,2} → {2,3,1,2}</p>
       </div>
       <div id="s4-include-flow" class="include-flow" data-layout-ignore>
-        <span>generated fuzzytables.h</span><span>→</span><span>#include "fuzzytables.h"</span><span>→</span><span>firmware build</span>
+        <span>fuzzytables.h generado</span><span>→</span><span>#include "fuzzytables.h"</span><span>→</span><span>compilación del firmware</span>
       </div>
-      <p class="caption" data-layout-ignore>Generated header is included in firmware; it is not a separate file uploaded to the PIC.</p>
+      <p class="caption" data-layout-ignore>La cabecera generada se incluye en el firmware; no se carga como archivo aparte en el PIC.</p>
     </div>
 
-    <div id="s4-pan" class="clip" data-start="44.448" data-duration="8.490667" data-hold>
-      <p class="kicker" data-layout-ignore>GENERATED · SOURCE-FAITHFUL EXCERPTS</p>
-      <h1 id="s4-pan-title" class="header-title">What the fixed-point header contains</h1>
+    <div id="s4-pan" class="clip" data-start="35.333333" data-duration="7.504" data-hold>
+      <p class="kicker" data-layout-ignore>GENERADO · EXTRACTOS FIELES A LA FUENTE</p>
+      <h1 id="s4-pan-title" class="header-title">Contenido de la cabecera de punto fijo</h1>
       <div id="s4-header-grid" class="header-grid" data-hold>
-        <div class="header-cell">input_min[] · input_span[]<br>ranges × 100</div>
-        <div class="header-cell">input_mfs[][]<br>input membership parameters</div>
-        <div class="header-cell">output_mfs[][]<br>normalized output shapes</div>
-        <div class="header-cell"><strong>fuzzy_rules[48]</strong><br>indexed antecedents + consequents</div>
+        <div class="header-cell">input_min[] · input_span[]<br>rangos × 100</div>
+        <div class="header-cell">input_mfs[][]<br>parámetros de pertenencia de entrada</div>
+        <div class="header-cell">output_mfs[][]<br>formas de salida normalizadas</div>
+        <div class="header-cell"><strong>fuzzy_rules[48]</strong><br>antecedentes y consecuentes indexados</div>
       </div>
       <div class="pan"><div id="s4-pan-line" class="pan-progress"></div></div>
       <span id="s4-rule-count" class="rule-count" data-hold>FUZZY_RULE_COUNT 48u</span>
@@ -168,27 +169,27 @@
     tl.fromTo("#s4-output-arrow", { scaleY: 0 }, { scaleY: 1, duration: 0.243975, ease: "power2.inOut" }, 4.413091);
     tl.fromTo("#s4-fis-file", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.200921, ease: "power4.out" }, 4.628364);
     tl.fromTo("#s4-fis-output-note", { opacity: 0 }, { opacity: 1, duration: 0.200921, ease: "power4.out" }, 5.022121);
-    tl.fromTo("#s4-rule-conversion", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, ease: "power4.out" }, 15.92);
-    tl.fromTo("#s4-rule-conversion-words", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out" }, 16.18);
-    tl.fromTo("#s4-rule-conversion-indices", { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out" }, 17.42);
+    tl.fromTo("#s4-rule-conversion", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, ease: "power4.out" }, 13.7);
+    tl.fromTo("#s4-rule-conversion-words", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out" }, 13.97);
+    tl.fromTo("#s4-rule-conversion-indices", { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out" }, 14.62);
 
-    tl.fromTo("#s4-sim-image", { scale: 1.035 }, { scale: 1, duration: 5.888, ease: "power2.inOut" }, 21.986667);
-    tl.fromTo("#s4-sim-tag", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.276, ease: "power4.out" }, 22.154667);
-    tl.fromTo("#s4-sim-values", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.276, ease: "power4.out" }, 22.430667);
+    tl.fromTo("#s4-sim-image", { scale: 1.035 }, { scale: 1, duration: 6.512, ease: "power2.inOut" }, 15.44);
+    tl.fromTo("#s4-sim-tag", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.276, ease: "power4.out" }, 15.59);
+    tl.fromTo("#s4-sim-values", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.276, ease: "power4.out" }, 15.89);
 
-    tl.fromTo("#s4-code-title", { y: 8 }, { y: 0, duration: 0.144687, ease: "power4.out" }, 29.156995);
-    tl.fromTo("#s4-code-details", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.155022, ease: "power4.out" }, 30.077995);
-    tl.fromTo("#s4-fixed-callout", { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: 0.155022, ease: "power4.out" }, 31.214038);
-    tl.fromTo("#s4-include-flow", { opacity: 0 }, { opacity: 1, duration: 0.144687, ease: "power4.out" }, 33.383615);
-    tl.fromTo("#s4-scale-proof", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, ease: "power4.out" }, 38.58);
+    tl.fromTo("#s4-code-title", { y: 8 }, { y: 0, duration: 0.144687, ease: "power4.out" }, 22.27);
+    tl.fromTo("#s4-code-details", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.155022, ease: "power4.out" }, 23.12);
+    tl.fromTo("#s4-fixed-callout", { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: 0.155022, ease: "power4.out" }, 23.82);
+    tl.fromTo("#s4-include-flow", { opacity: 0 }, { opacity: 1, duration: 0.144687, ease: "power4.out" }, 24.72);
+    tl.fromTo("#s4-scale-proof", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, ease: "power4.out" }, 25.87);
     ["#s4-scale-range", "#s4-scale-input-mf", "#s4-scale-output-mf", "#s4-scale-rule"].forEach((id, i) => {
-      tl.fromTo(id, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.18, ease: "power4.out" }, 38.88 + i * 0.74);
+      tl.fromTo(id, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.18, ease: "power4.out" }, 26.17 + i * 0.58);
     });
 
-    tl.fromTo("#s4-pan-title", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.247001, ease: "power4.out" }, 44.525188);
-    tl.fromTo("#s4-header-grid", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.247001, ease: "power4.out" }, 44.988315);
-    tl.fromTo("#s4-pan-line", { scaleX: 0 }, { scaleX: 1, duration: 2.315636, ease: "power1.inOut" }, 45.219879);
-    tl.fromTo("#s4-rule-count", { opacity: 0 }, { opacity: 1, duration: 0.169813, ease: "power4.out" }, 47.226061);
+    tl.fromTo("#s4-pan-title", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.247001, ease: "power4.out" }, 35.47);
+    tl.fromTo("#s4-header-grid", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.247001, ease: "power4.out" }, 35.77);
+    tl.fromTo("#s4-pan-line", { scaleX: 0 }, { scaleX: 1, duration: 2.778, ease: "power1.inOut" }, 36.02);
+    tl.fromTo("#s4-rule-count", { opacity: 0 }, { opacity: 1, duration: 0.169813, ease: "power4.out" }, 38.97);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-generation"] = tl;
   </script>
