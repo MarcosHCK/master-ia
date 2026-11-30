@@ -25,46 +25,92 @@
 
 \section{Mecanismos de control no digitales}
 
-Un sistema de control automático mide o responde a una variable física y modifica una acción para mantener una condición deseada o ejecutar una secuencia. Antes de la electrónica digital, estas tareas se resolvían mediante piezas mecánicas, elementos térmicos, presión de aire, contactos eléctricos y mecanismos de relojería. Los ejemplos siguientes no requieren un procesador ni un programa digital: algunos regulan una variable mediante realimentación y otros siguen una secuencia fijada mecánicamente.
+Un sistema de control automático mide o responde a una variable física y modifica una acción para mantener una condición deseada o ejecutar una secuencia. Los veinte ejemplos de esta sección se dividen en dos grupos. Los mecanismos mecánicos y electromecánicos realizan el control mediante fuerzas, movimientos, presión, expansión térmica o contactos accionados físicamente. Los controles analógicos, en cambio, usan circuitos cuyo voltaje o corriente varía de forma continua para representar la señal y calcular la acción de control. Ninguno de los dos grupos necesita un procesador, un programa ni lógica digital.
 
-\subsection{Regulador de presión de una olla a presión}
+\subsection{Mecanismos mecánicos y electromecánicos}
+
+\subsubsection{Regulador de presión de una olla a presión}
 
 En una olla tradicional, la presión del vapor actúa sobre una válvula cargada con un peso o un resorte. Cuando la fuerza debida a la presión supera el ajuste de la válvula, esta deja escapar vapor; al bajar la presión, vuelve a cerrarse o reduce la descarga. La repetición de este proceso mantiene la presión cerca del valor de operación. Se utiliza en ollas a presión domésticas; una válvula de seguridad independiente protege además frente a una obstrucción o un fallo del regulador.
 
-\subsection{Termostato y temporizador de deshielo de un refrigerador antiguo}
+\subsubsection{Termostato y temporizador de deshielo de un refrigerador antiguo}
 
 El termostato electromecánico detecta la temperatura del compartimento con un bulbo y un tubo capilar llenos de fluido. La expansión o contracción del fluido mueve un fuelle que abre o cierra los contactos del compresor, encendiéndolo cuando hace falta enfriar y deteniéndolo al alcanzar la temperatura ajustada. En los modelos sin escarcha, un temporizador de motor y levas interrumpe periódicamente el ciclo de refrigeración y conecta la resistencia de deshielo; un termostato de deshielo puede cortar esa resistencia cuando el evaporador ya está suficientemente caliente. Este conjunto se encuentra en refrigeradores domésticos antiguos y coordina tanto el control de temperatura como el ciclo de descongelación.
 
-\subsection{Regulador centrífugo de velocidad}
+\subsubsection{Regulador centrífugo de velocidad}
 
 Un eje giratorio hace girar dos masas articuladas. Al aumentar la velocidad, la fuerza centrífuga separa las masas y desplaza un manguito y una palanca; el enlace reduce la admisión de vapor o combustible. Si la velocidad cae, un resorte devuelve el mecanismo y aumenta la admisión. Esta realimentación mecánica se usó en máquinas de vapor y se encuentra también en algunos motores y turbinas para limitar o estabilizar su velocidad.
 
-\subsection{Válvula de flotador para nivel de agua}
+\subsubsection{Válvula de flotador para nivel de agua}
 
 Un flotador sube y baja con el nivel del líquido y mueve una palanca conectada a una válvula de entrada. Cuando el nivel sube hasta el límite, la válvula se cierra; al consumirse agua y descender el flotador, se abre de nuevo. La posición del flotador proporciona una realimentación directa del nivel, sin necesidad de medirlo electrónicamente. Se usa en cisternas de inodoros y en depósitos de almacenamiento de agua.
 
-\subsection{Termostato bimetálico de una plancha}
+\subsubsection{Termostato bimetálico de una plancha}
 
 El sensor está formado por dos láminas de metales unidos que se dilatan en distinta medida. Al calentarse, el conjunto se curva y acciona un contacto eléctrico; al llegar a la temperatura seleccionada, el contacto interrumpe la corriente de la resistencia. Cuando la plancha se enfría, la lámina recupera su forma y el contacto vuelve a cerrar. Este control de encendido y apagado se utiliza en planchas domésticas y en algunos hornos sencillos.
 
-\subsection{Presostato de un compresor de aire}
+\subsubsection{Presostato de un compresor de aire}
 
 La presión del depósito actúa sobre un diafragma o un fuelle que se opone a un resorte ajustable. Al llegar a la presión máxima, el mecanismo abre los contactos y detiene el motor del compresor; cuando la presión baja hasta un límite inferior, los contactos se cierran y el motor vuelve a funcionar. La diferencia entre ambos límites evita arranques demasiado frecuentes. Es un control habitual en compresores de aire para talleres y garajes.
 
-\subsection{Termostato de cera del sistema de refrigeración de un automóvil}
+\subsubsection{Termostato de cera del sistema de refrigeración de un automóvil}
 
 Una cápsula contiene cera que se expande al calentarse y empuja un émbolo. Ese movimiento abre progresivamente la válvula que permite que el refrigerante del motor circule por el radiador; al enfriarse la cera, un resorte cierra la válvula. Así, el motor se calienta con rapidez y luego se mantiene dentro de su intervalo normal de funcionamiento. El mecanismo se instala entre el motor y el circuito del radiador en muchos automóviles con refrigeración líquida.
 
-\subsection{Controlador neumático de climatización}
+\subsubsection{Válvula termostática mecánica de un radiador}
 
-En un termostato neumático, la temperatura desplaza un elemento sensible —por ejemplo, un fuelle o una lámina bimetálica— que modifica una boquilla y una paleta. El cambio de presión de aire resultante se transmite, y a menudo se amplifica mediante un relé neumático, para mover una válvula de agua caliente o fría o una compuerta de aire. La temperatura de la habitación determina así la acción correctiva sin sensores ni lógica digitales. Estos sistemas se emplean en edificios grandes, como oficinas, escuelas y hospitales, especialmente en instalaciones antiguas de automatización.
+El cabezal de la válvula contiene un fluido o una cera que se expande cuando aumenta la temperatura de la habitación. La expansión empuja un vástago que estrangula el paso de agua caliente hacia el radiador; cuando la habitación se enfría, el elemento se contrae y un resorte vuelve a abrir la válvula. De esta manera, la temperatura ambiente regula directamente el caudal sin sensores electrónicos ni circuitos. Estas válvulas se instalan en radiadores de sistemas de calefacción hidrónica.
 
-\subsection{Flotador de nivel en un carburador}
+\subsubsection{Flotador de nivel en un carburador}
 
 El flotador de la cuba sube cuando aumenta el nivel de combustible y empuja una aguja que cierra la entrada desde la bomba. Al consumir combustible, el nivel y el flotador descienden, la aguja se separa de su asiento y entra más combustible. Este mecanismo pasivo conserva aproximadamente constante el nivel necesario para alimentar los surtidores. Se utiliza en carburadores de motores de gasolina, como los de automóviles antiguos, motocicletas y pequeños motores.
 
-\subsection{Programador de levas de una lavadora mecánica}
+\subsubsection{Programador de levas de una lavadora mecánica}
 
 Un pequeño motor hace avanzar lentamente un tambor con levas. Las levas accionan interruptores en un orden y durante intervalos definidos para seleccionar etapas como llenado, lavado, desagüe, aclarado y centrifugado. El programa queda determinado por la forma de las levas y la posición elegida por el usuario, no por instrucciones almacenadas en un microcontrolador. Este tipo de temporizador se usó en lavadoras automáticas de generaciones anteriores; algunos modelos combinaban el programador con interruptores de nivel y termostatos.
+
+\subsection{Controles electrónicos analógicos}
+
+En estos ejemplos, las señales de los sensores y las órdenes de control son magnitudes eléctricas continuas. Amplificadores operacionales, transistores, diodos, resistencias y condensadores realizan la comparación, el filtrado o la realimentación; la etapa de potencia puede usar relés, transistores, tiristores o triacs. La presencia de componentes electrónicos no implica que el sistema sea digital: los ejemplos descritos no dependen de microcontroladores, programas ni procesamiento numérico.
+
+\subsubsection{Control PID analógico de temperatura}
+
+Una termocupla o un sensor resistivo produce una señal relacionada con la temperatura. Un circuito con amplificadores operacionales compara esa señal con una referencia y combina acciones proporcional, integral y derivativa mediante resistencias y condensadores. La salida analógica gobierna una etapa de potencia para el calentador, aumentando o reduciendo la energía según el error de temperatura. Se encuentra en controladores industriales antiguos y en equipos de laboratorio que no usan control digital.
+
+\subsubsection{Regulador lineal de voltaje con realimentación}
+
+Un divisor resistivo mide el voltaje de salida y lo compara con una referencia estable, a menudo basada en un diodo Zener. El amplificador de error modifica la conducción de un transistor en serie con la carga para corregir las variaciones del voltaje. Como la señal de realimentación es continua, el circuito mantiene una salida estable sin calcular valores ni ejecutar instrucciones. Es común en fuentes de alimentación lineales.
+
+\subsubsection{Control analógico de velocidad de un motor de corriente continua}
+
+Un tacogenerador acoplado al eje produce un voltaje proporcional a la velocidad del motor. Un amplificador operacional compara ese voltaje con la referencia ajustada por el usuario y modifica la corriente entregada por un transistor de potencia. Si la carga frena el motor, la señal del tacogenerador disminuye y el circuito aumenta la alimentación para recuperar la velocidad. Este tipo de lazo se usó en accionamientos industriales y equipos de laboratorio.
+
+\subsubsection{Servocontrol analógico de posición}
+
+Un potenciómetro unido al eje de salida convierte la posición en un voltaje. El circuito resta ese voltaje de la referencia que representa la posición deseada y amplifica el error para accionar un motor en el sentido correspondiente. A medida que el eje se acerca al objetivo, el error disminuye y el motor reduce su acción. Servos analógicos de este tipo se emplean en mecanismos de seguimiento y posicionamiento, como antenas y actuadores de precisión.
+
+\subsubsection{Regulador analógico de voltaje de un generador}
+
+Un circuito mide el voltaje de salida del generador mediante un divisor y lo compara con una referencia. La diferencia controla la corriente de excitación del campo, normalmente a través de transistores o tiristores. Si cae el voltaje generado, el regulador aumenta la excitación; si sube demasiado, la reduce. Este regulador automático de voltaje analógico se usa en generadores y alternadores para compensar cambios de carga.
+
+\subsubsection{Control automático de iluminación con fotocelda}
+
+Una fotocelda (LDR) o un fotodiodo convierte la luz ambiental en una variación de resistencia o corriente. Un circuito analógico compara la señal con un nivel de referencia y gobierna un transistor o un relé para encender una lámpara cuando oscurece y apagarla al aumentar la luz. Se utiliza en luminarias exteriores y alumbrado crepuscular; la decisión se obtiene directamente del circuito, no de un programa.
+
+\subsubsection{Control analógico de nivel de líquido}
+
+Un sensor resistivo o capacitivo produce una señal que cambia con la altura del líquido. Un amplificador operacional la compara con el nivel seleccionado y activa una bomba o una válvula mediante una etapa de salida cuando el nivel se aleja del objetivo. Algunos diseños regulan la salida de manera proporcional, mientras que otros conectan y desconectan la bomba entre dos límites. Se utiliza en depósitos y procesos industriales sencillos.
+
+\subsubsection{Regulador analógico de presión}
+
+Un transductor de galgas extensométricas convierte la presión en una pequeña variación de voltaje, normalmente medida con un puente de Wheatstone. Un amplificador de instrumentación acondiciona la señal y un circuito de realimentación la compara con la presión deseada. La salida modifica una válvula proporcional o la velocidad de una bomba para corregir la presión de una tubería o depósito. Estos lazos analógicos se emplean en sistemas hidráulicos y neumáticos.
+
+\subsubsection{Control de potencia de corriente alterna con triac}
+
+Un potenciómetro y una red RC determinan cuánto tarda en cargarse un condensador en cada semiciclo de la corriente alterna. Al alcanzar el umbral de un diac, se dispara el triac y este conduce el resto del semiciclo; variar el ajuste cambia la potencia entregada a la carga. Este control de fase analógico se utiliza en reguladores de luz y controles de potencia para algunas cargas calefactoras, sin lógica digital.
+
+\subsubsection{Control automático de ganancia en un amplificador de audio}
+
+El circuito rectifica una muestra de la señal de audio para obtener una tensión proporcional a su nivel y la suaviza con una red RC. Esa tensión controla un elemento de ganancia variable, como un transistor de efecto de campo o un amplificador de transconductancia. Cuando la señal es demasiado intensa, la ganancia disminuye; cuando es débil, aumenta. Este control analógico de realimentación se usa en receptores de radio y equipos de audio para limitar cambios bruscos de volumen.
 
 \end{document}
