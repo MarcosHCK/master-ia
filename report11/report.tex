@@ -1,0 +1,152 @@
+% Copyright 2026 MarcosHCK
+%
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{polyglossia}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\setmainlanguage{spanish}
+\setstretch{1.5}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\huge\bfseries Reporte \#11\par}
+  \vspace{1cm}
+  {\Large Autor: \itshape Marcos Antonio Pérez Lorenzo\par}
+\end{titlepage}
+
+\pagebreak
+
+\section{Objetivo y alcance}
+
+El proyecto estima la temperatura de un termistor MF58 a partir del voltaje de un divisor resistivo. \texttt{fuzzy.py} construye un sistema de inferencia difusa Mamdani y lo escribe en el formato textual FIS de MATLAB/Octave. Por separado, \texttt{main.c} implementa a mano en C una versión de ese sistema para un microcontrolador PIC: adquiere el voltaje con el ADC, calcula las pertenencias, evalúa las reglas, desfusifica la salida y presenta el resultado en una pantalla LCD.
+
+Es importante distinguir estas dos tareas. El generador Python no traduce código a C ni produce automáticamente las funciones del firmware. La correspondencia entre el archivo FIS y \texttt{main.c} se hace al transcribir sus parámetros y aplicar explícitamente en C los principios de fuzzificación, inferencia Mamdani, agregación y centroide. \texttt{fuzzy.fis} es la especificación generada; la implementación embebida está codificada de forma independiente.
+
+\section{Modelo térmico que alimenta el generador}
+
+El programa supone un termistor NTC MF58 conectado entre $+5\,\mathrm{V}$ y el punto de medida, y una resistencia fija de $10\,\mathrm{k\Omega}$ desde ese punto a tierra. Para una temperatura $T$ en grados Celsius, el modelo beta calcula la resistencia del termistor como
+\begin{equation}
+  R(T)=R_{25}\exp\!\left[\beta\left(\frac{1}{T+273.15}
+                    -\frac{1}{298.15}\right)\right],
+  \label{eq:beta}
+\end{equation}
+donde $R_{25}$ es la resistencia a $25\,^{\circ}\mathrm{C}$ y $\beta$ se expresa en kelvin. La tensión del divisor, con el termistor en el lado de alimentación, es
+\begin{equation}
+  V(T)=5\,\frac{10\,000}{R(T)+10\,000}.
+  \label{eq:divider}
+\end{equation}
+Con este orden de conexión, al aumentar la temperatura disminuye la resistencia NTC y aumenta el voltaje medido. El generador verifica que las tensiones calculadas sean finitas y estrictamente crecientes en el intervalo solicitado; si los parámetros no satisfacen esa condición, informa el error en vez de escribir una calibración no válida.
+
+La ejecución que corresponde al archivo \texttt{fuzzy.fis} del directorio utiliza $R_{25}=10\,000\,\Omega$, $\beta=3950\,\mathrm{K}$ y $N=7$. La tabla~\ref{tab:calibracion} presenta la rejilla uniforme de temperaturas y las tensiones calculadas con las ecuaciones~\ref{eq:beta} y~\ref{eq:divider}. Los voltajes se muestran redondeados; el FIS conserva más cifras.
+
+\begin{table}[H]
+  \centering
+  \caption{Puntos de calibración usados para generar las siete correspondencias difusas.}
+  \label{tab:calibracion}
+  \begin{tabular}{rr}
+    \hline
+    Temperatura ($^{\circ}\mathrm{C}$) & Voltaje (V) \\
+    \hline
+    $-20$ & 0.433333 \\
+    0 & 1.146247 \\
+    20 & 2.218739 \\
+    40 & 3.267661 \\
+    60 & 4.004432 \\
+    80 & 4.436431 \\
+    100 & 4.673981 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Cómo \texttt{fuzzy.py} genera el FIS}
+
+\subsection{Argumentos, validación y muestreo}
+
+La interfaz de línea de comandos recibe tres argumentos posicionales: \texttt{R25}, en ohmios; \texttt{B}, en kelvin; y \texttt{N}, el número de muestras y reglas. También admite \texttt{--output} para escoger el destino; por defecto escribe \texttt{fuzzy.fis} junto al propio script, independientemente del directorio actual desde el que se invoque.
+
+Los conversores de argumentos rechazan resistencias y constantes beta no finitas o no positivas, así como un valor de $N$ menor que dos. A continuación, \texttt{calibration\_samples} distribuye $N$ temperaturas uniformemente e incluye ambos extremos:
+\begin{equation*}
+  T_i=-20+i\,\frac{100-(-20)}{N-1},
+  \qquad i=0,\ldots,N-1.
+\end{equation*}
+Cada punto se convierte primero a kelvin, se evalúa mediante el modelo beta y luego se transforma en tensión de divisor. El voltaje debe ser estrictamente creciente: los valores iguales o decrecientes indican parámetros incompatibles con esta construcción y provocan un error. Esto importa porque el orden de las muestras se usa después para emparejar cada conjunto de entrada con su conjunto de temperatura.
+
+\subsection{Funciones de pertenencia generadas}
+
+La función \texttt{membership\_functions} crea una colección de conjuntos solapados alrededor de los valores de la rejilla. En el voltaje, sus centros son $V(T_i)$; en la salida, son las temperaturas $T_i$. Los conjuntos interiores son triangulares, \texttt{trimf}, definidos por el punto anterior, el centro y el punto siguiente. Los dos extremos son hombros trapezoidales, \texttt{trapmf}, extendidos fuera de los centros para cubrir el inicio y el final del universo. Por ello, para $N\geq3$, el primero y el último son trapezoides y los restantes son triángulos. En el caso especial $N=2$, el generador usa dos triángulos.
+
+Los intervalos entre centros de voltaje no son iguales: la relación entre temperatura y voltaje del termistor es no lineal. En cambio, los centros de temperatura sí están uniformemente espaciados. El código calcula los parámetros de cada forma a partir de los vecinos; no selecciona categorías lingüísticas escritas manualmente ni consulta una tabla externa. Para la ejecución de siete puntos, por ejemplo, los conjuntos de salida interiores tienen centros en $0$, $20$, $40$, $60$ y $80\,^{\circ}\mathrm{C}$, mientras que los hombros cubren los extremos de $-20$ y $100\,^{\circ}\mathrm{C}$.
+
+\subsection{Secciones y reglas del archivo FIS}
+
+\texttt{make\_fis} reúne los parámetros calculados en un archivo con secciones \texttt{[System]}, \texttt{[Input1]}, \texttt{[Output1]} y \texttt{[Rules]}. El sistema tiene una entrada denominada \textit{Voltage}, una salida denominada \textit{Temperature}, $N$ funciones de pertenencia en cada variable y $N$ reglas. En la ejecución documentada, el rango declarado de entrada es aproximadamente $[0.433333,4.673981]$ V y el rango de salida es $[-20,100]\,^{\circ}\mathrm{C}$.
+
+La configuración especifica un FIS Mamdani con conjunción AND por mínimo, disyunción OR por máximo, implicación por mínimo, agregación de consecuentes por máximo y desfusificación por centroide. Cada regla generada tiene la forma
+\begin{equation*}
+  \text{SI Voltage es }V_i\text{, ENTONCES Temperature es }T_i,
+  \qquad i=1,\ldots,N.
+\end{equation*}
+En la sintaxis FIS, \texttt{i , i (1) : 1} indica el índice $i$ de la función de pertenencia de entrada, el índice $i$ de la salida, peso uno y conexión AND. Cada punto de calibración produce una regla de peso completo que conserva su correspondencia con el mismo índice de la otra variable.
+
+Los valores se serializan con hasta doce cifras significativas mediante \texttt{format\_number}. \texttt{generate\_fis} exige la extensión \texttt{.fis}, crea los directorios intermedios y escribe UTF-8. El bloque principal de Python convierte errores de validación o de escritura en errores de uso de la línea de comandos e informa la ruta resultante. Así, el FIS es un artefacto reproducible a partir de los tres parámetros, no una salida numérica evaluada para una única lectura.
+
+\section{Implementación manual del FIS en C}
+
+\subsection{Correspondencia entre el FIS y el firmware}
+
+El código C no importa ni analiza el archivo \texttt{fuzzy.fis}. En \texttt{main.c} están escritos explícitamente los siete conjuntos de voltaje, los siete conjuntos de temperatura, el evaluador de sus formas y el ciclo de inferencia. Sus parámetros corresponden a la ejecución con $R_{25}=10\,\mathrm{k\Omega}$, $\beta=3950\,\mathrm{K}$ y $N=7$, pero aparecen redondeados a seis decimales. Es, por tanto, una implementación manual de las reglas y métodos definidos por el sistema difuso, no código C generado por \texttt{fuzzy.py}.
+
+La cabecera comentada de \texttt{main.c} enumera los rangos, parámetros y reglas que se implementaron. Las funciones \texttt{trimf} y \texttt{trapmf} calculan pertenencias lineales por tramos. Para un triángulo de parámetros $a<b<c$:
+\begin{equation*}
+  \mu_{\mathrm{tri}}(x)=
+  \begin{cases}
+    0, & x\leq a\text{ o }x\geq c,\\
+    (x-a)/(b-a), & a<x<b,\\
+    (c-x)/(c-b), & b\leq x<c.
+  \end{cases}
+\end{equation*}
+En el trapezoide de parámetros $a<b\leq c<d$, la pertenencia crece linealmente de $a$ a $b$, vale uno entre $b$ y $c$, decrece linealmente de $c$ a $d$ y vale cero fuera de $[a,d]$. Estos cálculos son la etapa de fuzzificación: un voltaje escalar se convierte en siete grados $\mu_i$ entre cero y uno.
+
+\subsection{Inferencia Mamdani y centroide discreto}
+
+La función \texttt{fuzzy\_temperature} realiza la inferencia en pasos explícitos:
+\begin{enumerate}
+  \item \texttt{fuzzify\_voltage} calcula $\mu_i=\mu_{V_i}(V)$ para los siete conjuntos de entrada.
+  \item La regla $i$ tiene un solo antecedente, peso uno y consecuente $T_i$. Su fuerza de activación es $w_i=\min(\mu_i,1)=\mu_i$. El bucle que copia \texttt{mu\_in} a \texttt{mu\_rule} es la aplicación de esta simplificación; no omite una conjunción entre varios sensores, porque el sistema solo tiene una entrada.
+  \item Para cada temperatura candidata $t$, \texttt{output\_mf} evalúa los siete consecuentes. La implicación Mamdani recorta cada función de salida a la altura de su regla y la agregación conserva el máximo:
+  \begin{equation*}
+    \mu_{\mathrm{agg}}(t)=
+      \max_{i=1,\ldots,7}\min\!\left(w_i,\mu_{T_i}(t)\right).
+  \end{equation*}
+  \item El programa recorre el universo de salida desde $-20$ hasta $100\,^{\circ}\mathrm{C}$ con paso de $0.05\,^{\circ}\mathrm{C}$. En cada muestra acumula el momento ponderado y el área discreta. El cociente implementa el centroide:
+  \begin{equation*}
+    \widehat{T}\approx
+      \frac{\sum_j t_j\,\mu_{\mathrm{agg}}(t_j)}
+           {\sum_j\mu_{\mathrm{agg}}(t_j)}.
+  \end{equation*}
+  El factor de paso se cancela en el cociente porque se usa el mismo paso en todas las muestras; el resultado aproxima la integral continua del centroide con una suma finita. Si el denominador es positivo, la función devuelve el cociente. Si no se activa ninguna salida, devuelve $0$ como valor de reserva.
+\end{enumerate}
+
+Por ejemplo, cerca del centro del conjunto $V_3$, $2.218739$ V, la tercera pertenencia es aproximadamente uno y las adyacentes son cero. Se activa principalmente la regla $V_3\to T_3$, cuyo conjunto de salida está centrado en $20\,^{\circ}\mathrm{C}$. Por simetría, el centroide resultante queda aproximadamente en ese valor. En una lectura entre centros pueden activarse dos conjuntos vecinos; el máximo de sus consecuentes recortados forma una salida agregada y el centroide produce una transición continua, en vez de elegir simplemente una sola temperatura tabulada.
+
+\subsection{Adquisición, rango y presentación}
+
+El programa configura RA0/AN0 como entrada analógica y configura el ADC para una referencia de $V_{DD}$ y una conversión de diez bits. En cada iteración inicia la conversión, espera su finalización y combina los registros para obtener un entero entre 0 y 1023. Con una referencia de 5 V lo convierte a voltios mediante
+\begin{equation*}
+  V_{\mathrm{ADC}}=\frac{\mathrm{ADC}\cdot5}{1023}.
+\end{equation*}
+Conserva ese voltaje original para mostrarlo, pero limita la copia que entrega al FIS al rango de entrada $[0.433333,4.673981]$ V. Una lectura por fuera del rango se evalúa en el extremo más cercano; la pantalla puede seguir mostrando el voltaje original sin limitar.
+
+El resultado de \texttt{fuzzy\_temperature} se presenta en la primera fila de la LCD como temperatura con una cifra decimal, y el voltaje se presenta en la segunda con tres cifras decimales. Las rutinas de LCD inicializan y transfieren datos por un bus de cuatro bits. En consecuencia, el archivo C integra adquisición, inferencia y visualización; el FIS generado por Python solo especifica el modelo difuso que se tomó como referencia.
+
+\section{Conclusiones}
+
+\texttt{fuzzy.py} convierte una calibración física beta del MF58 en un FIS Mamdani reproducible: genera una rejilla de temperaturas, calcula sus voltajes, construye conjuntos triangulares y trapezoidales y enlaza los conjuntos homólogos mediante reglas de peso uno. \texttt{main.c} implementa manualmente la evaluación de esas formas y el proceso de inferencia completo, incluida la agregación máximo-mínimo y la desfusificación por centroide numérico. La separación entre especificación generada y código embebido es fundamental para comprender el proyecto y para mantenerlos coherentes cuando cambien los parámetros o la cantidad de conjuntos.
+
+\end{document}
