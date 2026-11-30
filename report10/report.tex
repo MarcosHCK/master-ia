@@ -1,0 +1,90 @@
+% Copyright 2026 MarcosHCK
+%
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{polyglossia}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\setmainlanguage{spanish}
+\setstretch{1.5}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\huge\bfseries Reporte \#10\par}
+  \vspace{1cm}
+  {\Large Autor: \itshape Marcos Antonio Pérez Lorenzo\par}
+\end{titlepage}
+
+\pagebreak
+
+\section{Objetivo y alcance}
+
+El proyecto implementa un sistema de inferencia difusa para sugerir el porcentaje de propina de una cuenta a partir de dos valoraciones: la calidad del servicio y el atractivo de la comida. Ambas entradas se expresan en una escala de 1 a 10; la salida es un porcentaje entre 0 y 25. La especificación está en \texttt{fuzzy.fis} y el script \texttt{fuzzy.m} carga el sistema, evalúa un ejemplo y solicita las gráficas de sus funciones de pertenencia y de su superficie.
+
+\section{Variables y funciones de pertenencia}
+
+El sistema asigna tres conjuntos difusos a cada entrada: \textit{bad}, \textit{good} y \textit{excellent}. Para la salida usa \textit{small}, \textit{normal} y \textit{high}. La tabla~\ref{tab:sets} resume los universos de discurso, los tipos de función y sus parámetros, tomados de la especificación del sistema.
+
+\begin{table}[H]
+  \centering
+  \caption{Universos y funciones de pertenencia definidos en \texttt{fuzzy.fis}.}
+  \label{tab:sets}
+  \small
+  \begin{tabular}{lll}
+    \hline
+    Variable & Universo & Conjuntos difusos (tipo y parámetros) \\
+    \hline
+    Calidad del servicio & $[1,10]$ & \textit{bad}: trapmf $[0,1,3,5]$ \\
+    & & \textit{good}: trimf $[3,5,7]$ \\
+    & & \textit{excellent}: trapmf $[5,7,10,11]$ \\
+    Atractivo de la comida & $[1,10]$ & \textit{bad}: trapmf $[0,1,3,5]$ \\
+    & & \textit{good}: trimf $[3,5,7]$ \\
+    & & \textit{excellent}: trapmf $[5,7,10,11]$ \\
+    Propina (porcentaje) & $[0,25]$ & \textit{small}: trapmf $[-1,0,5,10]$ \\
+    & & \textit{normal}: trimf $[8,12.5,17]$ \\
+    & & \textit{high}: trapmf $[15,20,25,26]$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+En la tabla, \texttt{trimf} denota una función triangular con tres parámetros y \texttt{trapmf} una función trapezoidal con cuatro. Los hombros trapezoidales de los extremos se extienden ligeramente fuera de los universos declarados; así se mantienen las formas de pertenencia en los límites de entrada y salida. Las funciones de las dos entradas son iguales: cambian los nombres de las variables, pero no los conjuntos ni sus rangos.
+
+\section{Reglas e inferencia}
+
+La base contiene seis reglas Mamdani. En cada regla, el cero en la posición de una entrada indica que esta no participa como antecedente (\textit{don't care}). Por tanto, cada regla relaciona una sola valoración con un conjunto de salida:
+
+\begin{table}[H]
+  \centering
+  \caption{Reglas de inferencia del sistema.}
+  \label{tab:rules}
+  \begin{tabular}{cll}
+    \hline
+    Regla & Antecedente & Consecuente \\
+    \hline
+    1 & Calidad del servicio es \textit{bad} & Propina \textit{small} \\
+    2 & Calidad del servicio es \textit{good} & Propina \textit{normal} \\
+    3 & Calidad del servicio es \textit{excellent} & Propina \textit{high} \\
+    4 & Atractivo de la comida es \textit{bad} & Propina \textit{small} \\
+    5 & Atractivo de la comida es \textit{excellent} & Propina \textit{high} \\
+    6 & Atractivo de la comida es \textit{good} & Propina \textit{normal} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+La configuración usa el mínimo para la conjunción y para implicar cada regla, el máximo para agregar sus salidas y el centroide para desfusificar. Como cada regla tiene un solo antecedente, su fuerza de activación es la pertenencia de la entrada correspondiente. Para una salida crisp $z$, la salida agregada puede describirse como
+\begin{equation*}
+  \mu_{\mathrm{agg}}(z)
+  = \max_r \min\!\left(w_r,\mu_{B_r}(z)\right),
+  \qquad
+  \mathrm{propina}
+  = \frac{\int_0^{25} z\,\mu_{\mathrm{agg}}(z)\,\mathrm{d}z}
+         {\int_0^{25} \mu_{\mathrm{agg}}(z)\,\mathrm{d}z},
+\end{equation*}
+donde $w_r$ es la fuerza de la regla $r$ y $B_r$ es su conjunto consecuente. El resultado es un porcentaje, no un importe monetario: para calcular cuánto dinero dejar habría que aplicarlo al total de la cuenta.
+
+\end{document}
