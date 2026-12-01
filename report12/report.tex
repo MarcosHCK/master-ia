@@ -1,0 +1,222 @@
+% Copyright 2026 MarcosHCK
+%
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{polyglossia}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\setmainlanguage{spanish}
+\setstretch{1.5}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,hypertexnames=false}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\huge\bfseries Reporte \#12\par}
+  \vspace{1cm}
+  {\Large Autor: \itshape Marcos Antonio Pérez Lorenzo\par}
+\end{titlepage}
+
+\pagebreak
+
+\section{Objetivo y arquitectura general}
+
+El proyecto implementa en un microcontrolador PIC un controlador difuso Mamdani de cuatro entradas y cuatro salidas. Cuatro potenciómetros proporcionan las lecturas analógicas que representan la temperatura de referencia \textit{UT}, la diferencia de temperatura \textit{Tdiff}, la temperatura \textit{TD} y la variable ambiental \textit{EV}. El controlador calcula las salidas \textit{CS} y \textit{Fs}, que gobiernan dos motores, y las salidas \textit{Mo} y \textit{Fn}, que controlan un LED y la posición de un servomotor, respectivamente. Una pantalla LCD muestra las entradas y los resultados.
+
+La construcción tiene dos etapas de generación y una etapa de ejecución embebida. \texttt{system.rules} contiene las declaraciones lingüísticas y la tabla de reglas; \texttt{generate\_fis.py} convierte esa descripción y las formas de pertenencia conservadas en una plantilla en \texttt{system.fis}. Después, \texttt{generate\_fuzzy\_}\allowbreak\texttt{tables.py} lee el FIS y genera \texttt{fuzzytables.h}. Finalmente, el evaluador C de \texttt{fuzzy.c} consulta esas tablas para calcular las salidas. El flujo de datos queda resumido en dos pasos:
+\begin{center}\small
+  \texttt{system.rules + system.fis (plantilla)}\\
+  $\downarrow$ \texttt{generate\_fis.py} $\downarrow$\\
+  \texttt{system.fis}\\
+  $\downarrow$ \texttt{generate\_fuzzy\_tables.py} $\downarrow$\\
+  \texttt{fuzzytables.h} $\longrightarrow$ \texttt{fuzzy.c}.
+\end{center}
+
+Los dos programas Python no cumplen la misma función: el primero construye la especificación textual a partir de una tabla de reglas y de las formas que ya conoce la plantilla; el segundo traduce esa especificación a datos C cuantizados. El evaluador y el firmware, en cambio, son código C escrito explícitamente. Esta distinción es importante: las tablas se generan automáticamente, pero las rutinas de inferencia, la lectura del ADC, la generación de PWM, la presentación y la decisión de encender los actuadores se implementan en C.
+
+\section{Descripción del sistema difuso}
+
+\subsection{Variables y funciones de pertenencia}
+
+La especificación actual contiene cuatro entradas y cuatro salidas. Las funciones triangulares \texttt{trimf} tienen tres vértices; las trapezoidales \texttt{trapmf} tienen cuatro parámetros y una meseta entre los dos valores centrales. Los parámetros de las funciones de entrada pueden extenderse más allá del universo declarado. Esa extensión conserva los hombros de los conjuntos junto a los extremos; el universo limita la conversión de las lecturas, no obliga a recortar los parámetros de las funciones.
+
+\begin{table}[H]
+  \centering
+  \caption{Variables y formas de pertenencia definidas en el FIS actual.}
+  \label{tab:variables}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{p{1.1cm}p{1.4cm}p{0.55cm}p{9.2cm}}
+    \hline
+    Variable & Rango & N.º & Funciones de pertenencia (tipo y parámetros) \\
+    \hline
+    \textit{UT} & $[16,30]$ & 3 & \textit{low}: trapmf $[15,16,21,24]$; \newline \textit{optimal}: trimf $[22,24,26]$; \newline \textit{high}: trapmf $[25,28,30,31]$. \\
+    \textit{Tdiff} & $[-5,5]$ & 4 & \textit{negative}: trapmf $[-6,-5,-3,0]$; \newline \textit{zero}: trimf $[-1,0,1]$; \newline \textit{positive}: trimf $[0,2,4]$; \newline \textit{large}: trapmf $[3,4,5,6]$. \\
+    \textit{TD} & $[5,20]$ & 2 & \textit{optimal}: trapmf $[4,5,12,15]$; \newline \textit{humid}: trapmf $[14,16,20,21]$. \\
+    \textit{EV} & $[0,10]$ & 2 & \textit{low}: trapmf $[-1,0,3,5]$; \newline \textit{high}: trapmf $[4,6,10,11]$. \\
+    \textit{CS} & $[0,100]$ & 3 & \textit{low}: trimf $[0,20,40]$; \newline \textit{medium}: trimf $[30,50,70]$; \newline \textit{fast}: trimf $[60,80,100]$. \\
+    \textit{Fs} & $[0,100]$ & 3 & \textit{low}: trimf $[0,20,40]$; \newline \textit{medium}: trimf $[30,50,70]$; \newline \textit{fast}: trimf $[60,80,100]$. \\
+    \textit{Mo} & $[0,1]$ & 2 & \textit{de}: trimf $[-0.5,0,0.5]$; \newline \textit{ac}: trimf $[0.5,1,1.5]$. \\
+    \textit{Fn} & $[0,1]$ & 2 & \textit{away}: trimf $[-0.5,0,0.5]$; \newline \textit{toward}: trimf $[0.5,1,1.5]$. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Reglas y métodos de inferencia}
+
+La tabla de \texttt{system.rules} contiene 48 reglas, una por cada combinación de etiquetas de entrada:
+\[
+  3\;(\textit{UT})\times4\;(\textit{Tdiff})\times
+  2\;(\textit{TD})\times2\;(\textit{EV})=48.
+\]
+Cada fila especifica una etiqueta para cada entrada y, a continuación, una para cada salida. No hay variables omitidas en estas 48 filas. Por ejemplo, la regla 16 lleva los antecedentes \texttt{low, zero, optimal, high} a los consecuentes \texttt{low, fast, ac, toward}; la regla 37 lleva \texttt{low, negative, humid, high} a \texttt{fast, low, de, toward}. Los elementos de cada secuencia siguen el orden de las variables de la tabla. Todas las reglas y su orden se conservan en el archivo de reglas y se serializan en el FIS.
+
+El FIS declara inferencia Mamdani: AND por mínimo, implicación por mínimo, agregación por máximo y desfusificación por centroide. Si una regla $r$ tiene grados de pertenencia de entrada $\mu_{r,1},\ldots,\mu_{r,4}$, su fuerza es
+\[
+  w_r=\min_{j=1,\ldots,4}\mu_{r,j}.
+\]
+Para cada salida, las funciones consecuentes activadas se recortan a la altura de su regla y se combinan mediante el máximo. El evaluador C aproxima después el centroide de esa superficie agregada. Así, el resultado no es simplemente el índice de la regla más fuerte: varias reglas pueden contribuir simultáneamente a una salida gradual.
+
+\section{Primer generador: \texttt{generate\_fis.py}}
+
+\subsection{Propósito y entradas}
+
+Este generador crea \texttt{system.fis} a partir de dos archivos: las declaraciones y la tabla etiquetada de \texttt{system.rules}, y un FIS existente que funciona como plantilla de funciones de pertenencia y configuración del sistema. Por omisión, ambos archivos y el destino están junto al script; la plantilla y el destino pueden ser el mismo \texttt{system.fis}. Antes de escribir, el programa lee tanto las reglas como la plantilla, por lo que es posible regenerar el archivo en su ubicación habitual sin perder durante la lectura las formas que se van a reutilizar. Los argumentos \texttt{--rules}, \texttt{--template} y \texttt{--output} permiten seleccionar otras rutas.
+
+El formato de declaración de cada variable en \texttt{system.rules} incluye su nombre, las etiquetas permitidas y el rango numérico. Algunos ejemplos son:
+\begin{verbatim}
+UT := {low,optimal,high} [16, 30]
+Tdiff := {negative,zero,positive,large} [-5, 5]
+CS := {low,medium,fast} [0, 100]
+\end{verbatim}
+Las líneas restantes forman una tabla. El programa localiza en su encabezado los nombres declarados y detecta dos grupos contiguos de columnas: entradas y salidas. Los separadores verticales y la columna vacía que separa ambos grupos permiten distinguirlos sin codificar en el script los nombres concretos \textit{UT}, \textit{CS}, etc. Las etiquetas de cada fila se validan contra las de su variable; también se comprueban los números de regla, que deben ser únicos y consecutivos desde uno.
+
+\subsection{Análisis y comprobaciones}
+
+Las expresiones regulares identifican las declaraciones, las secciones FIS, las propiedades \texttt{Name} y las líneas \texttt{MF}. Las declaraciones se convierten en objetos de datos con nombre, etiquetas y límites numéricos. Se rechazan nombres repetidos, etiquetas vacías o duplicadas, rangos no crecientes y números no finitos. Al leer la tabla se exige encontrar todas las variables en dos grupos separados; después se comprueba que cada antecedente y consecuente use una etiqueta válida para la variable que ocupa esa columna. También se exige al menos una regla y una numeración única y consecutiva desde uno.
+
+Estas comprobaciones hacen que una etiqueta mal escrita falle durante la generación en lugar de producir silenciosamente un índice de pertenencia incorrecto. Los nombres y etiquetas se comparan sin distinguir mayúsculas de minúsculas, aunque se conserva la forma escrita en las declaraciones al producir el FIS. Por eso, por ejemplo, \textit{Td} en la tabla y \textit{TD} en el nombre de la sección pueden corresponderse sin cambiar el significado.
+
+\subsection{Reutilización de la plantilla y escritura del FIS}
+
+La tabla de reglas no define la geometría de las funciones de pertenencia: proporciona sus nombres, rangos y asociaciones lingüísticas. El generador conserva esa geometría buscando en la sección FIS correspondiente una función con la misma etiqueta. Reordena y renumera las funciones según el orden de etiquetas declarado, actualiza \texttt{Range} y \texttt{NumMFs}, y copia para cada etiqueta su tipo y parámetros existentes. Si una etiqueta nueva no tiene una forma coincidente en la plantilla, informa el error; no inventa una función triangular o trapezoidal a partir del nombre.
+
+Para que esa asociación sea segura, el generador verifica que exista exactamente una sección \texttt{[System]} y una \texttt{[Rules]}, que el número de secciones de entradas y salidas coincida con las declaraciones y que el nombre de cada variable en la posición correspondiente sea el esperado. Actualiza las cantidades de entradas, salidas y reglas en \texttt{[System]}. Las reglas etiquetadas pasan a índices numéricos de funciones de pertenencia, comenzando en uno. Por ejemplo, una etiqueta \textit{high} de la tercera función de \textit{UT} se escribe como el índice 3 en el antecedente de esa entrada. Cada regla se escribe con peso uno y conexión AND, en concordancia con el método Mamdani configurado.
+
+El resto de parámetros globales y los tipos y valores de las funciones se mantienen desde la plantilla. En el uso actual, por tanto, \texttt{system.rules} es el origen de nombres, universos y reglas, mientras que la plantilla de \texttt{system.fis} aporta la configuración Mamdani y los parámetros de pertenencia. Cambiar los rangos o el vocabulario requiere mantener coherentes ambas entradas; cambiar la forma de una función se hace en la plantilla. La salida se serializa en UTF-8 con números compactos y se informa el número de reglas escritas.
+
+\section{Conversión del FIS a tablas C}
+
+\subsection{Lectura del FIS y subconjunto admitido}
+
+El script \texttt{generate\_fuzzy\_tables.py} lee \texttt{system.fis} y escribe la cabecera C \texttt{fuzzytables.h}. No vuelve a interpretar la tabla etiquetada ni calcula la geometría de las funciones. Separa el FIS en secciones, analiza propiedades, rangos, funciones de pertenencia y reglas, y comprueba que las cantidades declaradas correspondan con los datos presentes. La aritmética decimal de Python evita basar el redondeo de los coeficientes generados en aproximaciones binarias de coma flotante.
+
+Este paso es también una validación del contrato del evaluador embebido. Solo admite sistemas Mamdani con AND=min, OR=max, implicación=min, agregación=max y centroide; funciones triangulares y trapezoidales con parámetros no decrecientes; reglas AND de peso uno; exactamente cuatro entradas y cuatro salidas; como máximo cuatro funciones por entrada y tres por salida; y no más de 255 reglas. Además, comprueba que los índices de las funciones sean consecutivos, que las referencias de las reglas estén dentro de los límites y que los recuentos del FIS coincidan. Los límites coinciden con las dimensiones declaradas en \texttt{fuzzystructs.h}. Si el modelo supera las capacidades o usa un método no implementado en C, la generación se detiene en vez de producir una tabla que el firmware no pueda interpretar.
+
+\subsection{Cuantización y representación de las tablas}
+
+Las lecturas del ADC se transforman en unidades de centésimas para representar las entradas con enteros. El generador multiplica por 100 cada límite y parámetro de las funciones de entrada y redondea al entero más próximo, con los empates alejándose de cero. Por ejemplo, el límite 16 de \textit{UT} se almacena como 1600 y el parámetro 24 como 2400. Antes de escribirlos comprueba que todos los valores que debe representar la estructura \texttt{int16\_t} quepan en su intervalo.
+
+Las salidas se normalizan, cada una según su rango FIS, a una escala común de 0 a 100:
+\[
+  y_{\%}=100\,\frac{y-y_{\min}}{y_{\max}-y_{\min}}.
+\]
+Así, tanto \textit{CS} y \textit{Fs}, cuyo rango ya es $[0,100]$, como \textit{Mo} y \textit{Fn}, cuyo rango es $[0,1]$, usan la misma escala en C. Para una función triangular, la estructura genérica \texttt{FuzzyMF} necesita cuatro coordenadas; el generador duplica el tercer vértice en la cuarta posición, de modo que la rutina común puede evaluar el triángulo con su campo de tipo. Los espacios de tabla no usados se completan con ceros y se acompañan de un recuento real por variable.
+
+La cabecera contiene los recuentos de entradas, salidas y reglas; los mínimos y amplitudes de entrada; las funciones de pertenencia de ambos lados; y un arreglo de reglas. Cada regla guarda cuatro índices de antecedente y cuatro índices de consecuente. Los índices siguen el orden del FIS y son uno-basados, tal como se expresa en las reglas. La cabecera incluye una protección contra inclusiones repetidas y el tipo compartido \texttt{fuzzystructs.h}. Se genera como archivo derivado: no se debe editar manualmente, pues los cambios se perderían al ejecutar otra vez el script.
+
+La invocación normal desde el directorio del proyecto es:
+\begin{verbatim}
+python3 generate_fis.py
+python3 generate_fuzzy_tables.py
+\end{verbatim}
+El segundo paso debe ejecutarse después del primero para que la cabecera corresponda al FIS recién generado. Cada programa admite \texttt{--help}; los argumentos \texttt{--fis} y \texttt{--output} del segundo seleccionan el FIS de entrada y el destino de la cabecera.
+
+\section{Tablas y tipos compartidos en C}
+
+\texttt{fuzzystructs.h} declara las dimensiones máximas, el tipo enumerado de funciones y las estructuras que comparten el generador y el evaluador. Una función \texttt{FuzzyMF} guarda cuatro coordenadas enteras con signo y un tipo. Una \texttt{FuzzyRule} guarda arreglos de cuatro índices. Las entradas de \texttt{FuzzyInputs} son lecturas ADC de 10 bits y los campos de \texttt{FuzzyOutputs} son resultados enteros de 0 a 100.
+
+En \texttt{fuzzytables.h}, \texttt{input\_min} y \texttt{input\_span} describen la conversión lineal desde el ADC; \texttt{input\_mf\_count} y \texttt{input\_mfs} describen los conjuntos de entrada. Los arreglos de salida cumplen una función análoga, pero sus coordenadas ya están normalizadas en porcentaje. \texttt{fuzzy\_rules} conserva las asociaciones del FIS. Por ejemplo, los límites de \textit{UT} son mínimo 1600 y amplitud 1400, pues el universo $[16,30]$ se representa en centésimas.
+
+\texttt{fuzzy.c} incluye directamente esa cabecera generada. De ese modo, la misma rutina de inferencia puede usarse con otra configuración compatible cambiando el FIS y regenerando las tablas, en lugar de volver a codificar en C las etiquetas, rangos y 48 filas. La estructura fija no contiene cadenas de texto: tras la generación, el evaluador trabaja solo con índices, enteros y tipos de función, apropiados para el firmware.
+
+\section{Evaluador Mamdani de punto fijo: \texttt{fuzzy.c}}
+
+\subsection{Conversión y fuzzificación de las entradas}
+
+La función pública \texttt{fuzzy\_evaluate} recibe punteros a las estructuras de entrada y salida. Si el puntero de salida es nulo devuelve cero; si la salida es válida, inicializa primero sus cuatro campos en cero. Un puntero de entrada nulo también produce retorno cero y deja esos valores seguros. Para cada canal, \texttt{fuzzy\_adc\_to\_input} limita la lectura al máximo de 1023 y calcula, mediante división entera,
+\[
+  x_i=x_{\min,i}+\left\lfloor
+    \frac{\mathrm{ADC}_i\,\mathrm{span}_i}{1023}
+  \right\rfloor.
+\]
+El resultado queda en centésimas de la unidad física correspondiente. Los extremos ADC 0 y 1023 corresponden a los extremos del rango declarado para esa entrada; las lecturas intermedias se cuantizan por truncamiento entero.
+
+La rutina \texttt{fuzzy\_membership} evalúa por tramos cada triángulo o trapecio. Fuera del soporte su valor es cero; en la meseta trapezoidal o en el vértice triangular alcanza el máximo interno de 1000. En los flancos interpola linealmente con productos de 32 bits y divisiones enteras. En consecuencia, el grado de pertenencia se representa como un entero de 0 a 1000, es decir, milésimas del intervalo unitario. El evaluador calcula estos grados una vez por entrada y guarda el resultado para reutilizarlo al recorrer todas las reglas.
+
+\subsection{Evaluación de reglas, implicación y agregación}
+
+Para cada fila de \texttt{fuzzy\_rules}, la fuerza comienza en 1000. El programa recorre los cuatro índices de antecedente y toma el mínimo entre la fuerza acumulada y la pertenencia de cada conjunto referido. La regla reproduce así la conjunción AND por mínimo declarada por el FIS. Un índice mayor que el número real de conjuntos de esa entrada invalida la regla. En el formato general, el índice cero representa un antecedente indiferente (\textit{don't care}); se omite al calcular la fuerza. Las reglas actuales especifican índices no nulos para las cuatro entradas.
+
+Si la fuerza resultante es mayor que cero, se procesa cada consecuente. Para cada salida y cada función consecuente, \texttt{output\_strengths} conserva la mayor fuerza entre las reglas que seleccionaron esa función. Esto equivale a recortar el consecuente de cada regla a su fuerza mediante el mínimo y agregar los recortes por máximo: es la implicación y agregación Mamdani configurada. Una regla puede actualizar simultáneamente una función en cada una de las cuatro salidas. La bandera \texttt{any\_rule\_fired} distingue el caso sin activaciones; si ninguna regla se activa, la función retorna cero y conserva las cuatro salidas en cero.
+
+\subsection{Centroide discreto}
+
+Cada salida se desfusifica por separado en \texttt{fuzzy\_defuzzify}. Para cada valor entero $z=0,1,\ldots,100$, se evalúan las funciones de pertenencia de salida, se recortan según las fuerzas acumuladas y se toma el máximo. Los puntos están separados por un punto porcentual en el rango normalizado. La rutina acumula el momento ponderado y el grado total y calcula
+\[
+  z^*=\frac{\displaystyle\sum_{z=0}^{100}z\,\mu_{\mathrm{agg}}(z)}
+            {\displaystyle\sum_{z=0}^{100}\mu_{\mathrm{agg}}(z)}.
+\]
+El cociente es una aproximación discreta del centroide continuo; el factor constante de separación entre muestras se cancelaría en numerador y denominador. Se añade la mitad del denominador antes de dividir para redondear el resultado entero, en vez de truncarlo. Si la suma de pertenencias es cero, la rutina devuelve cero. El resultado final de cada canal es, por tanto, un porcentaje entero en $[0,100]$, que evita operaciones de coma flotante en la inferencia del microcontrolador.
+
+\section{Firmware y aplicación de las salidas}
+
+\subsection{Adquisición y ciclo principal}
+
+\texttt{main.c} está dirigido al PIC del proyecto y usa los registros del dispositivo y las extensiones del compilador XC8. Con un reloj definido de 20 MHz, configura AN0--AN3 como entradas analógicas de diez bits, con referencia de alimentación, y configura RB0--RB3 como salidas digitales. \texttt{potentiometer\_read} selecciona el canal, inicia la conversión, espera a que termine y combina \texttt{ADRESH} y \texttt{ADRESL}. En cada pasada del ciclo principal se leen en orden los cuatro potenciómetros, se llama a \texttt{fuzzy\_evaluate} y se actualizan los actuadores. El ciclo incorpora además un retardo de 20 ms; la latencia real incluye también las conversiones, el cálculo difuso y las actualizaciones de pantalla.
+
+\begin{table}[H]
+  \centering
+  \caption{Asignación funcional de entradas y actuadores descrita por el firmware.}
+  \label{tab:io}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{p{2.6cm}p{1.9cm}p{8.3cm}}
+    \hline
+    Señal & Pin & Uso \\
+    \hline
+    \textit{UT}, \textit{Tdiff}, \textit{TD}, \textit{EV} & AN0--AN3 & Lecturas ADC de los cuatro potenciómetros, en ese orden. \\
+    LED, salida \textit{Mo} & RB0 & Encendido cuando el resultado normalizado es al menos 50. \\
+    Motor 1, salida \textit{CS} & RB1 & PWM por software; resolución de 5 puntos porcentuales. \\
+    Motor 2, salida \textit{Fs} & RB2 & PWM por software; resolución de 5 puntos porcentuales. \\
+    Servo, salida \textit{Fn} & RB3 & Señal aproximada de 50 Hz; 1--2 ms representan 0--90 grados. \\
+    LCD RS / E & RC6 / RC7 & Selección de registro y habilitación de una LCD compatible con HD44780. \\
+    LCD D4--D7 & RD4--RD7 & Bus de datos de cuatro bits. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Conversión de resultados en actuadores}
+
+El resultado \textit{CS} se interpreta como porcentaje de velocidad del primer motor y \textit{Fs} como porcentaje del segundo. Las funciones \texttt{motor1\_set\_speed} y \texttt{motor2\_set\_speed} limitan el valor al 100 y lo convierten a entre cero y veinte pasos de ciclo útil. Timer2 interrumpe a aproximadamente 20 kHz y la fase de veinte pasos produce una trama de PWM cercana a 1 kHz, con resolución de 5\,\%. Las salidas RB1 y RB2 se activan durante el número de pasos solicitado.
+
+\textit{Mo} se interpreta como una salida difusa entre 0 y 1 normalizada. El firmware enciende el LED de RB0 si el valor porcentual es igual o superior a 50; de lo contrario lo apaga. Análogamente, \textit{Fn} selecciona 90 grados cuando es al menos 50 y cero grados por debajo de ese umbral. \texttt{servo\_set\_angle} convierte el ángulo en un ancho de pulso entre 1 y 2 ms y protege la actualización de la variable compartida de 16 bits frente a la interrupción. Timer0 inicia una trama aproximada de 20 ms en RB3 y Timer1 termina el pulso al alcanzar su duración calculada. Por tanto, aunque el FIS produce valores graduales, la orden final del servo es una selección binaria entre sus dos posiciones configuradas.
+
+\subsection{Pantalla y tareas de interrupción}
+
+El programa alterna aproximadamente cada segundo entre una página de entradas y otra de salidas. La primera presenta \textit{UT}, \textit{Tdiff}, \textit{TD} y \textit{EV} transformados a sus rangos de ingeniería; la segunda muestra \textit{CS}, \textit{Fs}, \textit{Mo} y \textit{Fn}. La bandera que señala el cambio de página se comparte con la interrupción y se lee y borra temporalmente con las interrupciones globales deshabilitadas.
+
+El controlador en \texttt{lcd.c} inicializa una LCD de dos líneas en modo de cuatro bits y escribe cada byte como dos nibbles. \texttt{config.h} proporciona la frecuencia del oscilador usada por las macros de retardo. La rutina de inicialización libera RC6 y RC7 del uso serial y desactiva el modo paralelo de PORTE para que los pines de PORTD funcionen como GPIO. La rutina de interrupción atiende las temporizaciones del servo, los pasos del PWM de motor y el divisor de tiempo para la pantalla; el ciclo principal queda encargado de leer sensores, evaluar el FIS y actualizar consignas.
+
+La interfaz eléctrica forma parte de la interpretación del programa: los potenciómetros deben alimentar entradas entre GND y VDD, los motores deben controlarse mediante MOSFET y alimentación adecuada, y el servo no debe alimentarse desde un pin del PIC. Las tierras de las fuentes han de ser comunes. El README del proyecto detalla el cableado recomendado y la conexión de la LCD.
+
+\section{Conclusiones}
+
+La cadena de herramientas separa claramente el modelo de su ejecución. \texttt{generate\_fis.py} valida la descripción etiquetada, conserva las formas de pertenencia de la plantilla y expresa las reglas como índices en un FIS Mamdani. \texttt{generate\_fuzzy\_tables.py} valida el subconjunto que entiende el firmware y traduce rangos, funciones y reglas a tablas de punto fijo con dimensiones explícitas. \texttt{fuzzy.c} utiliza esas tablas para fuzzificar entradas ADC, evaluar las reglas mediante mínimo y máximo y obtener cuatro centroides discretos sin coma flotante. \texttt{main.c} conecta esos resultados con motores, LED, servo y LCD.
+
+Esta división permite mantener reglas y parámetros en archivos de datos y volver a generar las tablas cuando cambia la especificación, a la vez que conserva una implementación pequeña y determinista para el PIC. Para mantener la correspondencia entre modelo y firmware, deben regenerarse los artefactos en orden y respetarse los métodos y límites de capacidad comprobados por el generador de tablas.
+
+\end{document}
